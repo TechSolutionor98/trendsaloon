@@ -443,8 +443,26 @@ router.post(
     // Set expiry to 60 minutes
     user.resetPasswordExpires = new Date(Date.now() + 60 * 60 * 1000);
     await user.save();
-    const clientBaseUrl = (process.env.CLIENT_URL || "http://localhost:5173").replace(/\/+$/, "");
-    const resetPath = process.env.RESET_PASSWORD_PATH || "/ae-en/reset-password";
+
+    // Determine client base URL
+    let clientBaseUrl = (process.env.FRONTEND_URL || process.env.CLIENT_URL || "").trim().replace(/\/+$/, "");
+    if (!clientBaseUrl || clientBaseUrl.includes("grabatoz") || clientBaseUrl.includes("api.")) {
+      clientBaseUrl = "https://trendcosmetica.com";
+    }
+
+    const requestOrigin = req.get("origin") || req.get("referer");
+    if (requestOrigin) {
+      try {
+        const parsed = new URL(requestOrigin);
+        if (!parsed.hostname.startsWith("api.") && (parsed.hostname.includes("trendcosmetica.com") || parsed.hostname.includes("localhost") || parsed.hostname.includes("127.0.0.1"))) {
+          clientBaseUrl = `${parsed.protocol}//${parsed.host}`;
+        }
+      } catch {
+        // ignore invalid origin
+      }
+    }
+
+    const resetPath = process.env.RESET_PASSWORD_PATH || "/reset-password";
     const normalizedResetPath = resetPath.startsWith("/") ? resetPath : `/${resetPath}`;
     const resetLink = `${clientBaseUrl}${normalizedResetPath}?token=${encodeURIComponent(resetToken)}`;
     await sendResetPasswordEmail(user.email, user.name, resetLink);

@@ -12,7 +12,7 @@
  * possible moment rather than being discovered by a customer.
  */
 
-const PUBLIC_MEDIA = (process.env.PUBLIC_MEDIA_URL || "https://api.grabatoz.ae").replace(/\/+$/, "");
+const PUBLIC_MEDIA = (process.env.PUBLIC_MEDIA_URL || "https://api.trendcosmetica.com").replace(/\/+$/, "");
 
 // Matches an absolute http(s) URL whose host only exists on the sending
 // machine or its network: localhost, loopback, .local, and the private IPv4

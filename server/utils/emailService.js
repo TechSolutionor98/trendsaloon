@@ -9,7 +9,7 @@ import { publicizeEmailImages } from "./emailImages.js"
 // signal and drops the message silently -- accepted at SMTP, never delivered.
 // These templates used to link to graba2z.ae, a separate domain on different
 // nameservers, which is exactly that mismatch.
-export const SITE_URL = process.env.FRONTEND_URL || "https://www.grabatoz.ae"
+export const SITE_URL = process.env.FRONTEND_URL || "https://trendcosmetica.com"
 
 /**
  * A readable plain-text version of an HTML email.
@@ -76,7 +76,7 @@ const supportTransporter = nodemailer.createTransport({
   },
 })
 
-const ORDER_NOTIFICATION_EMAIL = (process.env.ORDER_NOTIFICATION_EMAIL || "order@grabatoz.ae").trim()
+const ORDER_NOTIFICATION_EMAIL = (process.env.ORDER_NOTIFICATION_EMAIL || "oder@trendcosmetica.com").trim()
 
 const getOrderEmailRecipients = (customerEmail, includeCustomer = true) => {
   const candidates = []
