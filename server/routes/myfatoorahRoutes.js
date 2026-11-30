@@ -188,49 +188,81 @@ router.post("/execute-payment", optionalProtect, async (req, res) => {
             },
           ]
 
-    const payload = {
-      PaymentMethodId: 0, // 0 displays all payment methods enabled in MyFatoorah dashboard
-      CustomerName: resolvedName.trim(),
-      DisplayCurrencyIso: currency,
-      MobileCountryCode: `+${countryCode}`,
-      CustomerMobile: mobile,
-      CustomerEmail: resolvedEmail.trim(),
-      InvoiceValue: Number(finalAmount.toFixed(2)),
-      CallBackUrl: resolvedSuccessUrl,
-      ErrorUrl: resolvedCancelUrl,
-      Language: "en",
-      CustomerReference: orderRef,
-      UserDefinedField: orderRef,
-      CustomerCivilId: "",
-      InvoiceItems: invoiceItems,
-    }
-
-    console.log(`[MyFatoorah] Executing payment for Order #${orderRef}:`, {
-      amount: payload.InvoiceValue,
-      currency: payload.DisplayCurrencyIso,
-      customer: payload.CustomerName,
+    console.log(`[MyFatoorah] Initiating payment for Order #${orderRef}:`, {
+      amount: finalAmount,
+      currency: currency,
+      customer: resolvedName,
     })
 
-    const response = await axios.post(`${baseUrl}/v2/ExecutePayment`, payload, {
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      timeout: 30000,
-    })
+    let paymentUrl = ""
+    let invoiceId = ""
 
-    const data = response.data
-    if (!data || !data.IsSuccess || !data.Data?.PaymentURL) {
-      console.error("❌ MyFatoorah ExecutePayment API error:", data)
-      return res.status(400).json({
-        success: false,
-        message: data?.Message || "Failed to initiate MyFatoorah payment session",
-        errors: data?.ValidationErrors,
+    // Primary: Try SendPayment (NotificationOption: "LNK") - provides universal invoice page with all enabled payment methods
+    try {
+      const sendPayload = {
+        CustomerName: resolvedName.trim(),
+        NotificationOption: "LNK",
+        InvoiceValue: Number(finalAmount.toFixed(2)),
+        DisplayCurrencyIso: currency,
+        CallBackUrl: resolvedSuccessUrl,
+        ErrorUrl: resolvedCancelUrl,
+        Language: "en",
+        CustomerReference: orderRef,
+        UserDefinedField: orderRef,
+        CustomerEmail: resolvedEmail.trim(),
+        CustomerMobile: mobile,
+        MobileCountryCode: `+${countryCode}`,
+      }
+
+      const response = await axios.post(`${baseUrl}/v2/SendPayment`, sendPayload, {
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        timeout: 30000,
       })
+
+      if (response.data?.IsSuccess && (response.data?.Data?.InvoiceURL || response.data?.Data?.PaymentURL)) {
+        paymentUrl = response.data.Data.InvoiceURL || response.data.Data.PaymentURL
+        invoiceId = response.data.Data.InvoiceId
+      }
+    } catch (sendErr) {
+      console.warn("[MyFatoorah] SendPayment attempt:", sendErr.response?.data || sendErr.message)
     }
 
-    const paymentUrl = data.Data.PaymentURL
-    const invoiceId = data.Data.InvoiceId
+    // Fallback: If SendPayment didn't produce URL, attempt ExecutePayment with PaymentMethodId: 2 (Visa/Mastercard)
+    if (!paymentUrl) {
+      const execPayload = {
+        PaymentMethodId: 2,
+        CustomerName: resolvedName.trim(),
+        DisplayCurrencyIso: currency,
+        MobileCountryCode: `+${countryCode}`,
+        CustomerMobile: mobile,
+        CustomerEmail: resolvedEmail.trim(),
+        InvoiceValue: Number(finalAmount.toFixed(2)),
+        CallBackUrl: resolvedSuccessUrl,
+        ErrorUrl: resolvedCancelUrl,
+        Language: "en",
+        CustomerReference: orderRef,
+        UserDefinedField: orderRef,
+      }
+
+      const execResponse = await axios.post(`${baseUrl}/v2/ExecutePayment`, execPayload, {
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        timeout: 30000,
+      })
+
+      if (execResponse.data?.IsSuccess && (execResponse.data?.Data?.PaymentURL || execResponse.data?.Data?.InvoiceURL)) {
+        paymentUrl = execResponse.data.Data.PaymentURL || execResponse.data.Data.InvoiceURL
+        invoiceId = execResponse.data.Data.InvoiceId
+      } else {
+        const errMsg = execResponse.data?.Message || "Failed to generate payment URL from MyFatoorah"
+        throw new Error(errMsg)
+      }
+    }
 
     // Update order with pending payment details
     if (order) {
