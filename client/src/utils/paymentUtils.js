@@ -10,6 +10,8 @@
 export const getPaymentMethodDisplay = (order) => {
   const method = order?.actualPaymentMethod || order?.paymentMethod
   switch (method?.toLowerCase()) {
+    case 'myfatoorah':
+      return 'MyFatoorah'
     case 'stripe':
       return 'Stripe (Card / Apple Pay)'
     case 'tabby':
@@ -37,6 +39,8 @@ export const getPaymentMethodDisplay = (order) => {
 export const getPaymentMethodBadgeColor = (order) => {
   const method = order?.actualPaymentMethod || order?.paymentMethod
   switch (method?.toLowerCase()) {
+    case 'myfatoorah':
+      return 'bg-cyan-100 text-cyan-800 border-cyan-200'
     case 'stripe':
       return 'bg-indigo-100 text-indigo-800 border-indigo-200'
     case 'tabby':
@@ -63,6 +67,8 @@ export const getPaymentMethodBadgeColor = (order) => {
 export const getPaymentMethodIcon = (order) => {
   const method = order?.actualPaymentMethod || order?.paymentMethod
   switch (method?.toLowerCase()) {
+    case 'myfatoorah':
+      return '💳'
     case 'stripe':
       return '💳'
     case 'tabby':
@@ -90,7 +96,7 @@ export const isCriticalOrder = (order) => {
   if (!order) return false
   
   const method = order.actualPaymentMethod || order.paymentMethod
-  const isCardPayment = ['stripe', 'tabby', 'tamara', 'card', 'credit card', 'debit card'].includes(method?.toLowerCase())
+  const isCardPayment = ['myfatoorah', 'stripe', 'tabby', 'tamara', 'card', 'credit card', 'debit card'].includes(method?.toLowerCase())
   const isUnpaid = !order.isPaid
   
   return isCardPayment && isUnpaid

@@ -124,10 +124,63 @@ export const stripePaymentService = {
   },
 }
 
+// MyFatoorah Payment Service
+export const myfatoorahPaymentService = {
+  executePayment: async (orderData) => {
+    try {
+      const token =
+        localStorage.getItem("token") ||
+        localStorage.getItem("adminToken") ||
+        JSON.parse(localStorage.getItem("userInfo") || "{}").token
+
+      const response = await fetch(`${config.API_URL}/api/payment/myfatoorah/execute-payment`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify(orderData),
+      })
+      const data = await response.json()
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to initiate MyFatoorah payment")
+      }
+      return data
+    } catch (error) {
+      console.error("MyFatoorah payment error:", error)
+      throw error
+    }
+  },
+
+  redirectToCheckout: (paymentUrl) => {
+    if (paymentUrl) {
+      window.location.href = paymentUrl
+    }
+  },
+
+  verifyPayment: async (orderId, paymentId) => {
+    try {
+      const query = paymentId ? `?paymentId=${encodeURIComponent(paymentId)}` : ""
+      const response = await fetch(`${config.API_URL}/api/payment/myfatoorah/verify/${orderId}${query}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+      return await response.json()
+    } catch (error) {
+      console.error("MyFatoorah verification error:", error)
+      throw error
+    }
+  },
+}
+
 // Generic Payment Service
 export const paymentService = {
   processPayment: async (paymentMethod, orderData) => {
     switch (paymentMethod) {
+      case "myfatoorah":
+        return await myfatoorahPaymentService.executePayment(orderData)
       case "stripe":
       case "card":
         return await stripePaymentService.createCheckoutSession(orderData)

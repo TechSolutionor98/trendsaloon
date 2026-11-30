@@ -53,6 +53,18 @@ const UAE_STATES = ["Abu Dhabi", "Ajman", "Al Ain", "Dubai", "Fujairah", "Ras Al
 
 const PAYMENT_METHODS = [
   {
+    id: "myfatoorah",
+    name: "MyFatoorah",
+    description: "Pay securely with Cards, Apple Pay, Mada, or KNET via MyFatoorah.",
+    iconUrls: [
+      {
+        src: "https://res.cloudinary.com/dyfhsu5v6/image/upload/v1757764222/master_visa_card_q9zo4b.webp",
+        size: "big",
+      },
+    ],
+    color: "",
+  },
+  {
     id: "stripe",
     name: "Pay with Stripe",
     description: "Pay securely with Debit/Credit Card, Apple Pay, Google Pay via Stripe.",
@@ -117,6 +129,26 @@ if (typeof document !== "undefined" && !document.getElementById("bounce-keyframe
 
 const renderPaymentLogos = (id) => {
   switch (id) {
+    case "myfatoorah":
+      return (
+        <div className="flex items-center gap-1.5">
+          {/* MyFatoorah Badge */}
+          <div className="bg-[#1b84e7] text-white font-extrabold px-2 py-0.5 rounded flex items-center justify-center h-5 text-[9px] tracking-tight select-none">
+            MyFatoorah
+          </div>
+          {/* Visa */}
+          <div className="bg-[#0033a0] text-white px-2 py-0.5 rounded font-extrabold italic text-[9px] tracking-wider flex items-center justify-center h-5 w-10 select-none">
+            VISA
+          </div>
+          {/* Mastercard */}
+          <div className="bg-[#141414] px-1.5 py-0.5 rounded flex items-center justify-center h-5 w-10 select-none">
+            <svg width="20" height="12" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="7" cy="7.5" r="7" fill="#EB001B"/>
+              <circle cx="17" cy="7.5" r="7" fill="#F79E1B" fillOpacity="0.8"/>
+            </svg>
+          </div>
+        </div>
+      );
     case "stripe":
       return (
         <div className="flex items-center gap-1.5">
@@ -408,7 +440,7 @@ const Checkout = () => {
   const [showReferralModal, setShowReferralModal] = useState(false)
   const [showAllItems, setShowAllItems] = useState(false)
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("")
-  const [allowedPaymentMethods, setAllowedPaymentMethods] = useState(["card", "stripe", "cod"])
+  const [allowedPaymentMethods, setAllowedPaymentMethods] = useState(["card", "stripe", "myfatoorah", "cod"])
 
   useEffect(() => {
     // Country rules still apply when there is nothing to price against the cart,
@@ -424,7 +456,7 @@ const Checkout = () => {
       } catch (err) {
         console.error("Failed to fetch country payment methods:", err)
       }
-      return ["card", "stripe", "cod"]
+      return ["card", "stripe", "myfatoorah", "cod"]
     }
 
     const fetchAllowedPaymentMethods = async () => {
@@ -1091,7 +1123,29 @@ const Checkout = () => {
       // once the gateway has confirmed the charge.
 
       // Now initiate payment based on selected method
-      if (selectedPaymentMethod === "stripe" || selectedPaymentMethod === "card") {
+      if (selectedPaymentMethod === "myfatoorah") {
+        const response = await axios.post(
+          `${config.API_URL}/api/payment/myfatoorah/execute-payment`,
+          {
+            amount: finalTotal,
+            currency: currentCountry?.currencyCode || "AED",
+            orderId: orderId,
+            customerEmail: formData.email,
+            customerName: formData.name || `${formData.firstName || ""} ${formData.lastName || ""}`.trim(),
+            customerPhone: formData.phone,
+            successUrl: `${window.location.origin}${getLocalizedPath("/payment/success")}?orderId=${orderId}&payment_method=myfatoorah`,
+            cancelUrl: `${window.location.origin}${getLocalizedPath("/payment/cancel")}?orderId=${orderId}&payment_method=myfatoorah`,
+          },
+          axiosConfig,
+        )
+        const paymentUrl = response.data?.url || response.data?.paymentUrl
+        if (paymentUrl) {
+          window.location.href = paymentUrl
+          return
+        } else {
+          throw new Error(response.data?.message || "Payment URL not received from MyFatoorah")
+        }
+      } else if (selectedPaymentMethod === "stripe" || selectedPaymentMethod === "card") {
         const response = await axios.post(
           `${config.API_URL}/api/payment/stripe/create-checkout-session`,
           {

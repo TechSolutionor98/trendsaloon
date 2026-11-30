@@ -18,6 +18,31 @@ const PaymentSuccess = () => {
     return ["card", "tabby", "online_payment"].includes(normalized) && normalized !== "stripe"
   }
 
+  const syncMyfatoorahPaymentStatus = async (orderId, paymentId) => {
+    if (!orderId) return
+
+    const maxAttempts = 3
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      try {
+        const query = paymentId ? `?paymentId=${encodeURIComponent(paymentId)}` : ""
+        const { data } = await axios.post(`${config.API_URL}/api/payment/myfatoorah/verify/${orderId}${query}`)
+        console.log(`[PaymentSuccess] MyFatoorah sync attempt ${attempt}:`, {
+          isPaid: data?.isPaid,
+        })
+
+        if (data?.isPaid) {
+          return
+        }
+      } catch (error) {
+        console.error(`[PaymentSuccess] MyFatoorah sync attempt ${attempt} failed:`, error.response?.data || error.message)
+      }
+
+      if (attempt < maxAttempts) {
+        await new Promise((resolve) => setTimeout(resolve, 1500))
+      }
+    }
+  }
+
   const syncStripePaymentStatus = async (orderId, sessionId) => {
     if (!orderId) return
 
@@ -83,11 +108,15 @@ const PaymentSuccess = () => {
 
     const run = async () => {
       const sessionId = urlParams.get("session_id") || urlParams.get("sessionId")
+      const paymentId = urlParams.get("paymentId") || urlParams.get("Id") || urlParams.get("payment_id")
+      const isMyFatoorah = paymentMethod === "myfatoorah" || (Boolean(paymentId) && !sessionId)
       const isStripe = paymentMethod === "stripe" || Boolean(sessionId)
 
       // Let the gateway status land first, so the order we report is the one
       // the customer was actually charged for.
-      if (isStripe) {
+      if (isMyFatoorah) {
+        await syncMyfatoorahPaymentStatus(orderId, paymentId)
+      } else if (isStripe) {
         await syncStripePaymentStatus(orderId, sessionId)
       } else {
         await syncNgeniusPaymentStatus(orderId, paymentMethod)

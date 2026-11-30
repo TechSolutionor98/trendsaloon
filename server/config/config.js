@@ -49,6 +49,12 @@ const config = {
   STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET || "",
   STRIPE_CURRENCY: process.env.STRIPE_CURRENCY || "AED",
 
+  // MyFatoorah Payment Gateway Configuration
+  MYFATOORAH_API_KEY: process.env.MYFATOORAH_API_KEY || "",
+  MYFATOORAH_BASE_URL: process.env.MYFATOORAH_BASE_URL || "https://api.myfatoorah.com",
+  MYFATOORAH_WEBHOOK_SECRET: process.env.MYFATOORAH_WEBHOOK_SECRET || "",
+  MYFATOORAH_CURRENCY: process.env.MYFATOORAH_CURRENCY || "AED",
+
   // Cloudinary Configuration
   CLOUDINARY_CLOUD_NAME: process.env.CLOUDINARY_CLOUD_NAME,
   CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY,

@@ -933,11 +933,15 @@ import User from "../models/userModel.js"
 import { protect } from "../middleware/authMiddleware.js"
 import TamaraService from "../services/tamaraService.js"
 import stripeRoutes from "./stripeRoutes.js"
+import myfatoorahRoutes from "./myfatoorahRoutes.js"
 
 const router = express.Router()
 
 // Mount Stripe Payment Routes (/api/payment/stripe/...)
 router.use("/stripe", stripeRoutes)
+
+// Mount MyFatoorah Payment Routes (/api/payment/myfatoorah/...)
+router.use("/myfatoorah", myfatoorahRoutes)
 
 // Report a gateway-confirmed sale to Meta.
 //

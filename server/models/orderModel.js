@@ -165,12 +165,12 @@ const orderSchema = mongoose.Schema(
       type: String,
       required: true,
       default: "Cash on Delivery",
-      enum: ["Cash on Delivery", "Credit Card", "Debit Card", "PayPal", "Bank Transfer", "cod", "card", "tabby", "tamara", "stripe", "Stripe"],
+      enum: ["Cash on Delivery", "Credit Card", "Debit Card", "PayPal", "Bank Transfer", "cod", "card", "tabby", "tamara", "stripe", "Stripe", "myfatoorah", "MyFatoorah"],
     },
-    // Store the actual payment provider used (tabby, tamara, card, cod, stripe)
+    // Store the actual payment provider used (tabby, tamara, card, cod, stripe, myfatoorah)
     actualPaymentMethod: {
       type: String,
-      enum: ["cod", "card", "tabby", "tamara", "stripe", null],
+      enum: ["cod", "card", "tabby", "tamara", "stripe", "myfatoorah", null],
       default: null,
     },
     paymentResult: {
@@ -185,6 +185,8 @@ const orderSchema = mongoose.Schema(
       ngenius_order_ref: String,
       stripe_session_id: String,
       stripe_payment_intent: String,
+      myfatoorah_invoice_id: String,
+      myfatoorah_payment_id: String,
       event_type: String,
       authorized_amount: Object,
       capture_id: String,
