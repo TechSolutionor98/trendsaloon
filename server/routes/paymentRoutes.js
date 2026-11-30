@@ -932,8 +932,12 @@ import { sendMetaPurchase } from "../utils/metaConversions.js"
 import User from "../models/userModel.js"
 import { protect } from "../middleware/authMiddleware.js"
 import TamaraService from "../services/tamaraService.js"
+import stripeRoutes from "./stripeRoutes.js"
 
 const router = express.Router()
+
+// Mount Stripe Payment Routes (/api/payment/stripe/...)
+router.use("/stripe", stripeRoutes)
 
 // Report a gateway-confirmed sale to Meta.
 //

@@ -478,6 +478,8 @@ export const uiDictionary = {
   "Split your purchase into 3 interest-free installments with Tamara.": "قسّم مشترياتك على 3 أقساط بدون فوائد مع تمارا.",
   "Split into 4 Payments": "قسّم على 4 دفعات",
   "Split your purchase into 4 interest-free installments with Tabby.": "قسّم مشترياتك على 4 أقساط بدون فوائد مع تابي.",
+  "Pay with Stripe": "الدفع عبر سترايب (Stripe)",
+  "Pay securely with Debit/Credit Card, Apple Pay, Google Pay via Stripe.": "ادفع بأمان عبر بطاقة الائتمان أو Apple Pay أو Google Pay من خلال سترايب.",
   "Card Payment": "الدفع بالبطاقة",
   "Pay securely with your credit or debit card.": "ادفع بأمان ببطاقتك الائتمانية أو بطاقة الخصم.",
   "Processing...": "جاري المعالجة...",

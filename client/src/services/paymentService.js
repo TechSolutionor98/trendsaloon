@@ -73,10 +73,64 @@ export const ngeniusPaymentService = {
   },
 }
 
+// Stripe Payment Service
+export const stripePaymentService = {
+  createCheckoutSession: async (orderData) => {
+    try {
+      const token =
+        localStorage.getItem("token") ||
+        localStorage.getItem("adminToken") ||
+        JSON.parse(localStorage.getItem("userInfo") || "{}").token
+
+      const response = await fetch(`${config.API_URL}/api/payment/stripe/create-checkout-session`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify(orderData),
+      })
+      const data = await response.json()
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to create Stripe checkout session")
+      }
+      return data
+    } catch (error) {
+      console.error("Stripe payment error:", error)
+      throw error
+    }
+  },
+
+  redirectToCheckout: (checkoutUrl) => {
+    if (checkoutUrl) {
+      window.location.href = checkoutUrl
+    }
+  },
+
+  verifyPayment: async (orderId, sessionId) => {
+    try {
+      const query = sessionId ? `?session_id=${encodeURIComponent(sessionId)}` : ""
+      const response = await fetch(`${config.API_URL}/api/payment/stripe/verify/${orderId}${query}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+      return await response.json()
+    } catch (error) {
+      console.error("Stripe verification error:", error)
+      throw error
+    }
+  },
+}
+
 // Generic Payment Service
 export const paymentService = {
   processPayment: async (paymentMethod, orderData) => {
     switch (paymentMethod) {
+      case "stripe":
+      case "card":
+        return await stripePaymentService.createCheckoutSession(orderData)
       case "tamara":
         return await tamaraPaymentService.createSession(orderData)
       case "tabby":

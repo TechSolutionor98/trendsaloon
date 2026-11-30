@@ -71,7 +71,7 @@ const countrySchema = new mongoose.Schema(
     // Empty / missing means "no country restriction configured" -> every method is allowed.
     paymentMethods: {
       type: [String],
-      enum: ["card", "cod", "tamara", "tabby"],
+      enum: ["card", "stripe", "cod", "tamara", "tabby"],
       default: undefined,
     },
     updatedBy: {

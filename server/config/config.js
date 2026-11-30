@@ -43,6 +43,12 @@ const config = {
   NGENIUS_API_SECRET: process.env.NGENIUS_API_SECRET,
   NGENIUS_OUTLET_ID: process.env.NGENIUS_OUTLET_ID,
 
+  // Stripe Payment Gateway Configuration
+  STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY || "",
+  STRIPE_PUBLISHABLE_KEY: process.env.STRIPE_PUBLISHABLE_KEY || "",
+  STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET || "",
+  STRIPE_CURRENCY: process.env.STRIPE_CURRENCY || "AED",
+
   // Cloudinary Configuration
   CLOUDINARY_CLOUD_NAME: process.env.CLOUDINARY_CLOUD_NAME,
   CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY,

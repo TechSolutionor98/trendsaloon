@@ -8,7 +8,7 @@ const router = express.Router()
 
 // The complete set of payment methods the platform supports.
 // Kept in sync with productModel.paymentMethods / countryModel.paymentMethods enums.
-export const ALL_PAYMENT_METHODS = ["card", "cod", "tamara", "tabby"]
+export const ALL_PAYMENT_METHODS = ["card", "stripe", "cod", "tamara", "tabby"]
 
 const sanitizeMethods = (methods) => {
   if (!Array.isArray(methods)) return null

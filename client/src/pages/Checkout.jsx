@@ -53,9 +53,21 @@ const UAE_STATES = ["Abu Dhabi", "Ajman", "Al Ain", "Dubai", "Fujairah", "Ras Al
 
 const PAYMENT_METHODS = [
   {
+    id: "stripe",
+    name: "Pay with Stripe",
+    description: "Pay securely with Debit/Credit Card, Apple Pay, Google Pay via Stripe.",
+    iconUrls: [
+      {
+        src: "https://res.cloudinary.com/dyfhsu5v6/image/upload/v1757764222/master_visa_card_q9zo4b.webp",
+        size: "big",
+      },
+    ],
+    color: "",
+  },
+  {
     id: "card",
     name: "Debit/Credit Card",
-    description: "You'll be redirected to Debit/Credit Card to complete your purchase.",
+    description: "You'll be redirected to secure card payment via Stripe to complete your purchase.",
     iconUrls: [
       {
         src: "https://res.cloudinary.com/dyfhsu5v6/image/upload/v1757764222/master_visa_card_q9zo4b.webp",
@@ -105,6 +117,26 @@ if (typeof document !== "undefined" && !document.getElementById("bounce-keyframe
 
 const renderPaymentLogos = (id) => {
   switch (id) {
+    case "stripe":
+      return (
+        <div className="flex items-center gap-1.5">
+          {/* Stripe Badge */}
+          <div className="bg-[#635BFF] text-white font-extrabold px-2 py-0.5 rounded flex items-center justify-center h-5 text-[9px] tracking-tight select-none">
+            stripe
+          </div>
+          {/* Visa */}
+          <div className="bg-[#0033a0] text-white px-2 py-0.5 rounded font-extrabold italic text-[9px] tracking-wider flex items-center justify-center h-5 w-10 select-none">
+            VISA
+          </div>
+          {/* Mastercard */}
+          <div className="bg-[#141414] px-1.5 py-0.5 rounded flex items-center justify-center h-5 w-10 select-none">
+            <svg width="20" height="12" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="7" cy="7.5" r="7" fill="#EB001B"/>
+              <circle cx="17" cy="7.5" r="7" fill="#F79E1B" fillOpacity="0.8"/>
+            </svg>
+          </div>
+        </div>
+      );
     case "card":
       return (
         <div className="flex items-center gap-1.5">
@@ -376,7 +408,7 @@ const Checkout = () => {
   const [showReferralModal, setShowReferralModal] = useState(false)
   const [showAllItems, setShowAllItems] = useState(false)
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("")
-  const [allowedPaymentMethods, setAllowedPaymentMethods] = useState(["card", "cod"])
+  const [allowedPaymentMethods, setAllowedPaymentMethods] = useState(["card", "stripe", "cod"])
 
   useEffect(() => {
     // Country rules still apply when there is nothing to price against the cart,
@@ -392,7 +424,7 @@ const Checkout = () => {
       } catch (err) {
         console.error("Failed to fetch country payment methods:", err)
       }
-      return ["card", "cod"]
+      return ["card", "stripe", "cod"]
     }
 
     const fetchAllowedPaymentMethods = async () => {
@@ -887,18 +919,21 @@ const Checkout = () => {
   }
 
   const processCardPayment = async (orderData) => {
-    // Call backend to create N-Genius order using the correct API URL
-    const response = await axios.post(`${config.API_URL}/api/payment/ngenius/card`, {
+    // Call backend to create Stripe Checkout session using the correct API URL
+    const response = await axios.post(`${config.API_URL}/api/payment/stripe/create-checkout-session`, {
       amount: finalTotal,
-      currencyCode: "AED",
+      currency: "AED",
+      orderId: orderData?._id,
+      customerEmail: formData.email,
+      successUrl: `${window.location.origin}${getLocalizedPath("/payment/success")}?payment_method=stripe&session_id={CHECKOUT_SESSION_ID}`,
+      cancelUrl: `${window.location.origin}${getLocalizedPath("/payment/cancel")}?payment_method=stripe`,
     })
 
-    // Redirect user to N-Genius payment page
-    const paymentUrl = response.data?.paymentUrl
+    const paymentUrl = response.data?.url
     if (paymentUrl) {
       window.location.href = paymentUrl
     } else {
-      throw new Error("Payment URL not received from N-Genius")
+      throw new Error(response.data?.message || "Payment URL not received from Stripe")
     }
   }
 
@@ -1056,20 +1091,25 @@ const Checkout = () => {
       // once the gateway has confirmed the charge.
 
       // Now initiate payment based on selected method
-      if (selectedPaymentMethod === "card") {
-        const response = await axios.post(`${config.API_URL}/api/payment/ngenius/card`, {
-          amount: finalTotal,
-          currencyCode: "AED",
-          orderId: orderId,
-          paymentMethod: selectedPaymentMethod,
-          redirectUrl: `${window.location.origin}${getLocalizedPath("/payment/success")}`,
-          cancelUrl: `${window.location.origin}${getLocalizedPath("/payment/cancel")}`,
-        })
-        const paymentUrl = response.data?.paymentUrl
+      if (selectedPaymentMethod === "stripe" || selectedPaymentMethod === "card") {
+        const response = await axios.post(
+          `${config.API_URL}/api/payment/stripe/create-checkout-session`,
+          {
+            amount: finalTotal,
+            currency: currentCountry?.currencyCode || "AED",
+            orderId: orderId,
+            customerEmail: formData.email,
+            successUrl: `${window.location.origin}${getLocalizedPath("/payment/success")}?orderId=${orderId}&payment_method=stripe&session_id={CHECKOUT_SESSION_ID}`,
+            cancelUrl: `${window.location.origin}${getLocalizedPath("/payment/cancel")}?orderId=${orderId}&payment_method=stripe`,
+          },
+          axiosConfig,
+        )
+        const paymentUrl = response.data?.url
         if (paymentUrl) {
           window.location.href = paymentUrl
+          return
         } else {
-          throw new Error("Payment URL not received from N-Genius")
+          throw new Error(response.data?.message || "Payment URL not received from Stripe")
         }
       } else if (selectedPaymentMethod === "tabby") {
         const tabbyPayload = {

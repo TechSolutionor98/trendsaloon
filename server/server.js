@@ -303,6 +303,7 @@ console.log('📂 Serving static files from:', uploadsPath);
 
 // Apply webhook middleware before body parser for webhook routes
 app.use("/api/payment/tamara/webhook", captureRawBody, webhookRateLimit, authenticateWebhook)
+app.use("/api/payment/stripe/webhook", captureRawBody, webhookRateLimit)
 
 // WhatsApp signs each webhook over the exact bytes it sent, so the raw text has
 // to be kept before anything parses it. Meta authenticates itself with that

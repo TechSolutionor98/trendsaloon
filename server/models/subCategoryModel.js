@@ -113,7 +113,7 @@ const subCategorySchema = mongoose.Schema(
     },
     paymentMethods: {
       type: [String],
-      enum: ["card", "cod", "tamara", "tabby"],
+      enum: ["card", "stripe", "cod", "tamara", "tabby"],
       default: undefined,
     },
   },

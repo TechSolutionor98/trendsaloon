@@ -15,7 +15,32 @@ const PaymentSuccess = () => {
 
   const shouldVerifyNgeniusPayment = (paymentMethod) => {
     const normalized = String(paymentMethod || "").toLowerCase()
-    return ["card", "tabby", "online_payment"].includes(normalized)
+    return ["card", "tabby", "online_payment"].includes(normalized) && normalized !== "stripe"
+  }
+
+  const syncStripePaymentStatus = async (orderId, sessionId) => {
+    if (!orderId) return
+
+    const maxAttempts = 3
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      try {
+        const query = sessionId ? `?session_id=${encodeURIComponent(sessionId)}` : ""
+        const { data } = await axios.post(`${config.API_URL}/api/payment/stripe/verify/${orderId}${query}`)
+        console.log(`[PaymentSuccess] Stripe sync attempt ${attempt}:`, {
+          isPaid: data?.isPaid,
+        })
+
+        if (data?.isPaid) {
+          return
+        }
+      } catch (error) {
+        console.error(`[PaymentSuccess] Stripe sync attempt ${attempt} failed:`, error.response?.data || error.message)
+      }
+
+      if (attempt < maxAttempts) {
+        await new Promise((resolve) => setTimeout(resolve, 1500))
+      }
+    }
   }
 
   const syncNgeniusPaymentStatus = async (orderId, paymentMethod) => {
@@ -57,9 +82,16 @@ const PaymentSuccess = () => {
     let cancelled = false
 
     const run = async () => {
+      const sessionId = urlParams.get("session_id") || urlParams.get("sessionId")
+      const isStripe = paymentMethod === "stripe" || Boolean(sessionId)
+
       // Let the gateway status land first, so the order we report is the one
       // the customer was actually charged for.
-      await syncNgeniusPaymentStatus(orderId, paymentMethod)
+      if (isStripe) {
+        await syncStripePaymentStatus(orderId, sessionId)
+      } else {
+        await syncNgeniusPaymentStatus(orderId, paymentMethod)
+      }
 
       const order = await fetchOrderDetails(orderId)
       if (cancelled) return
