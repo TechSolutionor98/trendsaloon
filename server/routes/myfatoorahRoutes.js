@@ -85,6 +85,15 @@ router.post("/execute-payment", optionalProtect, async (req, res) => {
       })
     }
 
+    if (apiKey.startsWith("SK_")) {
+      const warningMsg = "Configuration Error: MYFATOORAH_API_KEY contains a Webhook Secret Key ('SK_...') instead of an API Key (API Token). In your MyFatoorah Portal, navigate to 'Integration Settings' -> 'API Key' (not Webhook Settings), click '+ Add / Create', and copy the generated API Token."
+      console.error(`❌ [MyFatoorah] ${warningMsg}`)
+      return res.status(500).json({
+        success: false,
+        message: warningMsg,
+      })
+    }
+
     const {
       orderId,
       amount,
