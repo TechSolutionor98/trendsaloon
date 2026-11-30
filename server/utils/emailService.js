@@ -163,6 +163,25 @@ export const SENDER_MAILBOXES = [
   { key: "marketing", prefix: "MARKETING", label: "Trend Saloon" },
 ]
 
+// Support legacy property access: SENDER_MAILBOXES.orders.email and SENDER_MAILBOXES.support.email
+Object.defineProperties(SENDER_MAILBOXES, {
+  orders: {
+    get: () => ({ email: process.env.ORDER_EMAIL_USER || "oder@trendcosmetica.com" }),
+    enumerable: false,
+    configurable: true,
+  },
+  order: {
+    get: () => ({ email: process.env.ORDER_EMAIL_USER || "oder@trendcosmetica.com" }),
+    enumerable: false,
+    configurable: true,
+  },
+  support: {
+    get: () => ({ email: process.env.SUPPORT_EMAIL_USER || "support@trendcosmetica.com" }),
+    enumerable: false,
+    configurable: true,
+  },
+})
+
 const envFor = (prefix) => ({
   host: process.env[`${prefix}_EMAIL_HOST`],
   port: Number(process.env[`${prefix}_EMAIL_PORT`]),

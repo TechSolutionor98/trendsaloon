@@ -124,12 +124,10 @@ router.post("/create-checkout-session", optionalProtect, async (req, res) => {
       req.user?.email ||
       undefined
 
-    // Create Stripe Checkout Session
-    const session = await stripe.checkout.sessions.create({
-      payment_method_types: ["card"],
+    // Create Stripe Checkout Session (without deprecated payment_method_types)
+    const sessionParams = {
       line_items: lineItems,
       mode: "payment",
-      customer_email: resolvedEmail,
       client_reference_id: order?._id ? String(order._id) : String(orderId || ""),
       metadata: {
         orderId: order?._id ? String(order._id) : String(orderId || ""),
@@ -139,7 +137,13 @@ router.post("/create-checkout-session", optionalProtect, async (req, res) => {
       },
       success_url: resolvedSuccessUrl,
       cancel_url: resolvedCancelUrl,
-    })
+    }
+
+    if (resolvedEmail && typeof resolvedEmail === "string" && resolvedEmail.includes("@")) {
+      sessionParams.customer_email = resolvedEmail.trim()
+    }
+
+    const session = await stripe.checkout.sessions.create(sessionParams)
 
     // Update order with pending Stripe session details if order exists
     if (order) {
