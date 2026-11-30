@@ -12,11 +12,6 @@ const ENTITY_TYPES = [
 
 const PAYMENT_METHODS = [
   { id: "myfatoorah", name: "MyFatoorah", color: "bg-cyan-100 text-cyan-800 border-cyan-200" },
-  { id: "stripe", name: "Stripe", color: "bg-indigo-100 text-indigo-800 border-indigo-200" },
-  { id: "card", name: "Pay By Card", color: "bg-blue-100 text-blue-800 border-blue-200" },
-  { id: "cod", name: "Cash on Delivery", color: "bg-green-100 text-green-800 border-green-200" },
-  { id: "tamara", name: "Tamara", color: "bg-amber-100 text-amber-800 border-amber-200" },
-  { id: "tabby", name: "Tabby", color: "bg-teal-100 text-teal-800 border-teal-200" },
 ]
 
 export default function ProductPaymentMethods() {

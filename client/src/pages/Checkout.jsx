@@ -54,63 +54,14 @@ const UAE_STATES = ["Abu Dhabi", "Ajman", "Al Ain", "Dubai", "Fujairah", "Ras Al
 const PAYMENT_METHODS = [
   {
     id: "myfatoorah",
-    name: "MyFatoorah",
-    description: "Pay securely with Cards, Apple Pay, Mada, or KNET via MyFatoorah.",
+    name: "MyFatoorah (Debit/Credit Card, Apple Pay, Mada)",
+    description: "Pay securely with Debit/Credit Card, Apple Pay, Mada, or KNET via MyFatoorah.",
     iconUrls: [
       {
         src: "https://res.cloudinary.com/dyfhsu5v6/image/upload/v1757764222/master_visa_card_q9zo4b.webp",
         size: "big",
       },
     ],
-    color: "",
-  },
-  {
-    id: "stripe",
-    name: "Pay with Stripe",
-    description: "Pay securely with Debit/Credit Card, Apple Pay, Google Pay via Stripe.",
-    iconUrls: [
-      {
-        src: "https://res.cloudinary.com/dyfhsu5v6/image/upload/v1757764222/master_visa_card_q9zo4b.webp",
-        size: "big",
-      },
-    ],
-    color: "",
-  },
-  {
-    id: "card",
-    name: "Debit/Credit Card",
-    description: "You'll be redirected to secure card payment via Stripe to complete your purchase.",
-    iconUrls: [
-      {
-        src: "https://res.cloudinary.com/dyfhsu5v6/image/upload/v1757764222/master_visa_card_q9zo4b.webp",
-        size: "big",
-      },
-    ],
-    color: "",
-  },
-  {
-    id: "tabby",
-    name: "Pay later with Tabby",
-    description: "You'll be redirected to Tabby to complete your purchase.",
-    iconUrls: [
-      { src: "https://res.cloudinary.com/dyfhsu5v6/image/upload/v1757764220/tabby_card_lpsmhh.webp", size: "big" },
-    ],
-    color: "",
-  },
-  {
-    id: "tamara",
-    name: "Tamara - Monthly payments. Sharia compliant",
-    description: "You'll be redirected to Tamara to complete your purchase.",
-    iconUrls: [
-      { src: "https://res.cloudinary.com/dyfhsu5v6/image/upload/v1757764221/tamara_card_lh6vev.webp", size: "big" },
-    ],
-    color: "",
-  },
-  {
-    id: "cod",
-    name: "Cash on Delivery (COD)",
-    description: "Pay with cash upon delivery.",
-    iconUrls: [{ src: "https://res.cloudinary.com/dyfhsu5v6/image/upload/v1757764221/cash_qk1cws.webp", size: "big" }],
     color: "",
   },
 ]
@@ -439,8 +390,14 @@ const Checkout = () => {
   // "Use Referral Discount" modal, opened from the payment section.
   const [showReferralModal, setShowReferralModal] = useState(false)
   const [showAllItems, setShowAllItems] = useState(false)
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("")
-  const [allowedPaymentMethods, setAllowedPaymentMethods] = useState(["card", "stripe", "myfatoorah", "cod"])
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("myfatoorah")
+  const [allowedPaymentMethods, setAllowedPaymentMethods] = useState(["myfatoorah"])
+
+  useEffect(() => {
+    if (selectedPaymentMethod !== "myfatoorah") {
+      setSelectedPaymentMethod("myfatoorah")
+    }
+  }, [selectedPaymentMethod])
 
   useEffect(() => {
     // Country rules still apply when there is nothing to price against the cart,
@@ -451,12 +408,13 @@ const Checkout = () => {
           params: { countryCode: currentCountry?.code },
         })
         if (Array.isArray(data?.paymentMethods) && data.paymentMethods.length > 0) {
-          return data.paymentMethods
+          const filtered = data.paymentMethods.filter(m => m === "myfatoorah")
+          return filtered.length > 0 ? filtered : ["myfatoorah"]
         }
       } catch (err) {
         console.error("Failed to fetch country payment methods:", err)
       }
-      return ["card", "stripe", "myfatoorah", "cod"]
+      return ["myfatoorah"]
     }
 
     const fetchAllowedPaymentMethods = async () => {
@@ -481,12 +439,9 @@ const Checkout = () => {
         })
 
         if (data && Array.isArray(data.paymentMethods)) {
-          setAllowedPaymentMethods(data.paymentMethods)
-          if (selectedPaymentMethod && !data.paymentMethods.includes(selectedPaymentMethod)) {
-            setSelectedPaymentMethod(data.paymentMethods[0] || "")
-          } else if (!selectedPaymentMethod && data.paymentMethods.length > 0) {
-            setSelectedPaymentMethod(data.paymentMethods[0])
-          }
+          const filtered = data.paymentMethods.filter(m => m === "myfatoorah")
+          setAllowedPaymentMethods(filtered.length > 0 ? filtered : ["myfatoorah"])
+          setSelectedPaymentMethod("myfatoorah")
         }
       } catch (err) {
         console.error("Failed to fetch allowed payment methods:", err)

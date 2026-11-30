@@ -180,18 +180,8 @@ export const paymentService = {
   processPayment: async (paymentMethod, orderData) => {
     switch (paymentMethod) {
       case "myfatoorah":
-        return await myfatoorahPaymentService.executePayment(orderData)
-      case "stripe":
-      case "card":
-        return await stripePaymentService.createCheckoutSession(orderData)
-      case "tamara":
-        return await tamaraPaymentService.createSession(orderData)
-      case "tabby":
-        return await tabbyPaymentService.createSession(orderData)
-      case "ngenius":
-        return await ngeniusPaymentService.createOrder(orderData)
       default:
-        throw new Error("Unsupported payment method")
+        return await myfatoorahPaymentService.executePayment(orderData)
     }
   },
 }

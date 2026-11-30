@@ -20,11 +20,6 @@ import config from "../../config/config"
 
 const PAYMENT_METHODS = [
   { id: "myfatoorah", name: "MyFatoorah", icon: CreditCard, color: "bg-cyan-100 text-cyan-800 border-cyan-200" },
-  { id: "stripe", name: "Stripe", icon: CreditCard, color: "bg-indigo-100 text-indigo-800 border-indigo-200" },
-  { id: "card", name: "Pay By Card", icon: CreditCard, color: "bg-blue-100 text-blue-800 border-blue-200" },
-  { id: "cod", name: "Cash on Delivery", icon: Banknote, color: "bg-green-100 text-green-800 border-green-200" },
-  { id: "tamara", name: "Tamara", icon: Landmark, color: "bg-amber-100 text-amber-800 border-amber-200" },
-  { id: "tabby", name: "Tabby", icon: Wallet, color: "bg-teal-100 text-teal-800 border-teal-200" },
 ]
 
 const ALL_METHOD_IDS = PAYMENT_METHODS.map((m) => m.id)
