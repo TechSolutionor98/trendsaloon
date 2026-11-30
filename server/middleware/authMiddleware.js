@@ -70,3 +70,23 @@ export const admin = (req, res, next) => {
     res.status(500).json({ message: "Server error in admin verification" })
   }
 }
+
+// Middleware to optionally protect routes (sets req.user if token exists, allows guest if not)
+export const optionalProtect = async (req, res, next) => {
+  let token
+
+  if (req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
+    try {
+      token = req.headers.authorization.split(" ")[1]
+      if (token && token !== "null" && token !== "undefined") {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET)
+        req.user = await User.findById(decoded.id).select("-password")
+      }
+    } catch (error) {
+      // Don't throw error, just continue without user (guest checkout)
+      req.user = null
+    }
+  }
+  next()
+}
+
