@@ -54,8 +54,8 @@ const UAE_STATES = ["Abu Dhabi", "Ajman", "Al Ain", "Dubai", "Fujairah", "Ras Al
 const PAYMENT_METHODS = [
   {
     id: "myfatoorah",
-    name: "MyFatoorah (Debit/Credit Card, Apple Pay, Mada)",
-    description: "Pay securely with Debit/Credit Card, Apple Pay, Mada, or KNET via MyFatoorah.",
+    name: "Debit / Credit Card & Apple Pay",
+    description: "Pay securely with Visa, Mastercard, Apple Pay, Mada, or Debit/Credit Card.",
     iconUrls: [
       {
         src: "https://res.cloudinary.com/dyfhsu5v6/image/upload/v1757764222/master_visa_card_q9zo4b.webp",
@@ -83,10 +83,6 @@ const renderPaymentLogos = (id) => {
     case "myfatoorah":
       return (
         <div className="flex items-center gap-1.5">
-          {/* MyFatoorah Badge */}
-          <div className="bg-[#1b84e7] text-white font-extrabold px-2 py-0.5 rounded flex items-center justify-center h-5 text-[9px] tracking-tight select-none">
-            MyFatoorah
-          </div>
           {/* Visa */}
           <div className="bg-[#0033a0] text-white px-2 py-0.5 rounded font-extrabold italic text-[9px] tracking-wider flex items-center justify-center h-5 w-10 select-none">
             VISA
@@ -97,6 +93,14 @@ const renderPaymentLogos = (id) => {
               <circle cx="7" cy="7.5" r="7" fill="#EB001B"/>
               <circle cx="17" cy="7.5" r="7" fill="#F79E1B" fillOpacity="0.8"/>
             </svg>
+          </div>
+          {/* Apple Pay */}
+          <div className="bg-black text-white px-2 py-0.5 rounded flex items-center justify-center h-5 text-[9px] font-semibold tracking-tight select-none">
+            Pay
+          </div>
+          {/* Mada */}
+          <div className="bg-[#007b8a] text-white px-1.5 py-0.5 rounded flex items-center justify-center h-5 text-[9px] font-bold select-none">
+            mada
           </div>
         </div>
       );

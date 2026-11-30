@@ -11,7 +11,7 @@ export const getPaymentMethodDisplay = (order) => {
   const method = order?.actualPaymentMethod || order?.paymentMethod
   switch (method?.toLowerCase()) {
     case 'myfatoorah':
-      return 'MyFatoorah'
+      return 'Debit / Credit Card (Apple Pay)'
     case 'stripe':
       return 'Stripe (Card / Apple Pay)'
     case 'tabby':
