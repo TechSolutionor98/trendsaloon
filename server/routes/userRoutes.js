@@ -470,6 +470,18 @@ router.post(
   })
 );
 
+// @desc    Redirect GET reset-password requests to frontend
+// @route   GET /api/users/reset-password
+// @access  Public
+router.get("/reset-password", (req, res) => {
+  const token = req.query.token ? `?token=${encodeURIComponent(req.query.token)}` : "";
+  let frontendUrl = (process.env.FRONTEND_URL || process.env.CLIENT_URL || "https://trendcosmetica.com").trim().replace(/\/+$/, "");
+  if (frontendUrl.includes("api.")) {
+    frontendUrl = frontendUrl.replace(/https?:\/\/api\./i, "https://");
+  }
+  return res.redirect(302, `${frontendUrl}/reset-password${token}`);
+});
+
 // @desc    Reset password
 // @route   POST /api/users/reset-password
 // @access  Public

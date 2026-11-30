@@ -332,6 +332,17 @@ app.use(autoInvalidateAllCacheOnMutation())
 // tree on every page.
 app.use(["/api/categories", "/api/subcategories", "/api/brands", "/api/banners", "/api/home-sections"], publicCache)
 
+// Fail-safe redirect: If any frontend URL (like reset-password) is accidentally opened on api host,
+// seamlessly redirect user to the frontend storefront website
+app.get(["/reset-password", "/ae-en/reset-password"], (req, res) => {
+  const token = req.query.token ? `?token=${encodeURIComponent(req.query.token)}` : ""
+  let frontendUrl = (process.env.FRONTEND_URL || process.env.CLIENT_URL || "https://trendcosmetica.com").trim().replace(/\/+$/, "")
+  if (frontendUrl.includes("api.")) {
+    frontendUrl = frontendUrl.replace(/https?:\/\/api\./i, "https://")
+  }
+  return res.redirect(302, `${frontendUrl}/reset-password${token}`)
+})
+
 // Routes
 app.use("/api/users", userRoutes)
 app.use("/api/products", productRoutes)
