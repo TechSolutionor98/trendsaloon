@@ -30,34 +30,54 @@ const getMyFatoorahConfig = () => {
   }
 }
 
-// Helper to parse phone numbers into country code and mobile number
+// Helper to parse phone numbers into country code and mobile number (MyFatoorah CustomerMobile max length: 11 digits)
 const parsePhoneNumber = (rawPhone = "") => {
   const cleaned = String(rawPhone || "").replace(/[^0-9+]/g, "")
   if (!cleaned) {
     return { countryCode: "971", mobile: "500000000" }
   }
 
-  // Handle +971... or 00971... or 971...
-  if (cleaned.startsWith("+971")) {
-    return { countryCode: "971", mobile: cleaned.slice(4) }
+  let digits = cleaned.startsWith("+") ? cleaned.slice(1) : cleaned
+  if (digits.startsWith("00")) {
+    digits = digits.slice(2)
   }
-  if (cleaned.startsWith("00971")) {
-    return { countryCode: "971", mobile: cleaned.slice(5) }
-  }
-  if (cleaned.startsWith("971")) {
-    return { countryCode: "971", mobile: cleaned.slice(3) }
-  }
-  if (cleaned.startsWith("05") || cleaned.startsWith("5")) {
-    return { countryCode: "971", mobile: cleaned.startsWith("0") ? cleaned.slice(1) : cleaned }
+  digits = digits.replace(/\D/g, "")
+
+  let countryCode = "971"
+  let mobile = digits
+
+  const knownCodes = ["971", "966", "965", "974", "973", "968", "962", "961", "92", "91", "20", "44", "1"]
+  const hasIntlPrefix = cleaned.startsWith("+") || cleaned.startsWith("00")
+
+  if (hasIntlPrefix) {
+    const matchedCode = knownCodes.find((code) => digits.startsWith(code) && digits.length > code.length + 5)
+    if (matchedCode) {
+      countryCode = matchedCode
+      mobile = digits.slice(matchedCode.length)
+    } else if (digits.length > 10) {
+      countryCode = digits.slice(0, digits.length - 10).slice(0, 3) || "971"
+      mobile = digits.slice(-10)
+    }
+  } else {
+    const matchedLocalCode = ["971", "966", "965", "974", "973", "968"].find(
+      (code) => digits.startsWith(code) && digits.length > code.length + 6
+    )
+    if (matchedLocalCode) {
+      countryCode = matchedLocalCode
+      mobile = digits.slice(matchedLocalCode.length)
+    }
   }
 
-  // Default fallback for international or local
-  if (cleaned.startsWith("+")) {
-    const withoutPlus = cleaned.slice(1)
-    return { countryCode: withoutPlus.slice(0, 3), mobile: withoutPlus.slice(3) }
+  // Strip leading zero after country code extraction and enforce MyFatoorah's 11-char max limit
+  mobile = mobile.replace(/^0+/, "")
+  if (mobile.length > 11) {
+    mobile = mobile.slice(-11)
+  }
+  if (mobile.length < 5) {
+    mobile = "500000000"
   }
 
-  return { countryCode: "971", mobile: cleaned }
+  return { countryCode, mobile }
 }
 
 /**
