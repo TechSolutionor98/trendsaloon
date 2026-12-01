@@ -389,8 +389,8 @@ router.post("/verify/:orderId", optionalProtect, async (req, res) => {
     const transactions = Array.isArray(invoiceData.InvoiceTransactions)
       ? invoiceData.InvoiceTransactions
       : []
-    const successfulTxn = transactions.find(
-      (t) => String(t.TransactionStatus || "").toUpperCase() === "SUCCSS"
+    const successfulTxn = transactions.find((t) =>
+      ["SUCCSS", "SUCCESS"].includes(String(t.TransactionStatus || "").toUpperCase())
     )
 
     const isPaid = invoiceStatus === "PAID" || Boolean(successfulTxn)
@@ -490,7 +490,7 @@ router.post("/webhook", async (req, res) => {
     }
 
     // If transactionStatus indicates success, or verify with GetPaymentStatus
-    if (transactionStatus === "SUCCSS") {
+    if (["SUCCSS", "SUCCESS"].includes(transactionStatus)) {
       order.isPaid = true
       order.paidAt = new Date()
       order.paymentMethod = "myfatoorah"
