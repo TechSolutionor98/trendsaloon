@@ -29,7 +29,7 @@ export default function CookiesAndPolicy() {
             <TranslatedText>Cookies & Tracking Technologies</TranslatedText>
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Understanding how we use cookies and tracking technologies to improve your experience at Grabatoz.ae
+            Understanding how we use cookies and tracking technologies to improve your experience at TrendCosmetica.com
           </p>
 
           {/* Language Switch Button - Commented out until Arabic version is created */}
@@ -170,7 +170,7 @@ We use necessary cookies for app navigation, basic functions, and security purpo
               <li>Right to data portability</li>
             </ul>
             <p className="mt-4">
-              For data protection inquiries, contact: <strong>customercare@grabatoz.ae</strong>
+              For data protection inquiries, contact: <strong>support@trendcosmetica.com</strong>
             </p>
           </div>
         </section>
@@ -236,7 +236,7 @@ We use necessary cookies for app navigation, basic functions, and security purpo
           <div className="space-y-4 text-gray-700">
             <p>
             This privacy notice may be updated periodically due to legal changes or new features. We recommend checking it regularly for updates.
-            For any privacy-related inquiries, please contact us at customercare@grabatoz.ae             </p>
+            For any privacy-related inquiries, please contact us at support@trendcosmetica.com             </p>
           </div>
         </section>
 
@@ -262,7 +262,7 @@ We use necessary cookies for app navigation, basic functions, and security purpo
           </div>
 
           <div className="space-y-4 text-gray-700">
-          <p>By using the Site, you consent to the collection and use of the information you disclose on the website grabatoz.ae by Crown Excel General Trading LLC. If we decide to change our Privacy Policy, we will post those changes on this page so that you are always aware of what information we collect, how we use it, and under what circumstances we disclose it</p>
+          <p>By using the Site, you consent to the collection and use of the information you disclose on the website trendcosmetica.com by Trend Cosmetica. If we decide to change our Privacy Policy, we will post those changes on this page so that you are always aware of what information we collect, how we use it, and under what circumstances we disclose it</p>
           </div>
         </section>
 
@@ -282,8 +282,8 @@ We use necessary cookies for app navigation, basic functions, and security purpo
                 <Phone className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1"><TranslatedText>Phone</TranslatedText></h3>
-              <a href="tel:+9710505033860" className="text-black">
-                +971 0505033860
+              <a href="tel:+971559740849" className="text-black">
+                +971 559 740 849
               </a>
             </div>
 
@@ -292,8 +292,8 @@ We use necessary cookies for app navigation, basic functions, and security purpo
                 <Mail className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1"><TranslatedText>Email</TranslatedText></h3>
-              <a href="mailto:customercare@grabatoz.ae" className="text-black">
-                customercare@grabatoz.ae
+              <a href="mailto:support@trendcosmetica.com" className="text-black">
+                support@trendcosmetica.com
               </a>
             </div>
 
@@ -310,14 +310,14 @@ We use necessary cookies for app navigation, basic functions, and security purpo
                 <MapPin className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1"><TranslatedText>Address</TranslatedText></h3>
-              <p className="text-black"><TranslatedText>P.O. Box 241975, Dubai, UAE</TranslatedText></p>
+              <p className="text-black"><TranslatedText>Al Yasmeen, Ajman, UAE</TranslatedText></p>
             </div>
           </div>
 
           <div className="text-center pt-4 border-t border-gray-700">
             <p className="text-black">
-              <strong>Grabatoz.ae</strong><br />
-              <b><TranslatedText>Powered by Crown Excel General Trading LLC</TranslatedText></b>
+              <strong>TrendCosmetica.com</strong><br />
+              <b><TranslatedText>Powered by Trend Cosmetica</TranslatedText></b>
             </p>
           </div>
         </div>

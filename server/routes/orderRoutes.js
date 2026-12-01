@@ -192,36 +192,45 @@ router.post(
       fields.filter(([key]) => !String(source?.[key] ?? "").trim()).map(([, label]) => label)
 
     if (deliveryType === "home") {
-      // The post code is deliberately NOT required. The UAE does not use postal
-      // codes, the address form marks the field optional, and requiring it here
-      // rejected orders the customer had filled in correctly -- the card and
-      // instalment paths skip the client's own check for exactly that reason,
-      // so the first the customer heard of it was a 400 at checkout.
-      const missing = namedMissing(shippingAddress, [
-        ["name", "full name"],
-        ["email", "email address"],
-        ["phone", "phone number"],
-        ["address", "street address"],
-        ["city", "city"],
-        ["state", "state or emirate"],
-      ])
+      // Logged-in shoppers provide full delivery details; unauthenticated guests
+      // are only required to provide their full name (email, phone, and address are optional).
+      const requiredHomeFields = req.user
+        ? [
+            ["name", "full name"],
+            ["email", "email address"],
+            ["phone", "phone number"],
+            ["address", "street address"],
+            ["city", "city"],
+            ["state", "state or emirate"],
+          ]
+        : [["name", "full name"]]
+
+      const missing = namedMissing(shippingAddress, requiredHomeFields)
 
       if (!shippingAddress || missing.length > 0) {
         res.status(400)
         throw new Error(
           shippingAddress
-            ? `Please add your ${missing.join(", ")} to the delivery address.`
-            : "A delivery address is required for home delivery.",
+            ? `Please add your ${missing.join(", ")} to the delivery details.`
+            : "Customer details are required for checkout.",
         )
       }
     }
 
     if (deliveryType === "pickup") {
-      const missing = namedMissing(pickupDetails, [
-        ["phone", "phone number"],
-        ["location", "collection branch"],
-        ["storeId", "collection branch"],
-      ])
+      const requiredPickupFields = req.user
+        ? [
+            ["phone", "phone number"],
+            ["location", "collection branch"],
+            ["storeId", "collection branch"],
+          ]
+        : [
+            ["name", "full name"],
+            ["location", "collection branch"],
+            ["storeId", "collection branch"],
+          ]
+
+      const missing = namedMissing(pickupDetails, requiredPickupFields)
 
       if (!pickupDetails || missing.length > 0) {
         res.status(400)

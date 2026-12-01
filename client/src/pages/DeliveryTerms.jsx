@@ -10,7 +10,7 @@ export default function DeliveryInfo() {
           {/* Header */}
           <div className="text-center">
             <h1 className="text-3xl font-bold text-gray-900 mb-2"><TranslatedText>Delivery Information</TranslatedText></h1>
-            <p className="text-lg text-lime-500 font-semibold">Grabatoz, Powered by Crown Excel General Trading LLC</p>
+            <p className="text-lg text-lime-500 font-semibold">Trend Saloon, Powered by Trend Cosmetica</p>
             <p className="text-gray-600 mt-2">
               <TranslatedText>we are committed to delivering your orders efficiently and reliably across the United Arab Emirates. Please review the following delivery options, charges, and terms:</TranslatedText>
             </p>
@@ -84,7 +84,7 @@ export default function DeliveryInfo() {
           <div className="bg-lime-50 p-6 rounded-lg border-l-4 border-lime-500">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4 flex items-center">🏪 <TranslatedText>In-Store Pickup</TranslatedText></h2>
             <p className="text-gray-700 mb-4">
-              Collect your items from designated in-store pickup Grabatoz Powered by Crown Excel General Trading LLC offer
+              Collect your items from designated in-store pickup Trend Saloon Powered by Trend Cosmetica offer
               4 locations at Dubai UAE for in-store Pickup.
             </p>
   
@@ -119,7 +119,7 @@ export default function DeliveryInfo() {
           <div className="bg-lime-50 p-6 rounded-lg border-l-4 border-lime-500">
             <h2 className="text-2xl font-semibold text-lime-500 mb-4"><TranslatedText>Delivery Policy for Retail</TranslatedText></h2>
             <p className="text-gray-700 mb-4">
-              At Grabatoz, powered by Crown Excel General Trading LLC, we are committed to providing a smooth, reliable,
+              At Trend Saloon, powered by Trend Cosmetica, we are committed to providing a smooth, reliable,
               and express delivery experience. As part of our promise, all standard deliveries are handled on a priority
               basis. However, delivery times may vary depending on product availability, address confirmation, and
               serviceability in remote or urban areas as per our trusted courier partners.
@@ -171,7 +171,7 @@ export default function DeliveryInfo() {
           <div className="bg-lime-50 p-6 rounded-lg border-l-4 border-lime-500">
             <h2 className="text-2xl font-semibold text-lime-500 mb-4"><TranslatedText>Bulk Orders Delivery Information</TranslatedText></h2>
             <p className="text-gray-700 mb-4">
-              At Grabatoz, powered by Crown Excel General Trading LLC, we are pleased to accommodate bulk orders. However,
+              At Trend Saloon, powered by Trend Cosmetica, we are pleased to accommodate bulk orders. However,
               please note the following important information regarding shipping:
             </p>
   
@@ -219,14 +219,14 @@ export default function DeliveryInfo() {
           {/* Contact Information */}
           <div className="bg-lime-100 p-6 rounded-lg border-2 border-lime-500">
             <div className="text-center">
-              <h3 className="text-xl font-semibold text-lime-500 mb-2">Grabatoz.ae</h3>
-              <p className="text-gray-700 mb-4">Powered by Crown Excel General Trading LLC</p>
-              <p className="text-gray-700 mb-4">P.O. Box No: 241975, Dubai, UAE</p>
+              <h3 className="text-xl font-semibold text-lime-500 mb-2">TrendCosmetica.com</h3>
+              <p className="text-gray-700 mb-4">Powered by Trend Cosmetica</p>
+              <p className="text-gray-700 mb-4">Al Yasmeen, Ajman, UAE</p>
   
               <div className="space-y-2">
                 <h4 className="text-lg font-semibold text-lime-500"><TranslatedText>Customer Service:</TranslatedText></h4>
-                <p className="text-gray-700">📞 Tel: +971 0505033860</p>
-                <p className="text-gray-700">✉️ Email: customercare@grabatoz.ae</p>
+                <p className="text-gray-700">📞 Tel: +971 559 740 849</p>
+                <p className="text-gray-700">✉️ Email: support@trendcosmetica.com</p>
                 <p className="text-gray-700">🕒 Customer service hours: Every day from 9:00 AM to 7:00 PM</p>
               </div>
   

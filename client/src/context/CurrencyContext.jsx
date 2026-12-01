@@ -88,28 +88,24 @@ const ALL_PRESETS_MAP = new Map([
 ])
 
 export const CurrencyProvider = ({ children }) => {
-  const [countries, setCountries] = useState(DEFAULT_GCC_COUNTRIES)
-  const [selectedCountryCode, setSelectedCountryCode] = useState(() => {
-    return localStorage.getItem("selected-country-code") || "AE"
-  })
+  const uaeOnlyCountry = DEFAULT_GCC_COUNTRIES[0]
+  const [countries, setCountries] = useState([uaeOnlyCountry])
+  const [selectedCountryCode, setSelectedCountryCode] = useState("AE")
   const [loading, setLoading] = useState(true)
 
-  // Fetch active countries from public API
+  // Fetch UAE country config from public API if available, keeping store UAE-only (AED)
   const fetchCountries = useCallback(async () => {
     try {
       setLoading(true)
       const res = await axios.get(`${config.API_URL}/api/countries/public`)
       if (Array.isArray(res.data) && res.data.length > 0) {
-        // Only include countries active in backend API
-        const activeList = res.data.map((apiC) => {
-          const codeUpper = apiC.code?.toUpperCase()
-          const preset = ALL_PRESETS_MAP.get(codeUpper) || {}
-          return {
-            ...preset,
-            ...apiC,
-          }
-        })
-        setCountries(activeList)
+        const apiUae = res.data.find((apiC) => apiC.code?.toUpperCase() === "AE")
+        if (apiUae) {
+          const preset = ALL_PRESETS_MAP.get("AE") || {}
+          setCountries([{ ...uaeOnlyCountry, ...preset, ...apiUae, code: "AE", name: "UAE", currencyCode: "AED", currencySymbol: "AED", effectiveRate: 1.0 }])
+        } else {
+          setCountries([uaeOnlyCountry])
+        }
       }
     } catch (err) {
       console.warn("Failed to fetch active countries, using defaults:", err.message)
@@ -123,26 +119,16 @@ export const CurrencyProvider = ({ children }) => {
   }, [fetchCountries])
 
   useEffect(() => {
-    const handleCountryChanged = (e) => {
-      if (e.detail) {
-        setSelectedCountryCode(String(e.detail).toUpperCase())
-      }
-    }
-    window.addEventListener("country-changed", handleCountryChanged)
-    return () => window.removeEventListener("country-changed", handleCountryChanged)
+    localStorage.setItem("selected-country-code", "AE")
+    setSelectedCountryCode("AE")
   }, [])
 
-  // Current active country object
-  const currentCountry =
-    countries.find((c) => c.code.toUpperCase() === selectedCountryCode.toUpperCase()) ||
-    countries.find((c) => c.isDefault) ||
-    DEFAULT_GCC_COUNTRIES[0]
+  // Current active country object (always UAE)
+  const currentCountry = countries[0] || uaeOnlyCountry
 
-  const changeCountry = useCallback((countryCode) => {
-    if (!countryCode) return
-    const upperCode = String(countryCode).toUpperCase()
-    setSelectedCountryCode(upperCode)
-    localStorage.setItem("selected-country-code", upperCode)
+  const changeCountry = useCallback(() => {
+    setSelectedCountryCode("AE")
+    localStorage.setItem("selected-country-code", "AE")
   }, [])
 
   /**

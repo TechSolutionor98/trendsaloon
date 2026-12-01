@@ -871,18 +871,13 @@ const Profile = () => {
 
               <div>
                 <label className="block text-xs font-bold text-gray-700 uppercase mb-1">Country *</label>
-                <select
-                  required
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-lime-500 focus:border-transparent outline-none text-sm"
-                  value={addressDetails.country || currentCountry?.name || "UAE"}
-                  onChange={(e) => setAddressDetails({ ...addressDetails, country: e.target.value })}
-                >
-                  {(countries || []).map((c) => (
-                    <option key={c.code} value={c.name}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
+                <input
+                  type="text"
+                  readOnly
+                  disabled
+                  className="w-full px-4 py-2.5 border border-gray-300 rounded-xl bg-gray-100 text-gray-700 font-medium text-sm cursor-not-allowed"
+                  value="UAE"
+                />
               </div>
 
               <div>

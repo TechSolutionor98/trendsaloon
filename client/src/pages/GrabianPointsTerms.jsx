@@ -8,18 +8,18 @@ import GrabCoin from "../components/GrabCoin"
 const SECTIONS = [
   { number: "1", title: "Overview" },
   { number: "2", title: "Programme Eligibility" },
-  { number: "3", title: "Earning Grabian Points" },
-  { number: "4", title: "When Grabian Points Are Credited" },
+  { number: "3", title: "Earning Trend Points" },
+  { number: "4", title: "When Trend Points Are Credited" },
   { number: "5", title: "Returns, Refunds and Cancellations" },
-  { number: "6", title: "Using Grabian Points" },
-  { number: "7", title: "No Expiry of Grabian Points" },
+  { number: "6", title: "Using Trend Points" },
+  { number: "7", title: "No Expiry of Trend Points" },
   { number: "8", title: "Points Balance" },
-  { number: "9", title: "Grabian Points Have No Cash Value" },
+  { number: "9", title: "Trend Points Have No Cash Value" },
   { number: "10", title: "Promotional and Bonus Points" },
   { number: "11", title: "Programme Abuse and Fraud" },
   { number: "12", title: "Incorrectly Awarded Points" },
   { number: "13", title: "Account Closure" },
-  { number: "14", title: "Changes to the Grabian Points Programme" },
+  { number: "14", title: "Changes to the Trend Points Programme" },
   { number: "15", title: "Programme Suspension or Termination" },
   { number: "16", title: "No Guarantee of Points" },
   { number: "17", title: "Technical Issues and System Errors" },
@@ -93,7 +93,7 @@ function useActiveClause() {
   return activeId
 }
 
-export default function GrabianPointsTerms() {
+export default function TrendPointsTerms() {
   const activeId = useActiveClause()
 
   // Scrolling is done here rather than letting the browser follow the anchor, so the
@@ -134,7 +134,7 @@ export default function GrabianPointsTerms() {
             </span>
             <div>
               <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
-                <TranslatedText>Grabian Points Programme – Terms &amp; Conditions</TranslatedText>
+                <TranslatedText>Trend Points Programme – Terms &amp; Conditions</TranslatedText>
               </h1>
               <p className="mt-1 text-sm font-medium text-gray-500">Effective Date: [Insert Date]</p>
             </div>
@@ -167,17 +167,17 @@ export default function GrabianPointsTerms() {
         <main className="min-w-0 flex-1 space-y-10">
           <Clause number="1" title="Overview">
             <p>
-              The Grabian Points Programme (“Grabian Points” or “Programme”) is a customer loyalty and rewards
-              programme offered by Grabatoz.
+              The Trend Points Programme (“Trend Points” or “Programme”) is a customer loyalty and rewards
+              programme offered by Trend Saloon.
             </p>
             <p>
-              The Programme allows eligible Grabatoz customers (“Members”) to earn Grabian Points through eligible
-              purchases and other activities specified by Grabatoz. Accumulated points can be used to purchase
-              products or receive discounts on purchases from Grabatoz, subject to these Terms &amp; Conditions.
+              The Programme allows eligible Trend Saloon customers (“Members”) to earn Trend Points through eligible
+              purchases and other activities specified by Trend Saloon. Accumulated points can be used to purchase
+              products or receive discounts on purchases from Trend Saloon, subject to these Terms &amp; Conditions.
             </p>
-            <p>Grabatoz is an online store operated by Crown Excel General Trading LLC.</p>
+            <p>Trend Saloon is an online store operated by Trend Cosmetica.</p>
             <p>
-              By participating in the Grabian Points Programme, earning or using Grabian Points, you acknowledge that
+              By participating in the Trend Points Programme, earning or using Trend Points, you acknowledge that
               you have read, understood, and agreed to these Terms &amp; Conditions.
             </p>
           </Clause>
@@ -185,7 +185,7 @@ export default function GrabianPointsTerms() {
           <Clause number="2" title="Programme Eligibility">
             <SubClause number="2.1" title="Eligible Customers">
               <p>
-                The Grabian Points Programme is available to eligible customers with a valid Grabatoz account.
+                The Trend Points Programme is available to eligible customers with a valid Trend Saloon account.
               </p>
               <p>
                 Customers must provide accurate and up-to-date account information to participate in the Programme.
@@ -194,27 +194,27 @@ export default function GrabianPointsTerms() {
 
             <SubClause number="2.2" title="One Account Per Customer">
               <p>
-                Each customer may maintain only one Grabatoz account for the purpose of earning and using Grabian
+                Each customer may maintain only one Trend Saloon account for the purpose of earning and using Trend
                 Points.
               </p>
               <p>Creating or using multiple accounts to obtain additional points or benefits is not permitted.</p>
             </SubClause>
           </Clause>
 
-          <Clause number="3" title="Earning Grabian Points">
-            <p>Members earn Grabian Points based on the value of their qualifying purchases from Grabatoz.</p>
-            <p>Unless otherwise stated by Grabatoz:</p>
-            <p className="font-semibold text-gray-900">100 Grabian Points = AED 1</p>
+          <Clause number="3" title="Earning Trend Points">
+            <p>Members earn Trend Points based on the value of their qualifying purchases from Trend Saloon.</p>
+            <p>Unless otherwise stated by Trend Saloon:</p>
+            <p className="font-semibold text-gray-900">100 Trend Points = AED 1</p>
             <p>The applicable points will be calculated based on the qualifying value of the order.</p>
             <p>
-              Grabian Points may be earned when purchasing any product available for purchase through Grabatoz,
+              Trend Points may be earned when purchasing any product available for purchase through Trend Saloon,
               unless a specific promotion or programme rule states otherwise.
             </p>
           </Clause>
 
-          <Clause number="4" title="When Grabian Points Are Credited">
+          <Clause number="4" title="When Trend Points Are Credited">
             <p>
-              Grabian Points will be credited to the Member's Grabatoz account once the qualifying order has been
+              Trend Points will be credited to the Member's Trend Saloon account once the qualifying order has been
               successfully delivered.
             </p>
             <p>
@@ -228,7 +228,7 @@ export default function GrabianPointsTerms() {
           </Clause>
 
           <Clause number="5" title="Returns, Refunds and Cancellations">
-            <p>If an order for which Grabian Points have been awarded is subsequently:</p>
+            <p>If an order for which Trend Points have been awarded is subsequently:</p>
             <Bullets
               items={[
                 "Cancelled;",
@@ -239,96 +239,96 @@ export default function GrabianPointsTerms() {
               ]}
             />
             <p>
-              Grabatoz reserves the right to remove or reverse the Grabian Points awarded for that transaction.
+              Trend Saloon reserves the right to remove or reverse the Trend Points awarded for that transaction.
             </p>
             <p>For partially refunded orders, the points may be adjusted according to the final qualifying order value.</p>
             <p>
               If points earned from a transaction have already been used before the transaction is returned or
-              refunded, Grabatoz may deduct the corresponding points from the Member's account.
+              refunded, Trend Saloon may deduct the corresponding points from the Member's account.
             </p>
           </Clause>
 
-          <Clause number="6" title="Using Grabian Points">
-            <p>Members may use their available Grabian Points to purchase products available on Grabatoz.</p>
+          <Clause number="6" title="Using Trend Points">
+            <p>Members may use their available Trend Points to purchase products available on Trend Saloon.</p>
             <p>The value of the points is:</p>
-            <p className="font-semibold text-gray-900">100 Grabian Points = AED 1</p>
+            <p className="font-semibold text-gray-900">100 Trend Points = AED 1</p>
             <p>
-              A Member may use Grabian Points toward a purchase when they have sufficient points to cover the
+              A Member may use Trend Points toward a purchase when they have sufficient points to cover the
               applicable product or purchase value.
             </p>
 
-            <SubClause number="6.1" title="Full Payment Using Grabian Points">
+            <SubClause number="6.1" title="Full Payment Using Trend Points">
               <p>
-                Where the Member has enough Grabian Points to cover the applicable purchase amount, the Member may
+                Where the Member has enough Trend Points to cover the applicable purchase amount, the Member may
                 use their points to pay for the purchase.
               </p>
               <p>For example:</p>
               <p>
-                If a product costs AED 500, The Member must have at least 50,000 Grabian Points to cover AED 500
-                value full purchase using Grabian Points.
+                If a product costs AED 500, The Member must have at least 50,000 Trend Points to cover AED 500
+                value full purchase using Trend Points.
               </p>
             </SubClause>
 
-            <SubClause number="6.2" title="Partial Payment Using Grabian Points">
+            <SubClause number="6.2" title="Partial Payment Using Trend Points">
               <p>
-                Where permitted by the Grabatoz checkout system, Members may also use available Grabian Points toward
+                Where permitted by the Trend Saloon checkout system, Members may also use available Trend Points toward
                 part of a purchase and pay the remaining amount using an available payment method.
               </p>
-              <p>The availability of partial payment may depend on the checkout options provided by Grabatoz.</p>
+              <p>The availability of partial payment may depend on the checkout options provided by Trend Saloon.</p>
             </SubClause>
 
             <SubClause number="6.3" title="Product Eligibility">
               <p>
-                Grabian Points may be used to purchase any product available on Grabatoz, unless Grabatoz
+                Trend Points may be used to purchase any product available on Trend Saloon, unless Trend Saloon
                 specifically states that a particular product, category, promotion, or transaction is excluded from
                 points redemption.
               </p>
             </SubClause>
           </Clause>
 
-          <Clause number="7" title="No Expiry of Grabian Points">
-            <p>Grabian Points do not expire.</p>
+          <Clause number="7" title="No Expiry of Trend Points">
+            <p>Trend Points do not expire.</p>
             <p>
               Once earned and credited to a Member's account, points will remain available for the Member to use for
-              as long as the Grabian Points Programme remains active and the Member's account remains eligible.
+              as long as the Trend Points Programme remains active and the Member's account remains eligible.
             </p>
             <p>Members may use their accumulated points whenever they choose, subject to the applicable Programme rules.</p>
-            <p>Grabian Points do not expire simply because they have remained unused for a certain period.</p>
+            <p>Trend Points do not expire simply because they have remained unused for a certain period.</p>
           </Clause>
 
           <Clause number="8" title="Points Balance">
             <p>
-              Members can view their available Grabian Points through their Grabatoz account, where the points
+              Members can view their available Trend Points through their Trend Saloon account, where the points
               balance functionality is available.
             </p>
             <p>
-              The points balance displayed in the Member's Grabatoz account will be considered the official points
+              The points balance displayed in the Member's Trend Saloon account will be considered the official points
               balance, subject to correction of technical errors, system errors, refunds, returns, or other
               legitimate account adjustments.
             </p>
-            <p>Members should contact Grabatoz if they believe their points balance is incorrect.</p>
+            <p>Members should contact Trend Saloon if they believe their points balance is incorrect.</p>
           </Clause>
 
-          <Clause number="9" title="Grabian Points Have No Cash Value">
+          <Clause number="9" title="Trend Points Have No Cash Value">
             <p>
-              Grabian Points are loyalty rewards provided by Grabatoz and are not cash or a cash-equivalent balance.
+              Trend Points are loyalty rewards provided by Trend Saloon and are not cash or a cash-equivalent balance.
             </p>
             <p>Unless expressly stated otherwise:</p>
             <Bullets
               items={[
-                "Grabian Points cannot be withdrawn as cash.",
-                "Grabian Points cannot be transferred to a bank account.",
-                "Grabian Points cannot be exchanged for cash.",
-                "Grabian Points cannot be sold.",
-                "Grabian Points cannot be transferred to another customer's account.",
-                "Grabian Points can only be used through the redemption methods provided by Grabatoz.",
+                "Trend Points cannot be withdrawn as cash.",
+                "Trend Points cannot be transferred to a bank account.",
+                "Trend Points cannot be exchanged for cash.",
+                "Trend Points cannot be sold.",
+                "Trend Points cannot be transferred to another customer's account.",
+                "Trend Points can only be used through the redemption methods provided by Trend Saloon.",
               ]}
             />
           </Clause>
 
           <Clause number="10" title="Promotional and Bonus Points">
             <p>
-              Grabatoz may occasionally offer additional or bonus Grabian Points through special promotions,
+              Trend Saloon may occasionally offer additional or bonus Trend Points through special promotions,
               campaigns, or customer activities.
             </p>
             <p>Promotional points may be subject to additional terms, including:</p>
@@ -347,8 +347,8 @@ export default function GrabianPointsTerms() {
 
           <Clause number="11" title="Programme Abuse and Fraud">
             <p>
-              Grabatoz reserves the right to investigate activity that appears fraudulent, abusive, misleading,
-              manipulated, or inconsistent with the purpose of the Grabian Points Programme.
+              Trend Saloon reserves the right to investigate activity that appears fraudulent, abusive, misleading,
+              manipulated, or inconsistent with the purpose of the Trend Points Programme.
             </p>
             <p>Prohibited activities may include:</p>
             <Bullets
@@ -360,10 +360,10 @@ export default function GrabianPointsTerms() {
                 "Using bots, scripts, automated systems, or unauthorized methods.",
                 "Repeatedly placing and cancelling orders for the purpose of obtaining points.",
                 "Selling or transferring points without authorization.",
-                "Any other activity that Grabatoz reasonably determines to be fraudulent or abusive.",
+                "Any other activity that Trend Saloon reasonably determines to be fraudulent or abusive.",
               ]}
             />
-            <p>Where abuse or fraudulent activity is identified or reasonably suspected, Grabatoz may:</p>
+            <p>Where abuse or fraudulent activity is identified or reasonably suspected, Trend Saloon may:</p>
             <Bullets
               items={[
                 "Cancel pending points.",
@@ -377,7 +377,7 @@ export default function GrabianPointsTerms() {
           </Clause>
 
           <Clause number="12" title="Incorrectly Awarded Points">
-            <p>Grabatoz reserves the right to correct or remove points that were incorrectly credited due to:</p>
+            <p>Trend Saloon reserves the right to correct or remove points that were incorrectly credited due to:</p>
             <Bullets
               items={[
                 "Technical errors.",
@@ -390,24 +390,24 @@ export default function GrabianPointsTerms() {
                 "Other circumstances resulting in an incorrect points balance.",
               ]}
             />
-            <p>If points were incorrectly awarded, Grabatoz may adjust the Member's points balance accordingly.</p>
+            <p>If points were incorrectly awarded, Trend Saloon may adjust the Member's points balance accordingly.</p>
           </Clause>
 
           <Clause number="13" title="Account Closure">
             <p>
-              If a Member voluntarily closes their Grabatoz account, any unused Grabian Points associated with that
+              If a Member voluntarily closes their Trend Saloon account, any unused Trend Points associated with that
               account may become unavailable.
             </p>
             <p>
-              If Grabatoz suspends or terminates an account due to fraud, abuse, violation of these Terms &amp;
-              Conditions, or violation of other applicable Grabatoz terms, Grabatoz may cancel any unused Grabian
+              If Trend Saloon suspends or terminates an account due to fraud, abuse, violation of these Terms &amp;
+              Conditions, or violation of other applicable Trend Saloon terms, Trend Saloon may cancel any unused Trend
               Points associated with that account.
             </p>
           </Clause>
 
-          <Clause number="14" title="Changes to the Grabian Points Programme">
+          <Clause number="14" title="Changes to the Trend Points Programme">
             <p>
-              Grabatoz reserves the right to modify, suspend, or terminate the Grabian Points Programme at any time,
+              Trend Saloon reserves the right to modify, suspend, or terminate the Trend Points Programme at any time,
               subject to applicable law.
             </p>
             <p>Changes may include:</p>
@@ -423,18 +423,18 @@ export default function GrabianPointsTerms() {
               ]}
             />
             <p>
-              Any changes may be communicated through the Grabatoz website, app, customer account, promotional
+              Any changes may be communicated through the Trend Saloon website, app, customer account, promotional
               materials, email, or other official communication channels.
             </p>
             <p>
               Unless otherwise required by law, changes will apply prospectively from the effective date communicated
-              by Grabatoz.
+              by Trend Saloon.
             </p>
           </Clause>
 
           <Clause number="15" title="Programme Suspension or Termination">
             <p>
-              Grabatoz may temporarily suspend or permanently terminate the Grabian Points Programme where reasonably
+              Trend Saloon may temporarily suspend or permanently terminate the Trend Points Programme where reasonably
               necessary, including for:
             </p>
             <Bullets
@@ -444,19 +444,19 @@ export default function GrabianPointsTerms() {
                 "Fraud prevention.",
                 "Operational reasons.",
                 "Business reasons.",
-                "Changes to the Grabatoz loyalty programme.",
+                "Changes to the Trend Saloon loyalty programme.",
                 "Legal or regulatory requirements.",
               ]}
             />
             <p>
-              Where reasonably practicable, Grabatoz may provide notice of significant changes or termination through
+              Where reasonably practicable, Trend Saloon may provide notice of significant changes or termination through
               its official communication channels.
             </p>
           </Clause>
 
           <Clause number="16" title="No Guarantee of Points">
             <p>
-              Participation in the Grabian Points Programme does not guarantee that a Member will receive a
+              Participation in the Trend Points Programme does not guarantee that a Member will receive a
               particular number of points.
             </p>
             <p>
@@ -464,27 +464,27 @@ export default function GrabianPointsTerms() {
               requirements.
             </p>
             <p>
-              Grabatoz may also limit or exclude points for specific transactions where expressly communicated to
+              Trend Saloon may also limit or exclude points for specific transactions where expressly communicated to
               customers.
             </p>
           </Clause>
 
           <Clause number="17" title="Technical Issues and System Errors">
             <p>
-              Grabatoz is not responsible for delays or errors in points crediting caused by technical issues, system
-              failures, incorrect information, third-party services, or circumstances beyond Grabatoz's reasonable
+              Trend Saloon is not responsible for delays or errors in points crediting caused by technical issues, system
+              failures, incorrect information, third-party services, or circumstances beyond Trend Saloon's reasonable
               control.
             </p>
             <p>
-              Where a technical or system error results in an incorrect points balance, Grabatoz reserves the right
+              Where a technical or system error results in an incorrect points balance, Trend Saloon reserves the right
               to correct the balance.
             </p>
           </Clause>
 
           <Clause number="18" title="General Terms">
             <p>
-              Participation in the Grabian Points Programme is subject to these Terms &amp; Conditions, the
-              applicable Grabatoz website and account terms, and any additional terms communicated in connection with
+              Participation in the Trend Points Programme is subject to these Terms &amp; Conditions, the
+              applicable Trend Saloon website and account terms, and any additional terms communicated in connection with
               specific promotions or rewards.
             </p>
             <p>
@@ -492,7 +492,7 @@ export default function GrabianPointsTerms() {
               specific promotional terms may apply to the extent expressly stated.
             </p>
             <p>
-              By participating in the Grabian Points Programme, you acknowledge that you have read, understood, and
+              By participating in the Trend Points Programme, you acknowledge that you have read, understood, and
               agreed to these Terms &amp; Conditions.
             </p>
           </Clause>
@@ -500,9 +500,9 @@ export default function GrabianPointsTerms() {
           <div className="border-t border-gray-200 pt-6 text-center space-y-1">
             <p className="flex items-center justify-center gap-2 font-semibold text-gray-900">
               <FileText className="h-4 w-4 text-lime-600" />
-              Grabatoz
+              Trend Saloon
             </p>
-            <p className="text-sm text-gray-600">Powered by Crown Excel General Trading LLC</p>
+            <p className="text-sm text-gray-600">Powered by Trend Cosmetica</p>
           </div>
         </main>
       </div>

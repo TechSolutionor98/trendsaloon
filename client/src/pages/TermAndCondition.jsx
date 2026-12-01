@@ -29,7 +29,7 @@ export default function TermsAndConditions() {
             <TranslatedText>Terms & Conditions</TranslatedText>
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Welcome to Grabatoz.ae, a service by Crown Excel General Trading LLC. Understanding our terms and your rights when using our services.
+            Welcome to TrendCosmetica.com, a service by Trend Cosmetica. Understanding our terms and your rights when using our services.
           </p>
           
           {/* Language Switch Button - Commented out until Arabic version is created */}
@@ -59,19 +59,19 @@ export default function TermsAndConditions() {
               <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>Introduction</TranslatedText></h2>
               <div className="text-gray-700 leading-relaxed space-y-4">
                 <p>
-                  Welcome to Grabatoz.ae, a service provided by Crown Excel General Trading LLC, United Arab Emirates. By accessing or using Grabatoz.ae or any associated services, you acknowledge and agree to the terms and conditions outlined below. These terms apply to all users of the site, including without limitation vendors, customers, merchants, and/or contributors of content.
+                  Welcome to TrendCosmetica.com, a service provided by Trend Cosmetica, United Arab Emirates. By accessing or using TrendCosmetica.com or any associated services, you acknowledge and agree to the terms and conditions outlined below. These terms apply to all users of the site, including without limitation vendors, customers, merchants, and/or contributors of content.
                 </p>
                 <p>
-                  All products and services displayed on Grabatoz.ae constitute an “invitation to offer.” Your order represents an “offer” to purchase, which is subject to acceptance by Grabatoz.
+                  All products and services displayed on TrendCosmetica.com constitute an “invitation to offer.” Your order represents an “offer” to purchase, which is subject to acceptance by Trend Saloon.
                 </p>
                 <p>
-                  Upon placing an order, you will receive an email confirming receipt of your order. This confirmation does not signify acceptance of your order. Acceptance will only occur once the product(s) have been confirmed and dispatched by Grabatoz.
+                  Upon placing an order, you will receive an email confirming receipt of your order. This confirmation does not signify acceptance of your order. Acceptance will only occur once the product(s) have been confirmed and dispatched by Trend Saloon.
                 </p>
                 <p>
                   You will receive confirmation emails at each stage of the order process. Once your order is confirmed, we will proceed with order preparation and delivery.
                 </p>
                 <p>
-                  However, Grabatoz reserves the right to cancel any order at its sole discretion at any time prior to dispatch and delivery. In such cases, if payment has already been received, the applicable refund will be processed to the customer.
+                  However, Trend Saloon reserves the right to cancel any order at its sole discretion at any time prior to dispatch and delivery. In such cases, if payment has already been received, the applicable refund will be processed to the customer.
                 </p>
                 <p>
                   For further clarification or assistance regarding orders and payments, our customer support team is available to assist you.
@@ -95,10 +95,10 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>1. Membership Eligibility</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>The services of Grabatoz.ae are only available to individuals who are legally eligible to enter into contracts as per UAE laws.</p>
+                  <p>The services of TrendCosmetica.com are only available to individuals who are legally eligible to enter into contracts as per UAE laws.</p>
                   <ul className="list-disc list-inside space-y-2 ml-4">
                     <li>Users below 18 years of age must use the site under supervision of a parent or legal guardian who agrees to be bound by these terms.</li>
-                    <li>Grabatoz.ae reserves the right to terminate access to users found to be in violation of these terms or providing false information.</li>
+                    <li>TrendCosmetica.com reserves the right to terminate access to users found to be in violation of these terms or providing false information.</li>
                     <li>Users accessing the website from outside the UAE are responsible for compliance with their local laws.</li>
                   </ul>
                 </div>
@@ -117,7 +117,7 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>2. Account & Registration</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>When using Grabatoz.ae, you are responsible for maintaining the confidentiality of your account and password and for restricting access to your device. You agree to accept responsibility for all activities under your account.</p>
+                  <p>When using TrendCosmetica.com, you are responsible for maintaining the confidentiality of your account and password and for restricting access to your device. You agree to accept responsibility for all activities under your account.</p>
                   <div>
                     <p className="font-medium mb-2">You agree to:</p>
                     <ul className="list-disc list-inside space-y-2 ml-4">
@@ -126,7 +126,7 @@ export default function TermsAndConditions() {
                       <li>Inform us immediately in case of any unauthorized access or breach.</li>
                     </ul>
                   </div>
-                  <p>Grabatoz reserves the right to suspend or terminate accounts for providing false, outdated, or misleading information.</p>
+                  <p>Trend Saloon reserves the right to suspend or terminate accounts for providing false, outdated, or misleading information.</p>
                 </div>
               </div>
             </div>
@@ -143,7 +143,7 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>3. Pricing & Orders</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>Grabatoz.ae strives to provide accurate product descriptions and pricing. However, errors may occur.</p>
+                  <p>TrendCosmetica.com strives to provide accurate product descriptions and pricing. However, errors may occur.</p>
                   <ul className="list-disc list-inside space-y-2 ml-4">
                     <li>In case of incorrect price or information, we reserve the right to cancel the order.</li>
                     <li>We will notify you via email before dispatch if there's a discrepancy in price or availability.</li>
@@ -167,12 +167,12 @@ export default function TermsAndConditions() {
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>4. Order Cancellation</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
                   <p>
-                    <strong>By Grabatoz:</strong> We reserve the right to cancel orders due to stock issues, pricing errors, or fraud concerns.
+                    <strong>By Trend Saloon:</strong> We reserve the right to cancel orders due to stock issues, pricing errors, or fraud concerns.
                   </p>
                   <p>
                     <strong>By Customer:</strong> You may cancel an order before it is processed. Once shipped, cancellations are not permitted.
                   </p>
-                  <p>Refunds for canceled orders (by either party) will be credited to your original payment method. Or grabatoz will make a credit voucher.</p>
+                  <p>Refunds for canceled orders (by either party) will be credited to your original payment method. Or Trend Saloon will make a credit voucher.</p>
                 </div>
               </div>
             </div>
@@ -190,11 +190,11 @@ export default function TermsAndConditions() {
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>5. Third-Party & Branded Product Disclaimer</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
                   <p>
-                    Grabatoz.ae offers a variety of products, including items listed by third-party vendors, marketplace partners, and branded products supplied via external platforms. While some of these branded products may have originally been sourced through Grabatoz or Crown Excel General Trading LLC, we are not responsible for products sold directly by third-party sellers, vendors, or external platforms.
+                    TrendCosmetica.com offers a variety of products, including items listed by third-party vendors, marketplace partners, and branded products supplied via external platforms. While some of these branded products may have originally been sourced through Trend Saloon or Trend Cosmetica, we are not responsible for products sold directly by third-party sellers, vendors, or external platforms.
                   </p>
-                  <p>Grabatoz assumes responsibility only for products sold directly by the official Grabatoz store or Crown Excel store. Any product listed by a third-party, even if originally supplied by Grabatoz, falls under the responsibility of the respective vendor or seller.</p>
-                  <p>In the case of branded items, Grabatoz does not guarantee the performance, durability, or quality of such products. These aspects are solely determined by the original manufacturer. However, Grabatoz can assist in processing returns, warranty claims, or maintenance requests on behalf of the customer, strictly in accordance with the brand's or manufacturer's warranty, return, and exchange policy.</p>
-                  <p>Customers are advised to read all seller and manufacturer policies carefully before making a purchase. Grabatoz is not liable for discrepancies in performance or service standards for third-party or branded items not directly sold by us.</p>
+                  <p>Trend Saloon assumes responsibility only for products sold directly by the official Trend Saloon store or Trend Saloon store. Any product listed by a third-party, even if originally supplied by Trend Saloon, falls under the responsibility of the respective vendor or seller.</p>
+                  <p>In the case of branded items, Trend Saloon does not guarantee the performance, durability, or quality of such products. These aspects are solely determined by the original manufacturer. However, Trend Saloon can assist in processing returns, warranty claims, or maintenance requests on behalf of the customer, strictly in accordance with the brand's or manufacturer's warranty, return, and exchange policy.</p>
+                  <p>Customers are advised to read all seller and manufacturer policies carefully before making a purchase. Trend Saloon is not liable for discrepancies in performance or service standards for third-party or branded items not directly sold by us.</p>
                 </div>
               </div>
             </div>
@@ -213,8 +213,8 @@ export default function TermsAndConditions() {
                 <div className="space-y-4 text-gray-700 leading-relaxed">
                   <ul className="list-disc list-inside space-y-2">
                     <li>Payments must be made using valid credit/debit cards owned by the customer.</li>
-                    <li>Grabatoz will not share payment information with third parties except in case of fraud investigation or as required by law.</li>
-                    <li>Fraudulent transactions will be reported, and Grabatoz reserves the right to take legal action.</li>
+                    <li>Trend Saloon will not share payment information with third parties except in case of fraud investigation or as required by law.</li>
+                    <li>Fraudulent transactions will be reported, and Trend Saloon reserves the right to take legal action.</li>
                   </ul>
                 </div>
               </div>
@@ -232,7 +232,7 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>7. Declined or Fraudulent Transactions</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>Grabatoz reserves the right to recover the cost of goods, collection charges, and legal fees from users involved in fraudulent transactions.</p>
+                  <p>Trend Saloon reserves the right to recover the cost of goods, collection charges, and legal fees from users involved in fraudulent transactions.</p>
                 </div>
               </div>
             </div>
@@ -249,7 +249,7 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>8. Electronic Communications</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>By visiting Grabatoz.ae or communicating with us electronically, you consent to receive communications from us electronically, including emails, notices, and updates.</p>
+                  <p>By visiting TrendCosmetica.com or communicating with us electronically, you consent to receive communications from us electronically, including emails, notices, and updates.</p>
                 </div>
               </div>
             </div>
@@ -329,7 +329,7 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>12. Colors & Product Display</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>We strive to display the colors and images of all products available on Grabatoz.ae as accurately as possible. However, the actual colors you see may vary depending on your screen resolution, device settings, or lighting conditions. Therefore, we cannot guarantee that your device's display will reflect the true color or appearance of the product.</p>
+                  <p>We strive to display the colors and images of all products available on TrendCosmetica.com as accurately as possible. However, the actual colors you see may vary depending on your screen resolution, device settings, or lighting conditions. Therefore, we cannot guarantee that your device's display will reflect the true color or appearance of the product.</p>
                   <p>To avoid misunderstandings, we strongly encourage customers to carefully review the complete product descriptions, specifications, and additional details provided on each product page. If you require further clarification or specific information about any product, our dedicated support team is always available to assist you.</p>
                   <p>For quick assistance, you may use the following available channels:</p>
                   <ul className="list-disc list-inside space-y-2 ml-4">
@@ -353,7 +353,7 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>13. Intellectual Property Rights</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>All content, design, layout, graphics, and logos on Grabatoz.ae are the property of Crown Excel General Trading LLC or its licensors. You may not reproduce, distribute, or create derivative works without express written permission.</p>
+                  <p>All content, design, layout, graphics, and logos on TrendCosmetica.com are the property of Trend Cosmetica or its licensors. You may not reproduce, distribute, or create derivative works without express written permission.</p>
                 </div>
               </div>
             </div>
@@ -370,7 +370,7 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>14. Reviews & Submissions</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>All content submitted to Grabatoz.ae (reviews, comments, suggestions) becomes the property of Grabatoz. We reserve the right to use, publish, or remove content at our discretion.</p>
+                  <p>All content submitted to TrendCosmetica.com (reviews, comments, suggestions) becomes the property of Trend Saloon. We reserve the right to use, publish, or remove content at our discretion.</p>
                   <p>You agree not to post:</p>
                   <ul className="list-disc list-inside space-y-2 ml-4">
                     <li>Obscene, illegal, or defamatory content.</li>
@@ -393,7 +393,7 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>15. Indemnification</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>You agree to indemnify and hold Grabatoz, its affiliates, employees, directors, and agents harmless from any claims, liabilities, or losses arising out of your violation of these terms, use of the site, or breach of laws.</p>
+                  <p>You agree to indemnify and hold Trend Saloon, its affiliates, employees, directors, and agents harmless from any claims, liabilities, or losses arising out of your violation of these terms, use of the site, or breach of laws.</p>
                 </div>
               </div>
             </div>
@@ -410,7 +410,7 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>16. Termination</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>Grabatoz reserves the right to suspend or terminate your access to the site at any time without notice, including for breach of terms or unlawful activity.</p>
+                  <p>Trend Saloon reserves the right to suspend or terminate your access to the site at any time without notice, including for breach of terms or unlawful activity.</p>
                 </div>
               </div>
             </div>
@@ -444,7 +444,7 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>18. OFAC Compliance</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>Grabatoz will not process or ship any orders to OFAC-sanctioned countries, as per UAE regulations.</p>
+                  <p>Trend Saloon will not process or ship any orders to OFAC-sanctioned countries, as per UAE regulations.</p>
                 </div>
               </div>
             </div>
@@ -461,7 +461,7 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>19. Privacy Policy</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>Your use of Grabatoz.ae is subject to our Privacy Policy, which outlines how we collect, use, and protect your personal data. We do not sell or rent your data without your consent. See our full <Link to="/privacy-policy" className="text-lime-600 hover:underline font-medium">Privacy Policy</Link> for more details.</p>
+                  <p>Your use of TrendCosmetica.com is subject to our Privacy Policy, which outlines how we collect, use, and protect your personal data. We do not sell or rent your data without your consent. See our full <Link to="/privacy-policy" className="text-lime-600 hover:underline font-medium">Privacy Policy</Link> for more details.</p>
                 </div>
               </div>
             </div>
@@ -478,7 +478,7 @@ export default function TermsAndConditions() {
               <div className="flex-1 text-center md:text-left">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4"><TranslatedText>20. Changes to Terms</TranslatedText></h2>
                 <div className="space-y-4 text-gray-700 leading-relaxed">
-                  <p>Grabatoz may update these Terms & Conditions at any time without prior notice. Continued use of the site after updates constitutes your acceptance of the revised terms.</p>
+                  <p>Trend Saloon may update these Terms & Conditions at any time without prior notice. Continued use of the site after updates constitutes your acceptance of the revised terms.</p>
                 </div>
               </div>
             </div>
@@ -501,8 +501,8 @@ export default function TermsAndConditions() {
                 <Phone className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1"><TranslatedText>Phone</TranslatedText></h3>
-              <a href="tel:+9710505033860" className="text-black">
-                +971 0505033860
+              <a href="tel:+971559740849" className="text-black">
+                +971 559 740 849
               </a>
             </div>
             
@@ -511,8 +511,8 @@ export default function TermsAndConditions() {
                 <Mail className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1"><TranslatedText>Email</TranslatedText></h3>
-              <a href="mailto:customercare@grabatoz.ae" className="text-black">
-                customercare@grabatoz.ae
+              <a href="mailto:support@trendcosmetica.com" className="text-black">
+                support@trendcosmetica.com
               </a>
             </div>
             
@@ -529,14 +529,14 @@ export default function TermsAndConditions() {
                 <MapPin className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1"><TranslatedText>Address</TranslatedText></h3>
-              <p className="text-black"><TranslatedText>P.O. Box 241975, Dubai, UAE</TranslatedText></p>
+              <p className="text-black"><TranslatedText>Al Yasmeen, Ajman, UAE</TranslatedText></p>
             </div>
           </div>
           
           <div className="text-center pt-4 border-t border-gray-700">
             <p className="text-black">
-              <strong>Grabatoz.ae</strong><br />
-              <b><TranslatedText>Powered by Crown Excel General Trading LLC</TranslatedText></b>
+              <strong>TrendCosmetica.com</strong><br />
+              <b><TranslatedText>Powered by Trend Cosmetica</TranslatedText></b>
             </p>
           </div>
         </div>

@@ -29,7 +29,7 @@ export default function RefundAndReturn() {
             <TranslatedText>Return & Refund & Exchange Policy</TranslatedText>
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            At Grabatoz, powered by Crown Excel General Trading LLC, we value your satisfaction and strive to provide a smooth and reliable shopping experience.
+            At Trend Saloon, powered by Trend Cosmetica, we value your satisfaction and strive to provide a smooth and reliable shopping experience.
           </p>
 
           {/* Language Switch Button - Commented out until Arabic version is created */}
@@ -56,7 +56,7 @@ export default function RefundAndReturn() {
             <h2 className="text-xl font-semibold text-gray-900 text-center md:text-left">Return Eligibility</h2>
           </div>
           <div className="space-y-4 text-gray-700">
-            <p>Grabatoz offers a <strong>7-day return window</strong> from the date of receipt of your order to initiate a return request.</p>
+            <p>Trend Saloon offers a <strong>7-day return window</strong> from the date of receipt of your order to initiate a return request.</p>
             <p>If you are requesting a return, please ensure the following:</p>
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>The product is in its original condition, including all tags and labels.</li>
@@ -79,17 +79,17 @@ export default function RefundAndReturn() {
           </div>
 
           <div className="space-y-4 text-gray-700">
-            <p>Grabatoz offers two convenient options for returning or exchanging products:</p>
+            <p>Trend Saloon offers two convenient options for returning or exchanging products:</p>
             
             <div className="space-y-3">
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2">1. In-Store</h3>
-                <p>Customers may visit any Crown Excel Experience Centre or branch, as listed on our website, to request a return, refund, or exchange. In-store returns, refunds, and exchanges are available at all our physical locations across the UAE.</p>
+                <p>Customers may visit any Trend Saloon branch or branch, as listed on our website, to request a return, refund, or exchange. In-store returns, refunds, and exchanges are available at all our physical locations across the UAE.</p>
               </div>
               
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2">2. Home Pick-Up</h3>
-                <p>At Grabatoz, we strive to provide a hassle-free return experience. For added convenience, we offer a Home Pick-Up service. Our dedicated Grabian delivery team or an authorized delivery partner will contact you to schedule a suitable pickup time. The returned item will be collected from your location and transported to our store for inspection and processing.</p>
+                <p>At Trend Saloon, we strive to provide a hassle-free return experience. For added convenience, we offer a Home Pick-Up service. Our dedicated Trend delivery team or an authorized delivery partner will contact you to schedule a suitable pickup time. The returned item will be collected from your location and transported to our store for inspection and processing.</p>
               </div>
             </div>
 
@@ -111,7 +111,7 @@ export default function RefundAndReturn() {
 
           <div className="space-y-4 text-gray-700">
             <p>
-              <strong>  Grabatozs </strong>  offers the convenience of <strong>in-store returns, refunds, and exchanges </strong> at any of our <strong> three physical locations</strong>  across the UAE.
+              <strong>  Trend Saloons </strong>  offers the convenience of <strong>in-store returns, refunds, and exchanges </strong> at any of our <strong> three physical locations</strong>  across the UAE.
             </p>
 
             {/* Image Section */}
@@ -136,7 +136,7 @@ export default function RefundAndReturn() {
 
           <div className="space-y-4 text-gray-700">
             <p>
-              <TranslatedText>You may visit any of our Crown Excel experience center or branch and locations to request a return, refund, or product exchange. Please make sure sure the item is in the original packaging, unused, and sealed exactly as time of received.</TranslatedText>
+              <TranslatedText>You may visit any of our Trend Saloon branch or branch and locations to request a return, refund, or product exchange. Please make sure sure the item is in the original packaging, unused, and sealed exactly as time of received.</TranslatedText>
             </p>
           </div>
         </section>
@@ -152,7 +152,7 @@ export default function RefundAndReturn() {
 
           <div className="space-y-4 text-gray-700">
             <p>
-              Items that are <strong> not in their original packaging </strong> or have <strong>broken seals</strong>  may be subject to rejection or handled according to the <strong> specific brand’s return policy.</strong> Grabatoz reserves the right to apply additional <strong> terms and conditions </strong> based on <strong> manufacturer or supplier guidelines. </strong>
+              Items that are <strong> not in their original packaging </strong> or have <strong>broken seals</strong>  may be subject to rejection or handled according to the <strong> specific brand’s return policy.</strong> Trend Saloon reserves the right to apply additional <strong> terms and conditions </strong> based on <strong> manufacturer or supplier guidelines. </strong>
               Bring the item and the original tax invoice (received by email or phone). Our customer service team will assist you with the process.
 
             </p>
@@ -170,7 +170,7 @@ export default function RefundAndReturn() {
 
           <div className="space-y-4 text-gray-700">
             <p>
-              At <strong>Grabatoz,</strong> our aim to provide a hassle-free return experience. For your convenience, we offer a <strong> Pick-Up from Home </strong>  return option.
+              At <strong>Trend Saloon,</strong> our aim to provide a hassle-free return experience. For your convenience, we offer a <strong> Pick-Up from Home </strong>  return option.
             </p>
           </div>
         </section>
@@ -186,7 +186,7 @@ export default function RefundAndReturn() {
 
           <div className="space-y-4 text-gray-700">
             <p>
-              Our  <strong>dedicated grabian delivery team</strong> or an <strong>authorized delivery partner</strong> will contact you to schedule a suitable <strong> pickup time </strong>at your convenience.
+              Our  <strong>dedicated Trend delivery team</strong> or an <strong>authorized delivery partner</strong> will contact you to schedule a suitable <strong> pickup time </strong>at your convenience.
               The returned item will be <strong>transported to our store</strong>  for inspection and processing.
 
             </p>
@@ -247,7 +247,7 @@ export default function RefundAndReturn() {
             <h2 className="text-xl font-semibold text-gray-900 text-center md:text-left"><TranslatedText>Important Policy Notes</TranslatedText></h2>
 
           </div>
-          <p className="text-red-400"><strong>Grabatoz reserves the right to:</strong> </p>
+          <p className="text-red-400"><strong>Trend Saloon reserves the right to:</strong> </p>
           <div className="space-y-4 text-gray-700">
             <ol>
               <li>	Refuse returns that do not meet the conditions stated above.</li>
@@ -315,8 +315,8 @@ export default function RefundAndReturn() {
                 <Phone className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1"><TranslatedText>Phone</TranslatedText></h3>
-              <a href="tel:+9710505033860" className="text-black">
-                +971 0505033860
+              <a href="tel:+971559740849" className="text-black">
+                +971 559 740 849
               </a>
             </div>
 
@@ -325,8 +325,8 @@ export default function RefundAndReturn() {
                 <Mail className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1"><TranslatedText>Email</TranslatedText></h3>
-              <a href="mailto:support@grabatoz.com" className="text-black">
-                customercare@grabatoz.ae
+              <a href="mailto:support@trendcosmetica.com" className="text-black">
+                support@trendcosmetica.com
               </a>
             </div>
 
@@ -343,14 +343,14 @@ export default function RefundAndReturn() {
                 <MapPin className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1"><TranslatedText>Address</TranslatedText></h3>
-              <p className="text-black"><TranslatedText>P.O. Box 241975, Dubai, UAE</TranslatedText></p>
+              <p className="text-black"><TranslatedText>Al Yasmeen, Ajman, UAE</TranslatedText></p>
             </div>
           </div>
 
           <div className="text-center pt-4 border-t border-gray-700">
             <p className="text-black">
-              <strong>Grabatoz.ae</strong><br />
-              <b><TranslatedText>Powered by Crown Excel General Trading LLC</TranslatedText></b>
+              <strong>TrendCosmetica.com</strong><br />
+              <b><TranslatedText>Powered by Trend Cosmetica</TranslatedText></b>
             </p>
           </div>
         </div>

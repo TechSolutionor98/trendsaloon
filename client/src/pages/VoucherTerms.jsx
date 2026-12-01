@@ -62,9 +62,9 @@ export default function VoucherTermsConditions() {
                 <div className="flex items-start gap-3 p-3 bg-lime-50 rounded-lg">
                   <Clock className="h-5 w-5 text-lime-500 mt-0.5 flex-shrink-0" />
                   <p>
-                    <span className="font-medium">1.</span> Each voucher or promo code issued by Grabatoz.ae is valid
+                    <span className="font-medium">1.</span> Each voucher or promo code issued by TrendCosmetica.com is valid
                     for a limited time, date or event only. The expiry date and applicable terms will be communicated
-                    via email, SMS, or any official channel used by Grabatoz.
+                    via email, SMS, or any official channel used by Trend Saloon.
                   </p>
                 </div>
 
@@ -72,7 +72,7 @@ export default function VoucherTermsConditions() {
                   <Users className="h-5 w-5 text-lime-500 mt-0.5 flex-shrink-0" />
                   <p>
                     <span className="font-medium">2.</span> Only one voucher can apply on each purchase made by customer
-                    on grabatoz.ae store.
+                    on trendcosmetica.com store.
                   </p>
                 </div>
 
@@ -142,7 +142,7 @@ export default function VoucherTermsConditions() {
                 <div className="flex items-start gap-3 p-3 bg-lime-50 rounded-lg">
                   <Shield className="h-5 w-5 text-lime-500 mt-0.5 flex-shrink-0" />
                   <p>
-                    <span className="font-medium">11.</span> Grabatoz reserves the right to modify or terminate any
+                    <span className="font-medium">11.</span> Trend Saloon reserves the right to modify or terminate any
                     voucher or promotional offer at its discretion, without prior notice.
                   </p>
                 </div>
@@ -274,7 +274,7 @@ export default function VoucherTermsConditions() {
                   <div className="flex items-start gap-3">
                     <Smartphone className="h-5 w-5 text-lime-500 mt-0.5 flex-shrink-0" />
                     <p>
-                      This voucher is redeemable only through the Grabatoz mobile app. App installation is required to
+                      This voucher is redeemable only through the Trend Saloon mobile app. App installation is required to
                       use the code.
                     </p>
                   </div>

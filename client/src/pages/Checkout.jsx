@@ -38,14 +38,44 @@ const addressInputClass =
   "h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#dfa742] focus:outline-none focus:ring-2 focus:ring-[#dfa742]/30"
 const addressSelectClass = addressInputClass + " appearance-none pr-9"
 
-// The phone inputs store numbers in international form (+971501234567). Older saved
-// profiles may still hold a bare local number, so the code is added only when missing.
-const withDialCode = (phone, dial = "+971") => {
-  const raw = String(phone || "").trim().replace(/[\s-]/g, "")
+// UAE-only phone normalization (+971 + max 9 local digits, e.g. +971501234567).
+const clampUaePhone = (value = "") => {
+  const raw = String(value || "").trim().replace(/[\s()-]/g, "")
   if (!raw) return ""
-  if (raw.startsWith("+")) return raw
-  if (raw.startsWith("00")) return `+${raw.slice(2)}`
-  return `${dial}${raw.replace(/^0+/, "")}`
+  let local = raw
+  if (local.startsWith("+971")) local = local.slice(4)
+  else if (local.startsWith("00971")) local = local.slice(5)
+  else if (local.startsWith("971")) local = local.slice(3)
+  else if (local.startsWith("+")) return "" // Reject non-UAE country codes
+  local = local.replace(/\D/g, "").replace(/^0+/, "").slice(0, 9)
+  return local ? `+971${local}` : ""
+}
+
+const isValidUaePhone = (phone = "") => {
+  const normalized = clampUaePhone(phone)
+  if (!normalized.startsWith("+971")) return false
+  const local = normalized.slice(4)
+  return local.length >= 8 && local.length <= 9
+}
+
+const toUaeLocalDigits = (phone = "") => {
+  const normalized = clampUaePhone(phone)
+  return normalized.startsWith("+971") ? normalized.slice(4) : ""
+}
+
+const withDialCode = (phone) => clampUaePhone(phone)
+
+const UAE_PHONE_INPUT_PROPS = {
+  international: true,
+  defaultCountry: "AE",
+  countries: ["AE"],
+  addInternationalOption: false,
+  countryCallingCodeEditable: false,
+  limitMaxLength: true,
+  countrySelectProps: {
+    disabled: true,
+    "aria-label": "United Arab Emirates (+971)",
+  },
 }
 
 const UAE_STATES = ["Abu Dhabi", "Ajman", "Al Ain", "Dubai", "Fujairah", "Ras Al Khaimah", "Sharjah", "Umm al-Qaywain"]
@@ -712,38 +742,68 @@ const Checkout = () => {
   const listMissing = (fields) =>
     fields.filter(([value]) => !String(value ?? "").trim()).map(([, label]) => label)
 
-  const validateHomeDelivery = () => {
-    // The post code is not checked. It is marked optional on the address form
-    // because the UAE has no postal codes, and the server does not require it
-    // either -- demanding it here only blocked the cash-on-delivery path while
-    // card and instalments went through.
-    const missing = listMissing([
-      [formData.email, "email address"],
-      [formData.phone, "phone number"],
-      [formData.address, "street address"],
-      [formData.city, "city"],
-      [formData.state, "state or emirate"],
-    ])
+  // Shared validation for both Home Delivery and Store Pickup.
+  // For unauthenticated guests (!user), only Full Name (and Store for pickup) is required;
+  // Email, Phone, and Delivery Address are optional (validated only if provided).
+  const validateCheckoutDelivery = ({ strictHomeAddress = false, openSectionOnFail = false } = {}) => {
+    const trimmedName = String(formData.name || "").trim()
+    const trimmedEmail = String(formData.email || "").trim()
+    const activePhone = deliveryType === "pickup" ? pickupDetails.phone : formData.phone
 
-    if (missing.length > 0) {
-      setError(`Please add your ${missing.join(", ")}.`)
+    const fail = (msg) => {
+      if (openSectionOnFail) editSection(1)
+      setError(msg)
       return false
     }
+
+    if (!user && !trimmedName) {
+      return fail("Please enter your full name")
+    }
+
+    if (user) {
+      if (!trimmedEmail || !/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
+        return fail("Please enter a valid email address")
+      }
+      if (!isValidUaePhone(activePhone)) {
+        return fail("Please enter a valid UAE phone number (+971)")
+      }
+    } else {
+      if (trimmedEmail && !/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
+        return fail("Please enter a valid email address")
+      }
+      if (clampUaePhone(activePhone) && !isValidUaePhone(activePhone)) {
+        return fail("Please enter a valid UAE phone number (+971)")
+      }
+    }
+
+    if (deliveryType === "home" && user) {
+      if (!formData.address) {
+        if (openSectionOnFail) editSection(1)
+        openAddressModal()
+        return false
+      }
+      if (strictHomeAddress) {
+        const missing = listMissing([
+          [formData.address, "street address"],
+          [formData.city, "city"],
+          [formData.state, "state or emirate"],
+        ])
+        if (missing.length > 0) {
+          return fail(`Please add your ${missing.join(", ")}.`)
+        }
+      }
+    } else if (deliveryType === "pickup") {
+      if (!pickupDetails.storeId) {
+        return fail("Please select a collection store")
+      }
+    }
+
     return true
   }
 
-  const validatePickup = () => {
-    const missing = listMissing([
-      [pickupDetails.phone, "phone number"],
-      [pickupDetails.storeId, "collection branch"],
-    ])
+  const validateHomeDelivery = () => validateCheckoutDelivery({ strictHomeAddress: Boolean(user), openSectionOnFail: true })
 
-    if (missing.length > 0) {
-      setError(`Please add your ${missing.join(" and ")}.`)
-      return false
-    }
-    return true
-  }
+  const validatePickup = () => validateCheckoutDelivery({ openSectionOnFail: true })
 
   const validatePayment = () => {
     if (!selectedPaymentMethod) {
@@ -959,12 +1019,6 @@ const Checkout = () => {
     setError(null)
     try {
       const token = localStorage.getItem("token")
-      const guestInfo = localStorage.getItem("guestInfo")
-      if (!token && !guestInfo) {
-        setError("Please log in or continue as guest to place an order")
-        setLoading(false)
-        return
-      }
 
       const actualPaymentMethod = selectedPaymentMethod
 
@@ -1041,11 +1095,16 @@ const Checkout = () => {
         metaAttribution: readMetaAttribution(),
       }
 
+      const resolvedCustomerName =
+        (formData.name || "").trim() ||
+        `${formData.firstName || ""} ${formData.lastName || ""}`.trim() ||
+        (formData.email ? formData.email.split("@")[0] : "Valued Customer")
+
       if (deliveryType === "home") {
         const activeCountryName = currentCountry?.name || "UAE"
         orderData.shippingAddress = {
-          name: formData.name,
-          email: formData.email,
+          name: resolvedCustomerName,
+          email: formData.email.trim(),
           phone: formData.phone,
           address: formData.address,
           city: formData.city,
@@ -1060,8 +1119,8 @@ const Checkout = () => {
           phone: pickupDetails.phone,
           // A collection has no shippingAddress, so the customer is recorded
           // here or the order has no record of who placed it.
-          name: formData.name,
-          email: formData.email,
+          name: resolvedCustomerName,
+          email: formData.email.trim(),
           location: store?.name || pickupDetails.location,
           storeId: pickupDetails.storeId,
           storeAddress: store?.address,
@@ -1089,9 +1148,9 @@ const Checkout = () => {
             amount: finalTotal,
             currency: currentCountry?.currencyCode || "AED",
             orderId: orderId,
-            customerEmail: formData.email,
-            customerName: formData.name || `${formData.firstName || ""} ${formData.lastName || ""}`.trim(),
-            customerPhone: formData.phone,
+            customerEmail: formData.email.trim(),
+            customerName: resolvedCustomerName,
+            customerPhone: deliveryType === "pickup" ? (pickupDetails.phone || formData.phone) : formData.phone,
             successUrl: `${window.location.origin}${getLocalizedPath("/payment/success")}?orderId=${orderId}&payment_method=myfatoorah`,
             cancelUrl: `${window.location.origin}${getLocalizedPath("/payment/cancel")}?orderId=${orderId}&payment_method=myfatoorah`,
           },
@@ -1352,12 +1411,6 @@ const Checkout = () => {
       setError(null)
 
       const token = localStorage.getItem("token")
-      const guestInfo = localStorage.getItem("guestInfo")
-      if (!token && !guestInfo) {
-        // Neither logged in nor guest
-        setError("Please log in or continue as guest to place an order")
-        return
-      }
 
       const orderData = {
         orderItems: cartItems.map((item) => {
@@ -1428,10 +1481,14 @@ const Checkout = () => {
         metaAttribution: readMetaAttribution(),
       }
 
+      const resolvedCustomerName =
+        (formData.name || "").trim() ||
+        (formData.email ? formData.email.split("@")[0] : "Valued Customer")
+
       if (deliveryType === "home") {
         orderData.shippingAddress = {
-          name: formData.name,
-          email: formData.email,
+          name: resolvedCustomerName,
+          email: formData.email.trim(),
           phone: formData.phone,
           address: formData.address,
           city: formData.city,
@@ -1448,8 +1505,8 @@ const Checkout = () => {
           phone: pickupDetails.phone,
           // A collection has no shippingAddress, so the customer is recorded
           // here or the order has no record of who placed it.
-          name: formData.name,
-          email: formData.email,
+          name: resolvedCustomerName,
+          email: formData.email.trim(),
           location: store?.name || pickupDetails.location,
           storeId: pickupDetails.storeId,
           storeAddress: store?.address,
@@ -1458,14 +1515,7 @@ const Checkout = () => {
       }
 
       // Process payment
-      let paymentResult
-      if (!token && guestInfo) {
-        // Guest order: do not send Authorization header
-        paymentResult = await processPayment(orderData)
-      } else {
-        // Logged-in user: send Authorization header
-        paymentResult = await processPayment(orderData)
-      }
+      const paymentResult = await processPayment(orderData)
 
       if (selectedPaymentMethod === "cod") {
         // For COD, order is created directly
@@ -1495,7 +1545,7 @@ const Checkout = () => {
         refreshReferralSummary()
         localStorage.removeItem("guestInfo")
         localStorage.removeItem("savedShippingAddress")
-        if (!token && guestInfo) {
+        if (!token) {
           // Guest: redirect to GuestOrder page
           if (paymentResult && paymentResult.order && paymentResult.order._id) {
             navigate(
@@ -1566,27 +1616,26 @@ const Checkout = () => {
       return
     }
 
-    // Card / Tabby / Tamara go through createOrderThenPay, which does NOT self-validate.
-    // Mirror the lighter checks the old step-1 gate enforced before payment was reachable
-    // (email + phone + address for home; phone + store for pickup) -- deliberately not the
-    // stricter validateHomeDelivery, so an optional post code never blocks these methods.
-    if (deliveryType === "home") {
-      if (!formData.email || !formData.phone) {
-        setError("Please fill in email and phone number")
-        return
-      }
-      if (!formData.address) {
-        setShowAddressModal(true)
-        return
-      }
-    } else if (deliveryType === "pickup") {
-      if (!pickupDetails.phone || !pickupDetails.storeId) {
-        setError("Please fill in phone number and select a store")
-        return
-      }
+    if (!validateCheckoutDelivery({ openSectionOnFail: true })) {
+      return
     }
     setError(null)
     createOrderThenPay()
+  }
+
+  const openAddressModal = () => {
+    setEditingAddressId(null)
+    setAddressDetails((prev) => ({
+      ...prev,
+      name: prev.name || formData.name || "Home",
+      phone: toUaeLocalDigits(formData.phone) || toUaeLocalDigits(prev.phone) || "",
+      address: prev.address || formData.address || "",
+      city: prev.city || formData.city || "",
+      state: prev.state || formData.state || "",
+      zipCode: prev.zipCode || formData.zipCode || "",
+      country: prev.country || formData.country || currentCountry?.name || "UAE",
+    }))
+    setShowAddressModal(true)
   }
 
   const handleEditAddressClick = (e, addr) => {
@@ -1594,7 +1643,7 @@ const Checkout = () => {
     setEditingAddressId(addr._id)
     setAddressDetails({
       name: addr.name || "",
-      phone: addr.phone || "",
+      phone: toUaeLocalDigits(addr.phone) || toUaeLocalDigits(formData.phone) || "",
       address: addr.address || "",
       city: addr.city || "",
       state: addr.state || "",
@@ -1647,9 +1696,13 @@ const Checkout = () => {
       }
     }
 
+    const resolvedModalPhone = clampUaePhone(addressDetails.phone)
+
     setFormData((prev) => ({
       ...prev,
       ...newAddress,
+      name: prev.name || addressDetails.name || "",
+      phone: resolvedModalPhone || prev.phone || "",
     }))
 
     // Only save to localStorage if not logged in
@@ -1659,6 +1712,8 @@ const Checkout = () => {
         JSON.stringify({
           ...formData,
           ...newAddress,
+          name: formData.name || addressDetails.name || "",
+          phone: resolvedModalPhone || formData.phone || "",
         }),
       )
     }
@@ -1670,15 +1725,10 @@ const Checkout = () => {
   // In handleContinueToSummary, always save address/phone to backend for logged-in users when deliveryType is 'home'
   const handleContinueToSummary = async (e) => {
     e.preventDefault()
+    if (!validateCheckoutDelivery({ openSectionOnFail: false })) {
+      return
+    }
     if (deliveryType === "home") {
-      if (!formData.email || !formData.phone) {
-        setError("Please fill in email and phone number")
-        return
-      }
-      if (!formData.address) {
-        setShowAddressModal(true)
-        return
-      }
       // Save to backend if logged in
       if (user) {
         try {
@@ -1701,10 +1751,6 @@ const Checkout = () => {
         }
       }
     } else if (deliveryType === "pickup") {
-      if (!pickupDetails.phone || !pickupDetails.storeId) {
-        setError("Please fill in phone number and select a store")
-        return
-      }
       // Optionally, save phone to backend if logged in
       if (user && pickupDetails.phone) {
         try {
@@ -1735,20 +1781,8 @@ const Checkout = () => {
   // existing backend save, collapse this section and open the next one (Order notes).
   const handleSaveDelivery = (e) => {
     if (e && typeof e.preventDefault === "function") e.preventDefault()
-    if (deliveryType === "home") {
-      if (!formData.email || !formData.phone) {
-        setError("Please fill in email and phone number")
-        return
-      }
-      if (!formData.address) {
-        setShowAddressModal(true)
-        return
-      }
-    } else if (deliveryType === "pickup") {
-      if (!pickupDetails.phone || !pickupDetails.storeId) {
-        setError("Please fill in phone number and select a store")
-        return
-      }
+    if (!validateCheckoutDelivery({ openSectionOnFail: true })) {
+      return
     }
     setError(null)
     // Reuse the existing side effects (saves phone/address to the profile for logged-in
@@ -1782,12 +1816,19 @@ const Checkout = () => {
 
   useEffect(() => {
     if (!user) {
+      let hasEmail = Boolean(formData.email)
+      let hasPhone = Boolean(formData.phone)
+      let hasAddr = Boolean(formData.address && formData.city)
+
       const guestInfo = localStorage.getItem("guestInfo")
       if (guestInfo) {
         try {
           const parsed = JSON.parse(guestInfo)
+          if (parsed.email) hasEmail = true
+          if (parsed.phone) hasPhone = true
           setFormData((prev) => ({
             ...prev,
+            name: parsed.name || prev.name,
             email: parsed.email || prev.email,
             phone: parsed.phone || prev.phone,
           }))
@@ -1796,6 +1837,10 @@ const Checkout = () => {
             phone: prev.phone || parsed.phone || "",
           }))
         } catch { }
+      }
+
+      if (!hasEmail || !hasPhone || !hasAddr) {
+        setOpenSections((cur) => (isUntouchedSections(cur) ? [1, ...cur] : cur))
       }
     }
   }, [user])
@@ -1963,30 +2008,59 @@ const Checkout = () => {
                   {deliveryType === "home" && (
                     <form onSubmit={handleContinueToSummary}>
                       <h3 className="font-bold text-sm mb-3"><TranslatedText>Contact Details</TranslatedText></h3>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                         <div>
-                          <label className="block text-xs font-medium mb-1"><TranslatedText>E-mail</TranslatedText> *</label>
+                          <label className="block text-xs font-medium mb-1"><TranslatedText>Full Name</TranslatedText> *</label>
                           <input
-                            type="email"
-                            name="email"
-                            value={formData.email}
+                            type="text"
+                            name="name"
+                            value={formData.name}
                             onChange={handleChange}
+                            placeholder="Enter your full name"
                             className="w-full border rounded-lg px-3 py-2 text-sm"
                             required
                           />
                         </div>
                         <div>
-                          <label className="block -mt-2 text-sm font-medium mb-2 "><TranslatedText>Phone number</TranslatedText> *</label>
+                          <label className="block text-xs font-medium mb-1">
+                            <TranslatedText>E-mail</TranslatedText> {user ? "*" : <span className="text-gray-400 font-normal">(Optional)</span>}
+                          </label>
+                          <input
+                            type="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            placeholder="your@email.com (optional)"
+                            className="w-full border rounded-lg px-3 py-2 text-sm"
+                            required={Boolean(user)}
+                          />
+                        </div>
+                        <div>
+                          <label className="block -mt-2 text-sm font-medium mb-2 ">
+                            <TranslatedText>Phone number</TranslatedText> {user ? "*" : <span className="text-xs text-gray-400 font-normal">(Optional)</span>}
+                          </label>
                           <PhoneInput
-                            international
-                            defaultCountry="AE"
-                            value={withDialCode(formData.phone)}
-                            onChange={(value) => setFormData({ ...formData, phone: value || '' })}
+                            {...UAE_PHONE_INPUT_PROPS}
+                            value={withDialCode(formData.phone) || "+971"}
+                            onChange={(value) => setFormData({ ...formData, phone: clampUaePhone(value) })}
                             className="w-full -mt-2 rounded-lg px-3 py-2 text-sm"
-                            placeholder="Enter phone number"
+                            placeholder="+971 50 123 4567"
                           />
                         </div>
                       </div>
+
+                      {!formData.address && (!user || savedAddresses.length === 0) && (
+                        <div className="mb-4">
+                          <button
+                            type="button"
+                            onClick={openAddressModal}
+                            className="inline-flex items-center gap-1.5 rounded-xl border-2 border-dashed border-[#dfa742] bg-amber-50/40 px-4 py-2.5 text-sm font-bold text-[#8f641e] hover:bg-amber-50 transition-colors"
+                          >
+                            <Plus size={16} />
+                            <TranslatedText>{user ? "Add Delivery Address" : "Add Delivery Address (Optional)"}</TranslatedText>
+                          </button>
+                        </div>
+                      )}
 
                       {/* Amazon-style address block: only the chosen address shows; "Change"
                           reveals the full list to pick another, edit, or add one. */}
@@ -2095,6 +2169,8 @@ const Checkout = () => {
                                 onClick={() => {
                                   setEditingAddressId(null)
                                   setAddressDetails({
+                                    name: formData.name || "",
+                                    phone: toUaeLocalDigits(formData.phone) || "",
                                     address: "",
                                     zip: "",
                                     country: currentCountry?.name || "UAE",
@@ -2123,7 +2199,7 @@ const Checkout = () => {
                           </div>
                           <button
                             type="button"
-                            onClick={() => setShowAddressModal(true)}
+                            onClick={openAddressModal}
                             className="text-[#b38743] hover:text-[#dfa742] font-semibold text-sm mt-2 mr-4"
                           >
                             <TranslatedText>Edit Address</TranslatedText>
@@ -2180,16 +2256,45 @@ const Checkout = () => {
                     <form onSubmit={handleContinueToSummary}>
                       <h3 className="font-bold text-sm mb-3"><TranslatedText>Where do you want to pick up?</TranslatedText></h3>
 
-                      <div className="mb-4">
-                        <label className="block text-xs font-medium mb-1"><TranslatedText>Phone number</TranslatedText> *</label>
-                        <div className="max-w-md">
-                          <PhoneInput
-                            international
-                            defaultCountry="AE"
-                            value={pickupDetails.phone}
-                            onChange={(value) => setPickupDetails({ ...pickupDetails, phone: value || '' })}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div>
+                          <label className="block text-xs font-medium mb-1">
+                            <TranslatedText>Full Name</TranslatedText> {!user && "*"}
+                          </label>
+                          <input
+                            type="text"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            placeholder="Enter your full name"
                             className="w-full border rounded-lg px-3 py-2 text-sm"
-                            placeholder="Enter phone number"
+                            required={!user}
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium mb-1">
+                            <TranslatedText>E-mail</TranslatedText> {user ? "*" : <span className="text-gray-400 font-normal">(Optional)</span>}
+                          </label>
+                          <input
+                            type="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            placeholder="your@email.com (optional)"
+                            className="w-full border rounded-lg px-3 py-2 text-sm"
+                            required={Boolean(user)}
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium mb-1">
+                            <TranslatedText>Phone number</TranslatedText> {user ? "*" : <span className="text-gray-400 font-normal">(Optional)</span>}
+                          </label>
+                          <PhoneInput
+                            {...UAE_PHONE_INPUT_PROPS}
+                            value={withDialCode(pickupDetails.phone) || "+971"}
+                            onChange={(value) => setPickupDetails({ ...pickupDetails, phone: clampUaePhone(value) })}
+                            className="w-full border rounded-lg px-3 py-2 text-sm"
+                            placeholder="+971 50 123 4567"
                           />
                         </div>
                       </div>
@@ -2268,7 +2373,10 @@ const Checkout = () => {
                       <button
                         type="submit"
                         className="bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 text-black font-bold rounded-full px-8 py-2.5 shadow-md shadow-[#dfa742]/20 disabled:opacity-50 transition-all"
-                        disabled={!pickupDetails.phone || !pickupDetails.storeId}
+                        disabled={
+                          !pickupDetails.storeId ||
+                          (user ? !formData.email || !pickupDetails.phone : !String(formData.name || "").trim())
+                        }
                       >
                         {inline ? <TranslatedText>Save changes</TranslatedText> : <TranslatedText>Continue</TranslatedText>}
                       </button>
@@ -3220,16 +3328,20 @@ const Checkout = () => {
                     </div>
                     <div>
                       <label className={addressLabelClass}>
-                        <TranslatedText>Phone</TranslatedText> <span className="text-red-500">*</span>
+                        <TranslatedText>Phone (UAE +971)</TranslatedText> {user && <span className="text-red-500">*</span>}
                       </label>
                       <input
                         type="tel"
-                        inputMode="tel"
+                        inputMode="numeric"
+                        maxLength={9}
                         className={addressInputClass}
                         value={addressDetails.phone}
-                        onChange={(e) => setAddressDetails({ ...addressDetails, phone: e.target.value })}
-                        placeholder="50XXXXXXX"
-                        required
+                        onChange={(e) => {
+                          const digits = e.target.value.replace(/\D/g, "").replace(/^0+/, "").slice(0, 9)
+                          setAddressDetails({ ...addressDetails, phone: digits })
+                        }}
+                        placeholder="501234567"
+                        required={Boolean(user)}
                       />
                     </div>
                   </div>
@@ -3238,21 +3350,13 @@ const Checkout = () => {
                     <label className={addressLabelClass}>
                       <TranslatedText>Country</TranslatedText> <span className="text-red-500">*</span>
                     </label>
-                    <div className="relative">
-                      <select
-                        className={addressSelectClass}
-                        value={addressDetails.country || currentCountry?.name || "UAE"}
-                        onChange={(e) => setAddressDetails({ ...addressDetails, country: e.target.value, state: "" })}
-                        required
-                      >
-                        {(countries || []).map((c) => (
-                          <option key={c.code} value={c.name}>
-                            {c.name}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                    </div>
+                    <input
+                      type="text"
+                      className={`${addressInputClass} bg-gray-100 text-gray-700 cursor-not-allowed font-medium`}
+                      value="UAE"
+                      readOnly
+                      disabled
+                    />
                   </div>
 
                   <div className="mt-4">
@@ -3271,8 +3375,8 @@ const Checkout = () => {
                           zipCode: sel.zipCode || addressDetails.zipCode,
                         })
                       }
-                      countryName={addressDetails.country || currentCountry?.name || "UAE"}
-                      countryCode={(countries || []).find((c) => c.name === (addressDetails.country || currentCountry?.name))?.code || currentCountry?.code}
+                      countryName="UAE"
+                      countryCode="AE"
                       inputClassName={addressInputClass}
                       placeholder="Start typing your street or building"
                       required
@@ -3288,8 +3392,7 @@ const Checkout = () => {
                         <TranslatedText>State / Emirate</TranslatedText> <span className="text-red-500">*</span>
                       </label>
                       {(() => {
-                        const selectedCountryName = addressDetails.country || currentCountry?.name || "UAE"
-                        const provinces = getProvincesForCountry(selectedCountryName)
+                        const provinces = getProvincesForCountry("UAE")
                         if (provinces && provinces.length > 0) {
                           return (
                             <div className="relative">

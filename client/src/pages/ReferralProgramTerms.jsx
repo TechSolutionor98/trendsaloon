@@ -120,7 +120,7 @@ export default function ReferralProgramTerms() {
             <Gift className="mt-1 h-7 w-7 shrink-0 text-lime-600" />
             <div>
               <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
-                <TranslatedText>Grabatoz Referral Programme – Terms &amp; Conditions</TranslatedText>
+                <TranslatedText>Trend Saloon Referral Programme – Terms &amp; Conditions</TranslatedText>
               </h1>
               <p className="mt-1 text-sm font-medium text-gray-500">Effective Date: 1st OCT 2026</p>
             </div>
@@ -181,20 +181,20 @@ export default function ReferralProgramTerms() {
         <main className="min-w-0 flex-1 space-y-10">
             <Clause number="1" title="Overview">
               <p>
-                The Grabatoz Referral Programme (“Referral Programme”) allows eligible Grabatoz customers
-                (“Referrers”) to earn rewards by referring new customers to Grabatoz.
+                The Trend Saloon Referral Programme (“Referral Programme”) allows eligible Trend Saloon customers
+                (“Referrers”) to earn rewards by referring new customers to Trend Saloon.
               </p>
               <p>
                 By participating in the Referral Programme, including by sharing, receiving, or using a referral
                 code, you acknowledge that you have read, understood, and agreed to these Terms &amp; Conditions.
               </p>
-              <p>Grabatoz is an online store operated by Crown Excel General Trading LLC.</p>
+              <p>Trend Saloon is an online store operated by Trend Cosmetica.</p>
             </Clause>
 
             <Clause number="2" title="Eligibility and How the Programme Works">
               <SubClause number="2.1" title="Referring a Friend">
                 <p>
-                  Eligible Grabatoz customers may share their unique referral code with friends, family members, or
+                  Eligible Trend Saloon customers may share their unique referral code with friends, family members, or
                   other eligible individuals.
                 </p>
                 <p>The referral code must be used in accordance with these Terms &amp; Conditions.</p>
@@ -204,12 +204,12 @@ export default function ReferralProgramTerms() {
                 <p>For a referral to qualify as a successful referral:</p>
                 <Bullets
                   items={[
-                    "The referred customer must be a new Grabatoz customer who has not previously placed an order with Grabatoz.",
-                    "The referred customer must register or create a Grabatoz account using the Referrer's valid referral code.",
+                    "The referred customer must be a new Trend Saloon customer who has not previously placed an order with Trend Saloon.",
+                    "The referred customer must register or create a Trend Saloon account using the Referrer's valid referral code.",
                     "The referred customer must place a qualifying order with a minimum purchase value of AED 500.",
                     "The qualifying order must be successfully completed and delivered.",
                     "The order must not be cancelled, returned, refunded, partially or fully reversed, or otherwise invalidated.",
-                    "The referral must successfully pass Grabatoz's verification process.",
+                    "The referral must successfully pass Trend Saloon's verification process.",
                   ]}
                 />
               </SubClause>
@@ -229,7 +229,7 @@ export default function ReferralProgramTerms() {
 
             <Clause number="3" title="Referral Tiers and Rewards">
               <p>
-                Grabatoz offers three referral tiers. The referral reward applicable to a Referrer depends on the
+                Trend Saloon offers three referral tiers. The referral reward applicable to a Referrer depends on the
                 number of Successful Referrals completed by that Referrer.
               </p>
 
@@ -266,7 +266,7 @@ export default function ReferralProgramTerms() {
               <SubClause number="3.4" title="Tier Progression">
                 <p>
                   Referral tiers are determined based on the total number of Successful Referrals recorded and
-                  verified by Grabatoz.
+                  verified by Trend Saloon.
                 </p>
                 <p>The tier structure is:</p>
 
@@ -301,14 +301,14 @@ export default function ReferralProgramTerms() {
 
                 <p>
                   Once a customer qualifies for a higher tier, the applicable higher-tier reward will apply to future
-                  Successful Referrals, unless otherwise stated by Grabatoz.
+                  Successful Referrals, unless otherwise stated by Trend Saloon.
                 </p>
                 <p>
                   Previously completed referrals will not be retrospectively recalculated at the higher tier rate
-                  unless Grabatoz expressly states otherwise.
+                  unless Trend Saloon expressly states otherwise.
                 </p>
                 <p>
-                  Grabatoz may communicate the applicable reward amounts through its website, app, referral page,
+                  Trend Saloon may communicate the applicable reward amounts through its website, app, referral page,
                   account dashboard, promotional materials, or other official communication channels.
                 </p>
               </SubClause>
@@ -325,13 +325,13 @@ export default function ReferralProgramTerms() {
                 excluded from the qualifying purchase value where applicable.
               </p>
               <p>
-                Grabatoz may determine which components of an order are included when calculating the qualifying
+                Trend Saloon may determine which components of an order are included when calculating the qualifying
                 purchase value.
               </p>
             </Clause>
 
             <Clause number="5" title="Referral Reward Conditions">
-              <p>Referral rewards are subject to successful verification by Grabatoz.</p>
+              <p>Referral rewards are subject to successful verification by Trend Saloon.</p>
               <p>A referral reward will only become eligible for issuance after:</p>
               <Bullets
                 items={[
@@ -340,11 +340,11 @@ export default function ReferralProgramTerms() {
                   "The referred customer completes a qualifying purchase of at least AED 500.",
                   "The qualifying order has been successfully delivered.",
                   "The qualifying order has not been cancelled, returned, refunded, or otherwise invalidated.",
-                  "The referral has passed Grabatoz's verification process.",
+                  "The referral has passed Trend Saloon's verification process.",
                 ]}
               />
               <p>
-                Grabatoz reserves the right to delay, withhold, reject, or reverse a referral reward while a referral,
+                Trend Saloon reserves the right to delay, withhold, reject, or reverse a referral reward while a referral,
                 account, or order is being reviewed.
               </p>
             </Clause>
@@ -352,7 +352,7 @@ export default function ReferralProgramTerms() {
             <Clause number="6" title="Multiple Referrals">
               <p>
                 There is no fixed limit on the number of eligible customers a Referrer may refer, unless otherwise
-                stated by Grabatoz.
+                stated by Trend Saloon.
               </p>
               <p>
                 A Referrer may earn rewards for multiple Successful Referrals, provided that each referral
@@ -378,9 +378,9 @@ export default function ReferralProgramTerms() {
                 items={[
                   "May be subject to minimum purchase requirements.",
                   "May be subject to promotional terms and expiry dates.",
-                  "May only be available to new Grabatoz customers.",
+                  "May only be available to new Trend Saloon customers.",
                   "May not be combined with certain other promotions or discount codes.",
-                  "Will be communicated through the Grabatoz website, app, referral page, or promotional materials.",
+                  "Will be communicated through the Trend Saloon website, app, referral page, or promotional materials.",
                 ]}
               />
               <p>The availability and amount of any referred-customer benefit may vary from time to time.</p>
@@ -390,7 +390,7 @@ export default function ReferralProgramTerms() {
               <p>The following activities may result in a referral being rejected and/or rewards being cancelled:</p>
               <Bullets
                 items={[
-                  "Referring an existing Grabatoz customer.",
+                  "Referring an existing Trend Saloon customer.",
                   "Creating multiple accounts to obtain referral rewards or customer discounts.",
                   "Using your own referral code on your own account or order.",
                   "Referring yourself through another account or identity.",
@@ -398,17 +398,17 @@ export default function ReferralProgramTerms() {
                   "Manipulating or attempting to manipulate the Referral Programme.",
                   "Generating referrals through fraudulent, abusive, deceptive, or unlawful methods.",
                   "Using automated systems, bots, scripts, or other unauthorized methods to generate referrals.",
-                  "Any activity that violates Grabatoz's website terms, account terms, or applicable laws.",
+                  "Any activity that violates Trend Saloon's website terms, account terms, or applicable laws.",
                 ]}
               />
               <p>
-                Grabatoz reserves the right to determine whether a referral or account activity violates these Terms
-                &amp; Conditions based on the information reasonably available to Grabatoz.
+                Trend Saloon reserves the right to determine whether a referral or account activity violates these Terms
+                &amp; Conditions based on the information reasonably available to Trend Saloon.
               </p>
             </Clause>
 
             <Clause number="9" title="Reward Verification and Account Review">
-              <p>Grabatoz may verify referrals before issuing rewards.</p>
+              <p>Trend Saloon may verify referrals before issuing rewards.</p>
               <p>Verification may include reviewing:</p>
               <Bullets
                 items={[
@@ -424,15 +424,15 @@ export default function ReferralProgramTerms() {
               />
               <p>A referral reward may be placed on hold while verification is in progress.</p>
               <p>
-                If Grabatoz determines that a referral does not meet the applicable requirements, the referral may be
+                If Trend Saloon determines that a referral does not meet the applicable requirements, the referral may be
                 rejected and no reward will be issued.
               </p>
             </Clause>
 
             <Clause number="10" title="Reward Issuance and Usage">
               <p>
-                Referral rewards will be credited to the eligible customer's Grabatoz account or provided through
-                another method specified by Grabatoz.
+                Referral rewards will be credited to the eligible customer's Trend Saloon account or provided through
+                another method specified by Trend Saloon.
               </p>
               <p>Unless otherwise stated:</p>
               <Bullets
@@ -442,11 +442,11 @@ export default function ReferralProgramTerms() {
                   "Referral rewards cannot be transferred to another customer.",
                   "Referral rewards cannot be sold or assigned to another person.",
                   "Rewards may be subject to minimum purchase requirements when redeemed.",
-                  "Additional conditions applicable to the use of rewards may be communicated by Grabatoz.",
+                  "Additional conditions applicable to the use of rewards may be communicated by Trend Saloon.",
                 ]}
               />
               <p>
-                Grabatoz may establish additional conditions regarding the redemption or use of referral rewards.
+                Trend Saloon may establish additional conditions regarding the redemption or use of referral rewards.
               </p>
             </Clause>
 
@@ -459,7 +459,7 @@ export default function ReferralProgramTerms() {
                 Where an expiry period is specified, unused rewards will automatically expire after the stated expiry
                 date.
               </p>
-              <p>Expired rewards will not be reinstated unless Grabatoz expressly agrees otherwise.</p>
+              <p>Expired rewards will not be reinstated unless Trend Saloon expressly agrees otherwise.</p>
             </Clause>
 
             <Clause number="12" title="Returns, Refunds and Cancellations">
@@ -474,15 +474,15 @@ export default function ReferralProgramTerms() {
                   "Otherwise determined not to be a valid completed qualifying order,",
                 ]}
               />
-              <p>Grabatoz may cancel or reverse the referral reward associated with that order.</p>
+              <p>Trend Saloon may cancel or reverse the referral reward associated with that order.</p>
               <p>
-                If a reward has already been issued and the underlying referral later becomes invalid, Grabatoz may
+                If a reward has already been issued and the underlying referral later becomes invalid, Trend Saloon may
                 deduct, reverse, or otherwise recover the corresponding reward in accordance with applicable law and
-                Grabatoz's account terms.
+                Trend Saloon's account terms.
               </p>
               <p>
                 If the reversal of a referral causes the Referrer's Successful Referral count to fall below a tier
-                threshold, Grabatoz may adjust the Referrer's referral tier accordingly.
+                threshold, Trend Saloon may adjust the Referrer's referral tier accordingly.
               </p>
             </Clause>
 
@@ -490,7 +490,7 @@ export default function ReferralProgramTerms() {
               <p>Referral tiers are based on verified Successful Referrals.</p>
               <p>
                 If one or more referrals are subsequently determined to be invalid due to cancellation, return,
-                refund, fraud, abuse, or any other disqualifying circumstance, Grabatoz may remove those referrals
+                refund, fraud, abuse, or any other disqualifying circumstance, Trend Saloon may remove those referrals
                 from the Referrer's Successful Referral count.
               </p>
               <p>
@@ -502,11 +502,11 @@ export default function ReferralProgramTerms() {
 
             <Clause number="14" title="Programme Abuse and Fraud">
               <p>
-                Grabatoz reserves the right to investigate referral activity that appears fraudulent, abusive,
+                Trend Saloon reserves the right to investigate referral activity that appears fraudulent, abusive,
                 misleading, manipulated, or inconsistent with the intended purpose of the Referral Programme.
               </p>
               <p>
-                Where abuse or fraudulent activity is identified or reasonably suspected, Grabatoz may, subject to
+                Where abuse or fraudulent activity is identified or reasonably suspected, Trend Saloon may, subject to
                 applicable law:
               </p>
               <Bullets
@@ -521,14 +521,14 @@ export default function ReferralProgramTerms() {
                 ]}
               />
               <p>
-                Grabatoz may take action against accounts involved in referral abuse even if the relevant reward has
+                Trend Saloon may take action against accounts involved in referral abuse even if the relevant reward has
                 already been issued.
               </p>
             </Clause>
 
             <Clause number="15" title="Changes to the Referral Programme">
               <p>
-                Grabatoz reserves the right to modify, suspend, or terminate the Referral Programme at any time,
+                Trend Saloon reserves the right to modify, suspend, or terminate the Referral Programme at any time,
                 subject to applicable law.
               </p>
               <p>Changes may include, but are not limited to:</p>
@@ -544,12 +544,12 @@ export default function ReferralProgramTerms() {
                 ]}
               />
               <p>
-                Changes may be communicated through the Grabatoz website, app, referral page, account dashboard, or
+                Changes may be communicated through the Trend Saloon website, app, referral page, account dashboard, or
                 other official communication channels.
               </p>
               <p>
                 Unless otherwise stated, changes will apply prospectively from the effective date communicated by
-                Grabatoz.
+                Trend Saloon.
               </p>
               <p>
                 Referrals that have already satisfied all applicable qualifying conditions before a change may be
@@ -564,14 +564,14 @@ export default function ReferralProgramTerms() {
               </p>
               <p>
                 Rewards are only earned when all applicable requirements under these Terms &amp; Conditions have been
-                satisfied and the referral has been successfully verified by Grabatoz.
+                satisfied and the referral has been successfully verified by Trend Saloon.
               </p>
             </Clause>
 
             <Clause number="17" title="General Terms">
               <p>
-                Participation in the Grabatoz Referral Programme is subject to these Terms &amp; Conditions,
-                Grabatoz's applicable website and account terms, and any other terms communicated by Grabatoz in
+                Participation in the Trend Saloon Referral Programme is subject to these Terms &amp; Conditions,
+                Trend Saloon's applicable website and account terms, and any other terms communicated by Trend Saloon in
                 connection with the Referral Programme.
               </p>
               <p>
@@ -587,9 +587,9 @@ export default function ReferralProgramTerms() {
             <div className="border-t border-gray-200 pt-6 text-center space-y-1">
               <p className="flex items-center justify-center gap-2 font-semibold text-gray-900">
                 <FileText className="h-4 w-4 text-lime-600" />
-                Grabatoz
+                Trend Saloon
               </p>
-              <p className="text-sm text-gray-600">Powered by Crown Excel General Trading LLC</p>
+              <p className="text-sm text-gray-600">Powered by Trend Cosmetica</p>
             </div>
         </main>
       </div>

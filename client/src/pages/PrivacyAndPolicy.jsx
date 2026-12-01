@@ -10,11 +10,11 @@ export default function PrivacyPolicy() {
     english: {
       title: "Privacy Policy",
       
-      company: "Company: Grabatoz powered by Crown Excel General Trading LLC",
+      company: "Company: Trend Saloon by Trend Cosmetica",
       sections: {
         introduction: {
           title: "Introduction",
-          content: `Grabatoz, powered by Crown Excel General Trading LLC ("we," "us," or "our"), respects your privacy and is committed to protecting your personal data. This Privacy Policy explains how we collect, use, and protect your information when you use our website grabatoz.ae and related services.`,
+          content: `Trend Saloon, powered by Trend Cosmetica ("we," "us," or "our"), respects your privacy and is committed to protecting your personal data. This Privacy Policy explains how we collect, use, and protect your information when you use our website trendcosmetica.com and related services.`,
         },
         dataCollection: {
           title: "Data Collection and Usage",
@@ -29,7 +29,7 @@ export default function PrivacyPolicy() {
           points: [
             "We retain your personal data (such as name, email, phone number, and address) for as long as your account remains active or as needed to provide you with our services.",
             "We retain transaction history and order details as required by applicable commercial, tax, and regulatory laws in the United Arab Emirates.",
-            "You can request the deletion of your account and personal data at any time through the application settings or by contacting our customer support at customercare@grabatoz.ae.",
+            "You can request the deletion of your account and personal data at any time through the application settings or by contacting our customer support at support@trendcosmetica.com.",
             "Upon receiving a deletion request, we will delete or anonymize your personal data within 30 days, except for data we are legally required to retain for regulatory, compliance, or fraud prevention purposes.",
           ],
         },
@@ -46,7 +46,7 @@ export default function PrivacyPolicy() {
           points: [
             "You have the right to access, correct, or delete your personal data.",
             "You may opt out of marketing communications at any time.",
-            "For any privacy-related inquiries or to exercise your rights, please contact us at: customercare@grabatoz.ae",
+            "For any privacy-related inquiries or to exercise your rights, please contact us at: support@trendcosmetica.com",
           ],
         },
         security: {
@@ -62,12 +62,12 @@ export default function PrivacyPolicy() {
         contact: {
           title: "Contact Information",
           details: {
-            website: "Grabatoz.ae",
-            poweredBy: "Powered by Crown Excel General Trading LLC",
-            poBox: "P.O. Box No: 241975, Dubai, UAE",
+            website: "TrendCosmetica.com",
+            poweredBy: "Powered by Trend Cosmetica",
+            poBox: "Al Yasmeen, Ajman, UAE",
             customerService: "Customer Service:",
-            phone: "Tel: +971 0505033860",
-            email: "Email: customercare@grabatoz.ae",
+            phone: "Tel: +971 559 740 849",
+            email: "Email: support@trendcosmetica.com",
             hours: "Customer service hours: Daily from 9:00 AM to 7:00 PM",
           },
         },
@@ -76,11 +76,11 @@ export default function PrivacyPolicy() {
     arabic: {
       title: "سياسة الخصوصية",
       effectiveDate: "تاريخ النفاذ: [أدخل التاريخ]",
-      company: "شركة: Grabatoz powered by Crown Excel General Trading LLC",
+      company: "شركة: Trend Saloon by Trend Cosmetica",
       sections: {
         introduction: {
           title: "مقدمة",
-          content: `تحترم شركة Grabatoz المدعومة من Crown Excel General Trading LLC ("نحن"، "لنا" أو "خاصتنا") خصوصيتك وتلتزم بحماية بياناتك الشخصية. توضح سياسة الخصوصية هذه كيفية جمع معلوماتك واستخدامها وحمايتها عند استخدامك لموقعنا الإلكتروني grabatoz.ae والخدمات ذات الصلة.`,
+          content: `تحترم شركة Trend Saloon المدعومة من Trend Cosmetica ("نحن"، "لنا" أو "خاصتنا") خصوصيتك وتلتزم بحماية بياناتك الشخصية. توضح سياسة الخصوصية هذه كيفية جمع معلوماتك واستخدامها وحمايتها عند استخدامك لموقعنا الإلكتروني trendcosmetica.com والخدمات ذات الصلة.`,
         },
         dataCollection: {
           title: "جمع واستخدام البيانات",
@@ -95,7 +95,7 @@ export default function PrivacyPolicy() {
           points: [
             "نحتفظ ببياناتك الشخصية (مثل الاسم والبريد الإلكتروني ورقم الهاتف والعنوان) طالما كان حسابك نشطًا أو حسب الحاجة لتقديم خدماتنا لك.",
             "نحتفظ بسجل المعاملات وتفاصيل الطلب كما هو مطلوب بموجب القوانين التجارية والضريبية والتنظيمية المعمول بها في دولة الإمارات العربية المتحدة.",
-            "يمكنك طلب حذف حسابك وبياناتك الشخصية في أي وقت من خلال إعدادات التطبيق أو عن طريق الاتصال بدعم العملاء لدينا على customercare@grabatoz.ae.",
+            "يمكنك طلب حذف حسابك وبياناتك الشخصية في أي وقت من خلال إعدادات التطبيق أو عن طريق الاتصال بدعم العملاء لدينا على support@trendcosmetica.com.",
             "عند تلقي طلب الحذف، سنقوم بحذف بياناتك الشخصية أو إخفاء هويتها في غضون 30 يومًا، باستثناء البيانات التي يتعين علينا الاحتفاظ بها قانونًا لأغراض تنظيمية أو امتثال أو منع الاحتيال.",
           ],
         },
@@ -112,7 +112,7 @@ export default function PrivacyPolicy() {
           points: [
             "لديك الحق في الوصول إلى بياناتك الشخصية وتصحيحها أو حذفها.",
             "يمكنك إلغاء الاشتراك في الاتصالات التسويقية في أي وقت.",
-            "لأي استفسارات متعلقة بالخصوصية أو لممارسة حقوقك، يرجى التواصل معنا على: customercare@grabatoz.ae",
+            "لأي استفسارات متعلقة بالخصوصية أو لممارسة حقوقك، يرجى التواصل معنا على: support@trendcosmetica.com",
           ],
         },
         security: {
@@ -128,12 +128,12 @@ export default function PrivacyPolicy() {
         contact: {
           title: "معلومات الاتصال",
           details: {
-            website: "Grabatoz.ae",
-            poweredBy: "شركة Crown Excel General Trading LLC",
-            poBox: "صندوق بريد: 241975، دبي",
+            website: "TrendCosmetica.com",
+            poweredBy: "شركة Trend Cosmetica",
+            poBox: "الياسمين، عجمان، الإمارات العربية المتحدة",
             customerService: "خدمة العملاء:",
-            phone: "هاتف: +971 0505033860",
-            email: "البريد الإلكتروني: customercare@grabatoz.ae",
+            phone: "هاتف: +971 559 740 849",
+            email: "البريد الإلكتروني: support@trendcosmetica.com",
             hours: "ساعات خدمة العملاء: يوميًا من 9:00 صباحًا حتى 7:00 مساءً",
           },
         },
@@ -285,8 +285,8 @@ export default function PrivacyPolicy() {
                 <Phone className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1">Phone</h3>
-              <a href="tel:+9710505033860" className="text-black">
-                +971 0505033860
+              <a href="tel:+971559740849" className="text-black">
+                +971 559 740 849
               </a>
             </div>
 
@@ -295,8 +295,8 @@ export default function PrivacyPolicy() {
                 <Mail className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1">Email</h3>
-              <a href="mailto:customercare@grabatoz.ae" className="text-black">
-                customercare@grabatoz.ae
+              <a href="mailto:support@trendcosmetica.com" className="text-black">
+                support@trendcosmetica.com
               </a>
             </div>
 
@@ -313,14 +313,14 @@ export default function PrivacyPolicy() {
                 <MapPin className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1">Address</h3>
-              <p className="text-black">P.O. Box 241975, Dubai, UAE</p>
+              <p className="text-black">Al Yasmeen, Ajman, UAE</p>
             </div>
           </div>
 
           <div className="text-center pt-4 border-t border-gray-700">
             <p className="text-black">
-              <strong>Grabatoz.ae</strong><br />
-              <b>Powered by Crown Excel General Trading LLC</b>
+              <strong>TrendCosmetica.com</strong><br />
+              <b>Powered by Trend Cosmetica</b>
             </p>
           </div>
         </div>

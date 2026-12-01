@@ -279,16 +279,30 @@ const Guest = () => {
                   )}
                 </div>
                 
-                {/* Phone Number with International Input */}
+                {/* Phone Number (UAE +971 Only, Max 9 Digits) */}
                 <div>
                   <label htmlFor="guest-phone" className="block text-sm font-medium text-gray-700 mb-1">Phone Number *</label>
                   <PhoneInput
                     international
-                    defaultCountry={currentCountry?.code || "AE"}
-                    value={guestInfo.phone}
-                    onChange={handlePhoneChange}
+                    defaultCountry="AE"
+                    countries={["AE"]}
+                    addInternationalOption={false}
+                    countryCallingCodeEditable={false}
+                    limitMaxLength={true}
+                    countrySelectProps={{ disabled: true, "aria-label": "United Arab Emirates (+971)" }}
+                    value={guestInfo.phone || "+971"}
+                    onChange={(value) => {
+                      const raw = String(value || "").trim().replace(/[\s()-]/g, "")
+                      let local = raw
+                      if (local.startsWith("+971")) local = local.slice(4)
+                      else if (local.startsWith("00971")) local = local.slice(5)
+                      else if (local.startsWith("971")) local = local.slice(3)
+                      else if (local.startsWith("+")) local = ""
+                      local = local.replace(/\D/g, "").replace(/^0+/, "").slice(0, 9)
+                      handlePhoneChange(local ? `+971${local}` : "")
+                    }}
                     className="w-full"
-                    placeholder="Enter phone number"
+                    placeholder="+971 50 123 4567"
                   />
                 </div>
                 
@@ -305,21 +319,18 @@ const Guest = () => {
                     placeholder="Enter your address"
                   />
                 </div>
-                {/* Country — every supported nation, not just UAE. */}
+                {/* Country — UAE only */}
                 <div>
                   <label htmlFor="guest-country" className="block text-sm font-medium text-gray-700 mb-1">Country *</label>
-                  <select
+                  <input
                     id="guest-country"
                     name="country"
-                    required
-                    value={guestInfo.country}
-                    onChange={handleChange}
-                    className="block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#dfa742]"
-                  >
-                    {(countries || []).map((c) => (
-                      <option key={c.code} value={c.name}>{c.name}</option>
-                    ))}
-                  </select>
+                    type="text"
+                    readOnly
+                    disabled
+                    value="UAE"
+                    className="block w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 text-gray-700 font-medium cursor-not-allowed"
+                  />
                 </div>
                 <div className="flex gap-4">
                   <div className="w-1/2">

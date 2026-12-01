@@ -43,6 +43,14 @@
   margin-right: 0.25rem;
 }
 
+.PhoneInputCountrySelect:disabled {
+  cursor: default;
+}
+
+.PhoneInputCountrySelect:disabled ~ .PhoneInputCountrySelectArrow {
+  display: none;
+}
+
 .PhoneInputCountrySelectArrow {
   display: inline-block;
   width: 0;

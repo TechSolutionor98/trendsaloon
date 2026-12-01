@@ -273,14 +273,7 @@ function App() {
                       <Route path="/gaming-zone/:slug" element={<GamingZonePage />} />
 
                       {/* Protected Routes */}
-                      <Route
-                        path="/checkout"
-                        element={
-                          <ProtectedRoute>
-                            <Checkout />
-                          </ProtectedRoute>
-                        }
-                      />
+                      <Route path="/checkout" element={<Checkout />} />
                       <Route
                         path="/profile"
                         element={
