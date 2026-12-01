@@ -13,9 +13,12 @@ const getMyFatoorahConfig = () => {
   let baseUrl = (process.env.MYFATOORAH_BASE_URL || config.MYFATOORAH_BASE_URL || "https://api.myfatoorah.com").trim()
   baseUrl = baseUrl.replace(/\/+$/, "")
 
-  // Auto-resolve UAE regional live endpoint when using SK_ARE_ key with generic default URL
-  if (apiKey.startsWith("SK_ARE_") && baseUrl === "https://api.myfatoorah.com") {
-    baseUrl = "https://api-ae.myfatoorah.com"
+  // Auto-resolve regional live endpoint from key prefix when using generic default URL
+  if (baseUrl === "https://api.myfatoorah.com") {
+    if (apiKey.startsWith("SK_ARE_")) baseUrl = "https://api-ae.myfatoorah.com"
+    else if (apiKey.startsWith("SK_SAU_")) baseUrl = "https://api-sa.myfatoorah.com"
+    else if (apiKey.startsWith("SK_QAT_")) baseUrl = "https://api-qa.myfatoorah.com"
+    else if (apiKey.startsWith("SK_EGY_")) baseUrl = "https://api-eg.myfatoorah.com"
   }
 
   const currency = (process.env.MYFATOORAH_CURRENCY || config.MYFATOORAH_CURRENCY || "AED").trim().toUpperCase()
