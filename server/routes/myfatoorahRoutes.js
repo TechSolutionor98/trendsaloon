@@ -220,73 +220,91 @@ router.post("/execute-payment", optionalProtect, async (req, res) => {
       customer: resolvedName,
     })
 
+    const headers = {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    }
+
+    const basePayload = {
+      CustomerName: resolvedName.trim(),
+      DisplayCurrencyIso: currency,
+      MobileCountryCode: `+${countryCode}`,
+      CustomerMobile: mobile,
+      CustomerEmail: resolvedEmail.trim(),
+      InvoiceValue: Number(finalAmount.toFixed(2)),
+      CallBackUrl: resolvedSuccessUrl,
+      ErrorUrl: resolvedCancelUrl,
+      Language: "en",
+      CustomerReference: orderRef,
+      UserDefinedField: orderRef,
+    }
+
+    const trySendPayment = async () => {
+      const response = await axios.post(
+        `${baseUrl}/v2/SendPayment`,
+        { ...basePayload, NotificationOption: "LNK" },
+        { headers, timeout: 30000 }
+      )
+      if (response.data?.IsSuccess && (response.data?.Data?.InvoiceURL || response.data?.Data?.PaymentURL)) {
+        return {
+          paymentUrl: response.data.Data.InvoiceURL || response.data.Data.PaymentURL,
+          invoiceId: response.data.Data.InvoiceId,
+        }
+      }
+      return null
+    }
+
+    const tryExecutePayment = async (paymentMethodId = 2) => {
+      const execResponse = await axios.post(
+        `${baseUrl}/v2/ExecutePayment`,
+        { ...basePayload, PaymentMethodId: paymentMethodId },
+        { headers, timeout: 30000 }
+      )
+      if (execResponse.data?.IsSuccess && (execResponse.data?.Data?.PaymentURL || execResponse.data?.Data?.InvoiceURL)) {
+        return {
+          paymentUrl: execResponse.data.Data.PaymentURL || execResponse.data.Data.InvoiceURL,
+          invoiceId: execResponse.data.Data.InvoiceId,
+        }
+      }
+      throw new Error(execResponse.data?.Message || "Failed to generate payment URL from MyFatoorah")
+    }
+
+    // In Sandbox (apitest) with AED display currency, SendPayment routes cards to UAE Debit Cards (uaecc)
+    // which rejects test Visa/Mastercard with MF001; using ExecutePayment (PaymentMethodId: 2) selects VISA/MASTER directly.
+    const isSandbox = baseUrl.toLowerCase().includes("apitest.myfatoorah.com")
     let paymentUrl = ""
     let invoiceId = ""
 
-    // Primary: Try SendPayment (NotificationOption: "LNK") - provides universal invoice page with all enabled payment methods
-    try {
-      const sendPayload = {
-        CustomerName: resolvedName.trim(),
-        NotificationOption: "LNK",
-        InvoiceValue: Number(finalAmount.toFixed(2)),
-        DisplayCurrencyIso: currency,
-        CallBackUrl: resolvedSuccessUrl,
-        ErrorUrl: resolvedCancelUrl,
-        Language: "en",
-        CustomerReference: orderRef,
-        UserDefinedField: orderRef,
-        CustomerEmail: resolvedEmail.trim(),
-        CustomerMobile: mobile,
-        MobileCountryCode: `+${countryCode}`,
+    if (isSandbox) {
+      try {
+        const execResult = await tryExecutePayment(2)
+        paymentUrl = execResult.paymentUrl
+        invoiceId = execResult.invoiceId
+      } catch (execErr) {
+        console.warn("[MyFatoorah] Sandbox ExecutePayment attempt:", execErr.response?.data || execErr.message)
+        const sendResult = await trySendPayment().catch(() => null)
+        if (sendResult) {
+          paymentUrl = sendResult.paymentUrl
+          invoiceId = sendResult.invoiceId
+        } else {
+          throw execErr
+        }
+      }
+    } else {
+      try {
+        const sendResult = await trySendPayment()
+        if (sendResult) {
+          paymentUrl = sendResult.paymentUrl
+          invoiceId = sendResult.invoiceId
+        }
+      } catch (sendErr) {
+        console.warn("[MyFatoorah] SendPayment attempt:", sendErr.response?.data || sendErr.message)
       }
 
-      const response = await axios.post(`${baseUrl}/v2/SendPayment`, sendPayload, {
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        timeout: 30000,
-      })
-
-      if (response.data?.IsSuccess && (response.data?.Data?.InvoiceURL || response.data?.Data?.PaymentURL)) {
-        paymentUrl = response.data.Data.InvoiceURL || response.data.Data.PaymentURL
-        invoiceId = response.data.Data.InvoiceId
-      }
-    } catch (sendErr) {
-      console.warn("[MyFatoorah] SendPayment attempt:", sendErr.response?.data || sendErr.message)
-    }
-
-    // Fallback: If SendPayment didn't produce URL, attempt ExecutePayment with PaymentMethodId: 2 (Visa/Mastercard)
-    if (!paymentUrl) {
-      const execPayload = {
-        PaymentMethodId: 2,
-        CustomerName: resolvedName.trim(),
-        DisplayCurrencyIso: currency,
-        MobileCountryCode: `+${countryCode}`,
-        CustomerMobile: mobile,
-        CustomerEmail: resolvedEmail.trim(),
-        InvoiceValue: Number(finalAmount.toFixed(2)),
-        CallBackUrl: resolvedSuccessUrl,
-        ErrorUrl: resolvedCancelUrl,
-        Language: "en",
-        CustomerReference: orderRef,
-        UserDefinedField: orderRef,
-      }
-
-      const execResponse = await axios.post(`${baseUrl}/v2/ExecutePayment`, execPayload, {
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        timeout: 30000,
-      })
-
-      if (execResponse.data?.IsSuccess && (execResponse.data?.Data?.PaymentURL || execResponse.data?.Data?.InvoiceURL)) {
-        paymentUrl = execResponse.data.Data.PaymentURL || execResponse.data.Data.InvoiceURL
-        invoiceId = execResponse.data.Data.InvoiceId
-      } else {
-        const errMsg = execResponse.data?.Message || "Failed to generate payment URL from MyFatoorah"
-        throw new Error(errMsg)
+      if (!paymentUrl) {
+        const execResult = await tryExecutePayment(2)
+        paymentUrl = execResult.paymentUrl
+        invoiceId = execResult.invoiceId
       }
     }
 
