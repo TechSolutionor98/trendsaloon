@@ -12,6 +12,12 @@ const getMyFatoorahConfig = () => {
   const apiKey = (process.env.MYFATOORAH_API_KEY || config.MYFATOORAH_API_KEY || "").trim()
   let baseUrl = (process.env.MYFATOORAH_BASE_URL || config.MYFATOORAH_BASE_URL || "https://api.myfatoorah.com").trim()
   baseUrl = baseUrl.replace(/\/+$/, "")
+
+  // Auto-resolve UAE regional live endpoint when using SK_ARE_ key with generic default URL
+  if (apiKey.startsWith("SK_ARE_") && baseUrl === "https://api.myfatoorah.com") {
+    baseUrl = "https://api-ae.myfatoorah.com"
+  }
+
   const currency = (process.env.MYFATOORAH_CURRENCY || config.MYFATOORAH_CURRENCY || "AED").trim().toUpperCase()
   const webhookSecret = (process.env.MYFATOORAH_WEBHOOK_SECRET || config.MYFATOORAH_WEBHOOK_SECRET || "").trim()
 
@@ -82,15 +88,6 @@ router.post("/execute-payment", optionalProtect, async (req, res) => {
       return res.status(500).json({
         success: false,
         message: "MyFatoorah is not configured. Please set MYFATOORAH_API_KEY in server environment.",
-      })
-    }
-
-    if (apiKey.startsWith("SK_")) {
-      const warningMsg = "Configuration Error: MYFATOORAH_API_KEY contains a Webhook Secret Key ('SK_...') instead of an API Key (API Token). In your MyFatoorah Portal, navigate to 'Integration Settings' -> 'API Key' (not Webhook Settings), click '+ Add / Create', and copy the generated API Token."
-      console.error(`❌ [MyFatoorah] ${warningMsg}`)
-      return res.status(500).json({
-        success: false,
-        message: warningMsg,
       })
     }
 
