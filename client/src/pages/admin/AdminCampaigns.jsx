@@ -937,7 +937,7 @@ const AdminCampaigns = () => {
                       className={inputClass}
                     >
                       {senders.length === 0 ? (
-                        <option value="support">Graba2z Support</option>
+                        <option value="support">Trend Saloon Support</option>
                       ) : (
                         senders.map((mailbox) => (
                           <option key={mailbox.key} value={mailbox.key}>
@@ -983,7 +983,7 @@ const AdminCampaigns = () => {
                     <input
                       value={testTo}
                       onChange={(e) => setTestTo(e.target.value)}
-                      placeholder="you@grabatoz.ae"
+                      placeholder="you@trendcosmetica.com"
                       className={`${inputClass} max-w-xs flex-1`}
                     />
                     <button

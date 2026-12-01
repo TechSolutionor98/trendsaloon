@@ -16,7 +16,7 @@ const BlogFooter = lazyWithRetry(() => import("./BlogFooter"))
 function WhatsAppButton({ raised = false }) {
   return (
     <a
-      href="https://wa.me/971505033860"
+      href="https://wa.me/971559740849"
       target="_blank"
       rel="noopener noreferrer"
       // Raised on pages with a sticky action bar, which occupies the space this

@@ -71,7 +71,7 @@ export const extractFirstHeading = (htmlContent) => {
  * @param {string} brandName - Site/brand name
  * @returns {string} - Optimized SEO title
  */
-export const generateSEOTitle = (categoryName, htmlContent, brandName = 'Grabatoz') => {
+export const generateSEOTitle = (categoryName, htmlContent, brandName = 'Trend Saloon') => {
   const heading = extractFirstHeading(htmlContent);
   
   if (heading) {

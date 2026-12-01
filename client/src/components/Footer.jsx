@@ -351,7 +351,7 @@ const Footer = ({ className = "" }) => {
                   </li>
                   <li>
                     <Link to={getLocalizedPath("/grabian-points-terms")} className="hover:text-footer-link-hover">
-                      <TranslatedText>Grabian Points Terms</TranslatedText>
+                      <TranslatedText>Trend Points Terms</TranslatedText>
                     </Link>
                   </li>
                 </ul>
@@ -413,7 +413,7 @@ const Footer = ({ className = "" }) => {
         <div className="max-w-[1440px] mx-auto flex flex-row justify-between items-center gap-3 lg:gap-6 xl:gap-8 px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 py-2 lg:py-3">
           {/* 1st Column: Text */}
           <div className="flex-1 min-w-0">
-            <p className="text-[10px] lg:text-xs xl:text-sm font-bold whitespace-nowrap"> 2025 Grabatoz Powered By Crown Excel</p>
+            <p className="text-[10px] lg:text-xs xl:text-sm font-bold whitespace-nowrap">© {new Date().getFullYear()} Trend Saloon Powered By Trend Cosmetica</p>
           </div>
 
           {/* 2nd Column: Image */}
@@ -674,7 +674,7 @@ const Footer = ({ className = "" }) => {
 
           {/* Copyright */}
           <div className="text-center text-sm text-gray-300">
-            <p> 2025 Grabatoz powered by Crown Excel.</p>
+            <p>© {new Date().getFullYear()} Trend Saloon powered by Trend Cosmetica.</p>
             <p className="mt-1">Develop By <a href="https://techsolutionor.com" target="_blank" rel="noopener noreferrer">Tech Solutionor</a></p>
           </div>
         </div>

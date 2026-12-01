@@ -67,7 +67,7 @@ export const DEFAULT_LABEL_SETTINGS = {
   // "name" by default: a logo at 5mm on a thermal printer usually comes out as a
   // grey smudge, where text stays readable.
   companyMode: "name",
-  companyName: "GrabAtoZ",
+  companyName: "Trend Saloon",
   logoUrl: "",
 
   // No room for a product name beside a scannable barcode at 19mm tall.

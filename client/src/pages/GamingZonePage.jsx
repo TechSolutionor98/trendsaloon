@@ -471,7 +471,7 @@ const GamingZonePage = () => {
       : `/gaming-zone/${slug || ""}`)
   const metaDescription =
     gamingZonePage?.seoDescription || gamingZonePage?.metaDescription || `Browse ${gamingZonePage?.name || "gaming zone"} products`
-  const seoTitle = gamingZonePage?.seoTitle || gamingZonePage?.metaTitle || `${gamingZonePage?.name || "Gaming Zone"} - Graba2z`
+  const seoTitle = gamingZonePage?.seoTitle || gamingZonePage?.metaTitle || `${gamingZonePage?.name || "Gaming Zone"} - Trend Saloon`
   const seoKeywords = gamingZonePage?.seoKeywords || ""
   const seoRobots = gamingZonePage?.seoRobots || "index, follow"
   const ogTitle = gamingZonePage?.ogTitle || ""

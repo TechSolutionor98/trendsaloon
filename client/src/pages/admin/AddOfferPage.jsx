@@ -375,7 +375,7 @@ const AddOfferPage = () => {
                       value={formData.seoCanonicalUrl}
                       onChange={handleChange}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
-                      placeholder={`https://www.grabatoz.ae/ae-en/offers/${formData.slug || "your-slug"} (leave blank for default)`}
+                      placeholder={`https://trendcosmetica.com/ae-en/offers/${formData.slug || "your-slug"} (leave blank for default)`}
                     />
                     <p className="text-xs text-gray-400 mt-1">Override the canonical URL if needed</p>
                   </div>

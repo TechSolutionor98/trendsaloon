@@ -2197,7 +2197,7 @@ const Shop = () => {
           ? `${categoryObj.name} — Shop`
           : searchQuery?.trim()
             ? `Search: ${searchQuery.trim()} — Shop`
-            : "Shop — Grabatoz")
+            : "Shop — Trend Saloon")
 
   const seoDescription =
     customMetaDescription ||
@@ -2207,7 +2207,7 @@ const Shop = () => {
         ? `Browse ${activeSubcategoryForSEO.name} products at great prices.`
         : categoryObj
           ? `Explore top ${categoryObj.name} products.`
-          : "Explore our catalog and find your next purchase at Grabatoz.")
+          : "Explore our catalog and find your next purchase at Trend Saloon.")
 
   const buildBreadcrumbPath = () => {
     const parts = [categoryObj?.name]

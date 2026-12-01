@@ -130,7 +130,7 @@ export default function SEO({
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Graba2z",
+        "name": "Trend Saloon",
         "logo": {
           "@type": "ImageObject",
           "url": typeof window !== "undefined" ? `${window.location.origin}/logo.png` : ""

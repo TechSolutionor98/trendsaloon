@@ -89,7 +89,7 @@ const config = {
   NGENIUS_API_KEY: import.meta.env.VITE_NGENIUS_API_KEY,
 
   // App Configuration
-  APP_NAME: "GrabAtoZ",
+  APP_NAME: "Trend Saloon",
   APP_VERSION: "1.0.0",
   ANDROID_APP_URL: import.meta.env.VITE_ANDROID_APP_URL || "",
   IOS_APP_URL: import.meta.env.VITE_IOS_APP_URL || "",

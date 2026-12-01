@@ -874,7 +874,7 @@ const Cart = () => {
                   )}
 
                   {appliedLoyaltyDiscount > 0 && (
-                    <SummaryRow label={<TranslatedText>Grabian Points applied</TranslatedText>} value={`- ${formatPrice(appliedLoyaltyDiscount)}`} tone="text-green-600" />
+                    <SummaryRow label={<TranslatedText>Trend Points applied</TranslatedText>} value={`- ${formatPrice(appliedLoyaltyDiscount)}`} tone="text-green-600" />
                   )}
 
                 </div>

@@ -285,7 +285,7 @@ const AdminPushNotifications = () => {
       setBusy("test")
       const { data } = await axios.post(
         `${config.API_URL}/api/notifications/admin/test`,
-        { title: form.title || "Test notification", body: form.body || "Hello from Grabatoz", imageUrl: form.imageUrl, sound: form.sound, action: form.action, token: testToken.trim() },
+        { title: form.title || "Test notification", body: form.body || "Hello from Trend Saloon", imageUrl: form.imageUrl, sound: form.sound, action: form.action, token: testToken.trim() },
         authHeader,
       )
       if (data.sent > 0) flash("Test sent")
@@ -308,7 +308,7 @@ const AdminPushNotifications = () => {
             <BellRing className="text-lime-600" />
             Push Notifications
           </h1>
-          <p className="text-sm text-gray-500">Write a notification and send it to the Grabatoz mobile app.</p>
+          <p className="text-sm text-gray-500">Write a notification and send it to the Trend Saloon mobile app.</p>
         </div>
         <button
           type="button"
@@ -434,7 +434,7 @@ const AdminPushNotifications = () => {
             )}
             {form.action.screen === "url" && (
               <Field label="Link">
-                <input className={inputClass} value={form.action.url} onChange={(e) => setAction({ url: e.target.value })} placeholder="https://www.grabatoz.ae/ae-en/offers/…" />
+                <input className={inputClass} value={form.action.url} onChange={(e) => setAction({ url: e.target.value })} placeholder="https://trendcosmetica.com/ae-en/offers/…" />
               </Field>
             )}
           </div>
@@ -565,7 +565,7 @@ const AdminPushNotifications = () => {
               <div className="rounded-2xl bg-white p-3 shadow">
                 <div className="flex items-center gap-2 text-[11px] text-gray-500">
                   <img src="/favicon.png" alt="" className="h-4 w-4 rounded" />
-                  Grabatoz · now
+                  Trend Saloon · now
                 </div>
                 <p className="mt-1 text-sm font-semibold text-gray-900">{form.title || "Notification title"}</p>
                 <p className="text-xs text-gray-700 whitespace-pre-line">{form.body || "The message customers will read."}</p>

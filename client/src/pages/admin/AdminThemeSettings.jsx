@@ -278,7 +278,7 @@ const AdminThemeSettings = () => {
       setError("")
       const { data } = await axios.post(`${config.API_URL}/api/theme/reset`, {}, authHeader)
       setForm(data)
-      setSuccess("Theme reset to the original GrabAtoZ colours.")
+      setSuccess("Theme reset to the original Trend Saloon colours.")
       setTimeout(() => setSuccess(""), 5000)
     } catch (err) {
       setError(describeApiError(err, "Failed to reset theme"))
@@ -640,7 +640,7 @@ const AdminThemeSettings = () => {
                       value={form.logos.altText || ""}
                       onChange={(e) => setLogo("altText", e.target.value)}
                       className="mt-1 w-full px-3 py-2 text-sm rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      placeholder="GrabAtoZ"
+                      placeholder="Trend Saloon"
                     />
                     <span className="text-xs text-gray-500">
                       Read out by screen readers and shown if the image fails to load.

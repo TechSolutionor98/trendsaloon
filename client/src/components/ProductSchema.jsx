@@ -2,14 +2,14 @@ const getAbsoluteUrl = (url) => {
   if (!url) return null
   if (/^https?:\/\//i.test(url)) return url
 
-  const origin = typeof window !== "undefined" ? window.location.origin : "https://www.grabatoz.ae"
+  const origin = typeof window !== "undefined" ? window.location.origin : "https://trendcosmetica.com"
   return `${origin}${url.startsWith("/") ? url : `/${url}`}`
 }
 
 const getProductUrl = (product) => {
   if (typeof window !== "undefined") return window.location.href
   const slug = product?.slug || product?._id || ""
-  return slug ? `https://www.grabatoz.ae/product/${slug}` : "https://www.grabatoz.ae"
+  return slug ? `https://trendcosmetica.com/product/${slug}` : "https://trendcosmetica.com"
 }
 
 const getOfferAvailability = (product) => {

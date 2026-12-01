@@ -318,17 +318,17 @@ export default function ReqBulkPurchase() {
 
       {/* Hero Section */}
       <section className="bg-green-100 py-6 px-4 text-center">
-        <h1 className="text-2xl md:text-3xl font-bold text-green-800">Grabatoz - B2B Dedicated Wholesale Place</h1>
+        <h1 className="text-2xl md:text-3xl font-bold text-green-800">Trend Saloon - B2B Dedicated Wholesale Place</h1>
         <p className="mt-2 text-sm md:text-base max-w-3xl mx-auto text-gray-700">
-          Our trusted B2B wholesale palace will cater to all your business needs
+          Our trusted B2B wholesale place will cater to all your business needs
         </p>
       </section>
 
       {/* Intro Section */}
       <section className="py-8 px-4 md:px-16 text-center">
         <p className="max-w-3xl mx-auto text-gray-700">
-          Welcome to Grabatoz.com your one-stop sourcing platform for all your business needs.
-          Grabatoz.com, the omnichannel retailer that was established in Dubai, UAE. We are a business
+          Welcome to Trend Cosmetica your one-stop sourcing platform for all your business needs.
+          Trend Saloon, powered by Trend Cosmetica, is established in Ajman, UAE. We are a business
           focused marketplace where small and medium businesses (SMBs) discover, interact, and buy
           products and services by engaging with brands and authorized sellers.
         </p>
@@ -343,7 +343,7 @@ export default function ReqBulkPurchase() {
             className="w-full md:w-1/2 rounded-md"
           />
           <div className="md:w-1/2">
-            <h2 className="text-xl font-bold mb-2">Benefits of being on Grabatoz.com</h2>
+            <h2 className="text-xl font-bold mb-2">Benefits of ordering with Trend Cosmetica</h2>
             <p className="text-gray-700 mb-4">
               As a customer and as a business buyer, the platform offers great benefits and opportunities
               for small and medium businesses.
@@ -378,7 +378,7 @@ export default function ReqBulkPurchase() {
       {/* Why Bulk Purchase */}
       <section className="bg-gray-50 py-12 px-4 md:px-16">
         <h2 className="text-xl font-bold text-center mb-10">
-          Why Bulk Purchase from Grabatoz.com?
+          Why Bulk Purchase from Trend Cosmetica?
         </h2>
         <div className="grid gap-6  md:grid-cols-3">
           {[

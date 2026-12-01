@@ -820,7 +820,7 @@ const UserOrders = () => {
                                 {selectedOrder.loyaltyDiscountAmount > 0 && (
                                   <div className="flex justify-between text-green-600">
                                     <span>
-                                      Grabian Points applied
+                                      Trend Points applied
                                       {selectedOrder.loyaltyPointsRedeemed > 0 && (
                                         <span className="ml-1.5 text-xs text-green-700/80">
                                           ({Number(selectedOrder.loyaltyPointsRedeemed).toLocaleString()} points)

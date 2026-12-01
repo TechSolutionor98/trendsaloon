@@ -559,7 +559,7 @@ const AdminEmailTemplates = () => {
               <div className="mt-5 rounded-xl border border-gray-200 bg-white p-4">
                 <p className="text-sm font-semibold text-gray-900">Or start from one of your defaults</p>
                 <p className="mt-0.5 text-sm text-gray-500">
-                  {EMAIL_PRESETS.length} ready to use, already written for GrabAtoZ.
+                  {EMAIL_PRESETS.length} ready to use, already written for Trend Saloon.
                 </p>
                 <button
                   onClick={() => {
@@ -873,7 +873,7 @@ const AdminEmailTemplates = () => {
                   <LayoutTemplate size={32} className="mx-auto text-gray-300" />
                   <p className="mt-2 text-sm font-medium text-gray-600">No default templates yet</p>
                   <p className="mt-1 text-xs text-gray-400">
-                    The ones GrabAtoZ keeps as its defaults will live here.
+                    The ones Trend Saloon keeps as its defaults will live here.
                   </p>
                 </div>
               ) : (

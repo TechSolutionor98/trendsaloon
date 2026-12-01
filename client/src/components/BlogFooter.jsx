@@ -235,15 +235,15 @@ const Footer = () => {
             {/* Logo (replace src with V Perfumes white logo path) */}
             <img
               src="/logo.png"
-              alt="Grab– White Logo"
+              alt="Trend Saloon Logo"
               className="h-14 w-auto opacity-90"
               loading="lazy"
             />
 
             <p className="text-sm md:text-base text-gray-300 max-w-3xl leading-relaxed">
               {isArabic
-                ? "جرابا2ز منصة تجارة إلكترونية مقرها الإمارات ومتخصصة في منتجات التقنية المميزة مثل اللابتوبات والإكسسوارات والأجهزة الذكية. تأسست في 2025 وتوفر توصيلاً سريعاً وآمناً في جميع أنحاء الإمارات عبر تطبيق سهل الاستخدام. يقع مقرها في بر دبي، وتلتزم جرابا2ز بتقديم منتجات أصلية وخدمة عملاء استثنائية."
-                : "Graba2z is a UAE-based e-commerce platform specializing in premium tech products, including laptops, accessories, and gadgets. Established in 2025, it offers fast, secure delivery across the UAE through its user-friendly mobile app. Headquartered in Bur Dubai, Graba2z is committed to providing genuine products and exceptional customer service."}
+                ? "تريند صالون (Trend Cosmetica) هي منصة وصالون فاخر للعناية والجمال والعافية في عجمان، الإمارات العربية المتحدة، تقدم خدمات الحلاقة الملكية والحمام المغربي ومنتجات العناية الأصلية."
+                : "Trend Saloon, powered by Trend Cosmetica, is a UAE-based luxury barber, wellness salon, and personal care platform in Al Yasmeen, Ajman, committed to providing authentic beauty & grooming products and exceptional customer service."}
             </p>
 
             <div className="mt-2">
@@ -280,18 +280,18 @@ const Footer = () => {
         <div className="border-t border-gray-700 mt-12 py-5">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="order-2 md:order-1 text-sm text-white text-center md:text-left">
-              © {new Date().getFullYear()} {isArabic ? "جراباتوز بدعم من Crown Excel" : "Grabatoz Powered By Crown Excel"}
+              © {new Date().getFullYear()} {isArabic ? "تريند صالون بدعم من Trend Cosmetica" : "Trend Saloon Powered By Trend Cosmetica"}
             </p>
             <nav aria-label="Footer links" className="order-1 md:order-2 text-sm">
               <ul className="flex items-center gap-5 text-white">
                 <li>
-                <Link to="https://www.grabatoz.ae/privacy-policy" target='_blank' className="hover:text-white transition-colors">{isArabic ? "الخصوصية" : "Privacy"}</Link>
+                <Link to="/privacy-policy" className="hover:text-white transition-colors">{isArabic ? "الخصوصية" : "Privacy"}</Link>
                 </li>
                 <li>
-                  <Link to="https://www.grabatoz.ae/disclaimer-policy" target='_blank' className="hover:text-white transition-colors">{isArabic ? "إخلاء المسؤولية" : "Disclaimer"}</Link>
+                  <Link to="/disclaimer-policy" className="hover:text-white transition-colors">{isArabic ? "إخلاء المسؤولية" : "Disclaimer"}</Link>
                 </li>
                 <li>
-                  <Link to="https://www.grabatoz.ae/contact" target='_blank' className="hover:text-white transition-colors">{isArabic ? "اتصل بنا" : "Contact"}</Link>
+                  <Link to="/contact" className="hover:text-white transition-colors">{isArabic ? "اتصل بنا" : "Contact"}</Link>
                 </li>
               </ul>
             </nav>

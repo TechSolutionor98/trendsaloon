@@ -5,7 +5,7 @@
  *
  * `size` is in pixels and is applied to both dimensions, since the artwork is square.
  */
-const GrabCoin = ({ size = 20, className = "", alt = "Grabian Coin" }) => (
+const GrabCoin = ({ size = 20, className = "", alt = "Trend Coin" }) => (
   <img
     src="/grabcoin.webp"
     alt={alt}

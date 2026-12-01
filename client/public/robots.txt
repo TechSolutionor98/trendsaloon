@@ -2,4 +2,4 @@ User-agent: *
 Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
 Disallow: /admin/
-Sitemap: https://www.grabatoz.ae/sitemap.xml
+Sitemap: https://trendcosmetica.com/sitemap.xml

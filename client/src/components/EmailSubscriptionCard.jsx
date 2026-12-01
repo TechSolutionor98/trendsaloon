@@ -77,7 +77,7 @@ const EmailSubscriptionCard = () => {
           </span>
           <p className="mt-1 text-xs text-gray-500">
             {subscribed
-              ? "Offers and news from GrabAtoZ."
+              ? "Offers and news from Trend Saloon."
               : "We are not sending you offers or news."}{" "}
             Order confirmations and delivery updates are always sent.
           </p>

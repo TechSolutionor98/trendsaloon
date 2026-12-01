@@ -22,7 +22,7 @@ const EmailPreferences = () => (
       Email preferences
     </h1>
     <p className="mt-1 text-sm text-gray-500">
-      Offers and news from GrabAtoZ. This does not affect order confirmations or delivery updates — those
+      Offers and news from Trend Saloon. This does not affect order confirmations or delivery updates — those
       are part of buying from us and are always sent.
     </p>
 

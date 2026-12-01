@@ -14,11 +14,11 @@ import { orderPickupStore } from "../../utils/orderCustomer"
 // Our own trading details. Kept here rather than typed into the markup so the header
 // reads from one place.
 const COMPANY = {
-  name: "CROWN EXCEL GENERAL TRADING LLC",
-  address: "Dubai, United Arab Emirates",
-  phone: "+971 50 860 4360",
-  email: "orders@grabatoz.com",
-  website: "https://www.grabatoz.com",
+  name: "TREND COSMETICA",
+  address: "Al Yasmeen, Ajman, United Arab Emirates",
+  phone: "+971 559 740 849",
+  email: "support@trendcosmetica.com",
+  website: "https://trendcosmetica.com",
   trn: "100349772200003",
 }
 
@@ -26,7 +26,7 @@ const COMPANY = {
 const BANK = [
   ["BANK NAME", "First Abu Dhabi Bank"],
   ["ACCOUNT TYPE", "AED ACCOUNT"],
-  ["ACCOUNT NAME", "CROWN EXCEL GENERAL TRADING LLC"],
+  ["ACCOUNT NAME", "TREND COSMETICA"],
   ["ACCOUNT NUMBER", "1191325997103001"],
   ["IBAN NUMBER", "AE760351191325997103001"],
   ["SWIFT CODE", "NBADAEAA"],
@@ -244,7 +244,7 @@ const QuotationInvoiceComponent = forwardRef(({ order, showStatus, isQuotation =
           {/* Left: brand mark, then the TRN and the document title stacked beneath it,
               exactly as the trade invoice this is modelled on. */}
           <div className="flex-shrink-0">
-            <img src="/BLACK.png" alt="Crown Excel" className="h-20 w-auto max-w-[240px] object-contain object-left" />
+            <img src="/BLACK.png" alt="Trend Cosmetica" className="h-20 w-auto max-w-[240px] object-contain object-left" />
             {showAsQuotation ? (
               <p className="mt-1 text-base font-bold leading-tight">QUOTATION</p>
             ) : isTaxDocument ? (
@@ -273,8 +273,8 @@ const QuotationInvoiceComponent = forwardRef(({ order, showStatus, isQuotation =
 
           {/* Right: the storefront the document came from. */}
           <div className="flex-shrink-0 text-right">
-            <img src="/admin-logo.svg" alt="Grabatoz" className="h-12 w-auto max-w-[140px] object-contain object-right ml-auto" />
-            <p className="text-xs">A Brand By Crown Excel</p>
+            <img src="/admin-logo.svg" alt="Trend Saloon" className="h-12 w-auto max-w-[140px] object-contain object-right ml-auto" />
+            <p className="text-xs">Trend Cosmetica</p>
           </div>
         </div>
 
@@ -442,7 +442,7 @@ const QuotationInvoiceComponent = forwardRef(({ order, showStatus, isQuotation =
         <p className="font-bold">Stamp &amp; Signatory</p>
       </div>
 
-      <p className="mt-4 text-center text-sm font-bold">Thank You For Choosing Grabatoz</p>
+      <p className="mt-4 text-center text-sm font-bold">Thank You For Choosing Trend Saloon</p>
 
       <div className="text-xs text-end mt-2 opacity-80">🖨️ Printed: {currentDate}</div>
     </div>

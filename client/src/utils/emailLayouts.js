@@ -169,7 +169,7 @@ export const EMAIL_LAYOUTS = [
         b("heading", { html: "<p>A note from us</p>", text: "A note from us", level: "h3", size: 20, paddingTop: 26 }),
         b("text", { html: "<p>Hi {{first_name}},</p>" }),
         b("text", { html: "<p>Write what you want to say here, as you would in an ordinary email. A plain message with no pictures is the least likely of all to be treated as junk.</p>" }),
-        b("text", { html: "<p>Thanks,<br/>The GrabAtoZ team</p>" }),
+        b("text", { html: "<p>Thanks,<br/>The Trend Saloon team</p>" }),
       ],
     }),
   },

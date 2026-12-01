@@ -94,7 +94,7 @@ const LoyaltyRewardDialog = () => {
 
   if (!news || closing) return null
 
-  const pointsName = news.pointsName || "Grabian Coins"
+  const pointsName = news.pointsName || "Trend Coins"
   const formatted = new Intl.NumberFormat(isArabic ? "ar-AE" : "en-US").format(news.points)
   const pointsPath = getLocalizedPath ? getLocalizedPath("/profile") : "/profile"
 

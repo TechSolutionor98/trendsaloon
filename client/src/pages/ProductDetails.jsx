@@ -53,7 +53,7 @@ import BuyerProtectionSection from "../components/BuyerProtectionSection"
 import TranslatedText from "../components/TranslatedText"
 import { preloadTranslations } from "../LanguageModel/translationService"
 
-const WHATSAPP_NUMBER = "971505033860" // Replace with your WhatsApp number
+const WHATSAPP_NUMBER = "971559740849" // Trend Saloon WhatsApp number
 const TRANSLATION_SKIP_TAGS = new Set(["CODE", "PRE", "KBD", "SAMP", "SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "OPTION"])
 
 const isWorthTranslating = (text) => {
@@ -2362,7 +2362,7 @@ const ProductDetails = () => {
   }
 
   // SEO: Use custom SEO fields if provided, otherwise fall back to auto-generated values
-  const pdTitle = product.seoTitle || `${product.name} — Grabatoz`
+  const pdTitle = product.seoTitle || `${product.name} — Trend Saloon`
   const pdDescription =
     product.seoDescription ||
     (product.shortDescription &&
@@ -2373,7 +2373,7 @@ const ProductDetails = () => {
       String(product.description)
         .replace(/<[^>]+>/g, "")
         .slice(0, 160)) ||
-    `${product.name} available at Grabatoz.`
+    `${product.name} available at Trend Saloon.`
 
   const pdCanonicalPath = product.seoCanonicalUrl || getLocalizedPath(`/product/${encodeURIComponent(product.slug || product._id)}`)
   const pdKeywords = product.seoKeywords || (product.tags && product.tags.length > 0 ? product.tags.join(", ") : undefined)
@@ -3789,7 +3789,7 @@ const ProductDetails = () => {
                   <div>
                     <h4 className="font-bold text-gray-900 text-sm"><TranslatedText>Return and Refund policy</TranslatedText></h4>
                     <p className="text-xs text-gray-700">
-                      <TranslatedText>Grabatoz offers a 7-day return policy. Customers may request a return or refund if the received product is different from the product description, defective, or damaged.</TranslatedText>
+                      <TranslatedText>Trend Saloon offers a 7-day return policy. Customers may request a return or refund if the received product is different from the product description, defective, or damaged.</TranslatedText>
                     </p>
                   </div>
                 </div>

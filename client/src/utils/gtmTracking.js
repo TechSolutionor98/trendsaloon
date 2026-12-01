@@ -344,7 +344,7 @@ export const pushPurchase = ({
   tax = 0,
   coupon = null,
   currency = "AED",
-  affiliation = "Graba2z Online Store",
+  affiliation = "Trend Saloon Online Store",
 }) => {
   try {
     if (!orderId) {
@@ -416,7 +416,7 @@ export const trackPurchase = (
   taxAmount = 0,
   shippingCost = 0,
   couponCode = null,
-  affiliation = "Graba2z Online Store",
+  affiliation = "Trend Saloon Online Store",
 ) =>
   pushPurchase({
     orderId,

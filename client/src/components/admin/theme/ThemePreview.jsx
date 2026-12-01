@@ -213,7 +213,7 @@ const ThemePreview = ({ theme, device = "desktop" }) => {
         style={{ backgroundColor: footer.bottomBarBackground, color: footer.bottomBarText }}
         className="px-3 py-1.5 text-[9px] text-center"
       >
-        &copy; GrabAtoZ &middot; All rights reserved
+        &copy; Trend Saloon &middot; All rights reserved
       </div>
     </div>
   )

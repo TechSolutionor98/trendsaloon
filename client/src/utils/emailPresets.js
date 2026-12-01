@@ -16,7 +16,7 @@ import { DEFAULT_SETTINGS, createBlock, emptyColumn } from "./emailBlocks"
 const b = (type, patch = {}) => ({ ...createBlock(type), ...patch })
 const column = (...blocks) => ({ ...emptyColumn(), blocks })
 
-const SITE = "https://www.grabatoz.ae"
+const SITE = "https://trendcosmetica.com"
 // Set to this address on request. Two things to know about it: it is an SVG,
 // which Gmail strips and Outlook cannot render, and it is the white version, so
 // where it does render it is invisible on a light background.
@@ -24,7 +24,7 @@ const SITE = "https://www.grabatoz.ae"
 const LOGO = `${SITE}/admin-logo.svg`
 const BRAND = "#84cc16"
 const INK = "#111827"
-const ADDRESS = "GrabAtoZ, Shop 2, Building 716, Khalid Bin Waleed Road, Al Souq Al Kabeer, Bur Dubai, Dubai"
+const ADDRESS = "Trend Saloon, Al Yasmeen, Ajman, United Arab Emirates"
 
 /**
  * The sign-off, matching the shop's other mail: the do-not-reply line, a real
@@ -34,8 +34,8 @@ const ADDRESS = "GrabAtoZ, Shop 2, Building 716, Khalid Bin Waleed Road, Al Souq
 const footer = () =>
   b("footer", {
     note: "Don't reply to this email, which was sent from an unmonitored mailbox.",
-    company: "GrabAtoZ",
-    address: ADDRESS.replace("GrabAtoZ, ", ""),
+    company: "Trend Saloon",
+    address: ADDRESS.replace("Trend Saloon, ", ""),
     links: [
       { id: "help", text: "Help", href: `${SITE}/ae-en/disclaimer-policy` },
       { id: "support", text: "Support", href: `${SITE}/contact` },
@@ -66,7 +66,7 @@ const masthead = (rightText) =>
     paddingTop: 14,
     paddingBottom: 14,
     columns: [
-      column(b("image", { src: LOGO, alt: "GrabAtoZ", align: "left", width: 55, paddingTop: 0, paddingBottom: 0 })),
+      column(b("image", { src: LOGO, alt: "Trend Saloon", align: "left", width: 55, paddingTop: 0, paddingBottom: 0 })),
       column(
         b("text", {
           html: `<p style="text-align:right"><strong>${rightText}</strong></p>`,
@@ -143,7 +143,7 @@ export const EMAIL_PRESETS = [
     build: () => ({
       settings: { ...DEFAULT_SETTINGS, padding: 0, contentWidth: 640 },
       blocks: [
-        masthead("New at GrabAtoZ"),
+        masthead("New at Trend Saloon"),
 
         // The hero. Left without a picture on purpose -- a stock image nobody
         // chose is worse than an obvious empty slot asking to be filled.
@@ -215,7 +215,7 @@ export const EMAIL_PRESETS = [
     build: () => ({
       settings: { ...DEFAULT_SETTINGS, padding: 0, contentWidth: 640 },
       blocks: [
-        masthead("New at GrabAtoZ"),
+        masthead("New at Trend Saloon"),
 
         b("image", { src: "", alt: "", align: "center", width: 100, paddingTop: 0, paddingBottom: 0 }),
 
@@ -278,7 +278,7 @@ export const EMAIL_PRESETS = [
     build: () => ({
       settings: { ...DEFAULT_SETTINGS, padding: 0, contentWidth: 640 },
       blocks: [
-        masthead("New at GrabAtoZ"),
+        masthead("New at Trend Saloon"),
 
         b("image", { src: "", alt: "", align: "center", width: 100, paddingTop: 0, paddingBottom: 0 }),
 

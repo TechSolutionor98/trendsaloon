@@ -104,7 +104,7 @@ const InvoiceComponent = forwardRef(({ order, showStatus, isQuotation }, ref) =>
                 e.target.nextSibling && (e.target.nextSibling.style.display = "flex")
               }}
             />
-            A Brand By Crown Excel
+            Trend Cosmetica
           </div>
         </div>
 
@@ -115,9 +115,9 @@ const InvoiceComponent = forwardRef(({ order, showStatus, isQuotation }, ref) =>
               <strong>We Are Here For You</strong>
             </p>
             <div className="text-sm text-black space-y-1">
-              <p>✉️ Email: orders@grabatoz.com</p>
-              <p>🌐 Website: www.grabatoz.com</p>
-              <p>📞 Phone: +971 50 860 4360</p>
+              <p>✉️ Email: support@trendcosmetica.com</p>
+              <p>🌐 Website: trendcosmetica.com</p>
+              <p>📞 Phone: +971 559 740 849</p>
             </div>
           </div>
 
@@ -407,7 +407,7 @@ const InvoiceComponent = forwardRef(({ order, showStatus, isQuotation }, ref) =>
             {loyaltyDiscount > 0 && (
               <div className="flex justify-between">
                 <span className="text-black">
-                  Grabian Points applied
+                  Trend Points applied
                   {Number(order.loyaltyPointsRedeemed) > 0 && (
                     <span className="ml-1 text-xs text-black">({Number(order.loyaltyPointsRedeemed).toLocaleString()} points)</span>
                   )}

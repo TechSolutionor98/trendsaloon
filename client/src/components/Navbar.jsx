@@ -1521,16 +1521,14 @@ const Navbar = () => {
                 <ChevronRight className="w-4 h-4 xl:w-[17px] xl:h-[17px] 2xl:w-[18px] 2xl:h-[18px]" />
               </button>
 
-              {/* Crown Excel Button */}
-              <a
-                href="https://www.grabatoz.ae/ae-en/offers/crownyx"
-                target=""
-                rel="noopener noreferrer"
+              {/* Shop Offers Button */}
+              <Link
+                to={getLocalizedPath("/shop")}
                 className="hidden md:inline-flex items-center gap-1.5 pl-3 pr-3 xl:pr-4 2xl:pr-8 py-2 h-full self-stretch bg-[#2b3497] text-white  border-white transition text-sm font-medium whitespace-nowrap -mr-2 xl:-mr-4 2xl:-mr-8"
-                aria-label="Crown Excel"
+                aria-label="Shop All"
               >
-                <span className="text-xs  xl:text-sm">CROWNYX</span>
-              </a>
+                <span className="text-xs  xl:text-sm">SHOP ALL</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -1764,14 +1762,14 @@ const Navbar = () => {
                   <HelpCircle size={20} className="mr-3" />
                   <strong><TranslatedText>Help Center</TranslatedText></strong>
                 </Link>
-                <a
-                  href="https://www.grabatoz.ae/ae-en/offers/crownyx"
+                <Link
+                  to={getLocalizedPath("/shop")}
                   className="flex items-center py-3 text-gray-700 hover:bg-gray-50 rounded-lg px-2"
                   onClick={closeMobileMenu}
                 >
                   <Grid3X3 size={20} className="mr-3" />
-                  <strong>CROWNYX</strong>
-                </a>
+                  <strong>Shop All</strong>
+                </Link>
               </div>
 
               {/* Shop by Category */}

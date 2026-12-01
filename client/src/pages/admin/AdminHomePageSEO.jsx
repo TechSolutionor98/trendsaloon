@@ -300,7 +300,7 @@ const AdminHomePageSEO = () => {
                     value={formData.title}
                     onChange={handleInputChange}
                     disabled={!isSeoUnlocked}
-                    placeholder={placeholderFor("title", "e.g., Buy Laptops & Electronics Online in UAE | Grabatoz")}
+                    placeholder={placeholderFor("title", "e.g., Luxury Barber & Wellness in Ajman | Trend Saloon")}
                     className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-lime-500 focus:border-lime-500 disabled:bg-slate-100"
                   />
                 </div>
@@ -404,7 +404,7 @@ const AdminHomePageSEO = () => {
                     value={formData.ogImage}
                     onChange={handleInputChange}
                     disabled={!isSeoUnlocked}
-                    placeholder={placeholderFor("ogImage", "https://www.grabatoz.ae/banner.jpg")}
+                    placeholder={placeholderFor("ogImage", "https://trendcosmetica.com/banner.jpg")}
                     className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-lime-500 focus:border-lime-500 disabled:bg-slate-100"
                   />
                 </div>
@@ -443,7 +443,7 @@ const AdminHomePageSEO = () => {
                   value={formData.customSchema}
                   onChange={handleInputChange}
                   disabled={!isSeoUnlocked}
-                  placeholder='{"@context": "https://schema.org", "@type": "WebSite", "name": "Grabatoz"}'
+                  placeholder='{"@context": "https://schema.org", "@type": "WebSite", "name": "Trend Saloon"}'
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-mono focus:ring-2 focus:ring-lime-500 focus:border-lime-500 disabled:bg-slate-100"
                 />
               </div>

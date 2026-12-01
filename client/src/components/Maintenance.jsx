@@ -6,7 +6,7 @@ const MaintenancePage = () => {
 
   const handleContactUs = () => {
     // Open WhatsApp with the provided number
-    window.open(`https://wa.me/971505033860`, '_blank');
+    window.open(`https://wa.me/971559740849`, '_blank');
   };
 
   const handleCheckStatus = () => {

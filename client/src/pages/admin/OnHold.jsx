@@ -84,7 +84,7 @@ const InvoiceComponent = forwardRef(({ order }, ref) => {
                 e.target.nextSibling && (e.target.nextSibling.style.display = "flex")
               }}
             />
-            A Brand By Crown Excel
+            Trend Cosmetica
           </div>
         </div>
 
@@ -95,9 +95,9 @@ const InvoiceComponent = forwardRef(({ order }, ref) => {
               <strong>We Are Here For You</strong>
             </p>
             <div className="text-sm text-black space-y-1">
-              <p>✉️ Email: orders@grabatoz.com</p>
-              <p>🌐 Website: www.grabatoz.com</p>
-              <p>📞 Phone: +971 50 860 4360</p>
+              <p>✉️ Email: support@trendcosmetica.com</p>
+              <p>🌐 Website: trendcosmetica.com</p>
+              <p>📞 Phone: +971 559 740 849</p>
             </div>
           </div>
 

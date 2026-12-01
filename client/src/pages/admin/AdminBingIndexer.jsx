@@ -252,8 +252,8 @@ const AdminBingIndexer = () => {
                         <div>
                           <span className="text-gray-500 font-semibold">Hosted Path:</span>
                           <span className="ml-1 text-blue-600 hover:underline">
-                            <a href={verificationStatus.keyLocation || "https://www.grabatoz.ae/514fe7113eb04ed98d7e94f191678d37.txt"} target="_blank" rel="noreferrer">
-                              {verificationStatus.keyLocation || "https://www.grabatoz.ae/514fe7113eb04ed98d7e94f191678d37.txt"}
+                            <a href={verificationStatus.keyLocation || "https://trendcosmetica.com/514fe7113eb04ed98d7e94f191678d37.txt"} target="_blank" rel="noreferrer">
+                              {verificationStatus.keyLocation || "https://trendcosmetica.com/514fe7113eb04ed98d7e94f191678d37.txt"}
                             </a>
                           </span>
                         </div>
@@ -330,7 +330,7 @@ const AdminBingIndexer = () => {
                     value={customUrls}
                     onChange={(e) => setCustomUrls(e.target.value)}
                     disabled={submittingCustom || !isSeoUnlocked}
-                    placeholder="/product/apple-macbook-pro&#10;/blogs/latest-tech-news&#10;https://www.grabatoz.ae/about"
+                    placeholder="/product/sample-product&#10;/blogs/latest-news&#10;https://trendcosmetica.com/about"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-lime-500 disabled:bg-gray-50"
                   />
                   

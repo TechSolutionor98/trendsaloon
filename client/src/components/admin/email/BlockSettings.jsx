@@ -18,7 +18,7 @@ import ImageManager from "./ImageManager"
  * enough to still read as one idea.
  */
 
-const SITE = "https://www.grabatoz.ae"
+const SITE = "https://trendcosmetica.com"
 
 /** The category can come back as an id, a name, or a populated object. */
 const categoryName = (product) => {

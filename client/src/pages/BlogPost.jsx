@@ -193,7 +193,7 @@ const BlogPost = () => {
   
   // Article structured data for Google
   const articleData = {
-    author: displayAuthor || "Graba2z Team",
+    author: displayAuthor || "Trend Saloon Team",
     datePublished: blog.createdAt,
     dateModified: blog.updatedAt || blog.createdAt,
     tags: (isArabic && Array.isArray(blog.tagsAr) && blog.tagsAr.length ? blog.tagsAr : blog.tags) || []

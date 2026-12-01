@@ -432,7 +432,7 @@ const Header = () => {
                   <Search size={22} />
                 </button>
               )}
-              <Link to="https://www.grabatoz.ae/" target="_blank" aria-label={isArabic ? "تسوق الآن" : "Shop Now"} className="p-2 text-gray-700 hover:text-gray-900">
+              <Link to="/" aria-label={isArabic ? "تسوق الآن" : "Shop Now"} className="p-2 text-gray-700 hover:text-gray-900">
                 <ShoppingBag size={20} />
               </Link>
             </div>
@@ -536,8 +536,7 @@ const Header = () => {
             </form>
 
             <Link
-              to="https://www.grabatoz.ae/"
-              target="_blank"
+              to="/"
               className="hidden md:flex items-center space-x-2 px-6 py-2 border hover:border-2 border-gray-300 hover:border-lime-300 text-black hover:bg-lime-500 hover:text-white transition-colors font-medium justify-self-end"
             >
               <ShoppingBag size={18} />
@@ -846,14 +845,13 @@ const Header = () => {
                 <ChevronRight className="w-4 h-4 xl:w-[17px] xl:h-[17px] 2xl:w-[18px] 2xl:h-[18px]" />
               </button>
 
-              <a
-                href="/offers/crownyx"
-                rel="noopener noreferrer"
+              <Link
+                to="/shop"
                 className="hidden md:inline-flex items-center gap-1.5 pl-3 pr-3 xl:pr-4 2xl:pr-8 py-2 h-full self-stretch bg-[#2b3497] text-white border-white transition text-sm font-medium whitespace-nowrap -mr-2 xl:-mr-4 2xl:-mr-8"
-                aria-label="CROWNYX"
+                aria-label="Shop All"
               >
-                <span className="text-xs xl:text-sm">CROWNYX</span>
-              </a>
+                <span className="text-xs xl:text-sm">SHOP ALL</span>
+              </Link>
             </div>
           </div>
         </div>

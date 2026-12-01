@@ -19,7 +19,7 @@ export const DEFAULT_THEME = {
     headerMobile: "/admin-logo.svg",
     footer: "/logo.png",
     favicon: "/favicon.png",
-    altText: "GrabAtoZ",
+    altText: "Trend Saloon",
     headerDesktopWidth: 176,
     headerMobileWidth: 132,
     footerWidth: 128,

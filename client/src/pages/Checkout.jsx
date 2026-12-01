@@ -2788,7 +2788,7 @@ const Checkout = () => {
                             className="inline-flex items-center gap-1.5 text-sm font-bold text-[#b38743] hover:text-[#dfa742] hover:underline"
                           >
                             <GrabCoin size={16} />
-                            <TranslatedText>Use Grabian Points</TranslatedText>
+                            <TranslatedText>Use Trend Points</TranslatedText>
                             {loyaltyPointsToRedeem > 0 && (
                               <span className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">
                                 − {formatPrice(appliedLoyaltyDiscount)}

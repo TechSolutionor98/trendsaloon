@@ -306,8 +306,8 @@ export const uiDictionary = {
   "Get in touch with our team for any questions or concerns": "تواصل مع فريقنا لأي أسئلة أو استفسارات",
   "Hours": "ساعات العمل",
   "Daily 9:00 AM - 7:00 PM": "يومياً من 9:00 صباحاً حتى 7:00 مساءً",
-  "P.O. Box 241975, Dubai, UAE": "ص.ب 241975، دبي، الإمارات",
-  "Powered by Crown Excel General Trading LLC": "مدعوم من كراون إكسل للتجارة العامة ش.ذ.م.م",
+  "Al Yasmeen, Ajman, UAE": "الياسمين، عجمان، الإمارات",
+  "Trend Saloon powered by Trend Cosmetica": "تريند صالون بدعم من تريند كوزميتيكا",
   
   // Policy Pages Headers
   "Return & Refund & Exchange Policy": "سياسة الإرجاع والاسترداد والاستبدال",

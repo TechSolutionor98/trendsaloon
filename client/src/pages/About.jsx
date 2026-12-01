@@ -24,7 +24,7 @@ function AboutUs() {
             <TranslatedText>About Us</TranslatedText>
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            <TranslatedText>Discover Grabatoz - Your trusted technology partner in Dubai, UAE</TranslatedText>
+            <TranslatedText>Discover Trend Saloon - Luxury barber, wellness, and grooming products in Ajman, UAE</TranslatedText>
           </p>
         </div>
       </div>
@@ -35,8 +35,8 @@ function AboutUs() {
         <div className="text-center md:text-left">
           <h2 className="text-2xl md:text-3xl font-bold mb-4"><TranslatedText>ABOUT US</TranslatedText></h2>
           <p className="text-[17px] leading-[23px] font-[400]">
-            <strong>Grabatoz</strong> Grabatoz, powered by Crown Excel General Trading LLC is a premier name in the world of consumer electronics and technology solutions, proudly headquartered in Dubai, United Arab Emirates. Since our inception, we have been driven by a commitment to quality, innovation, and customer satisfaction, establishing ourselves as a trusted technology partner for individuals and businesses alike.
-            With a focus on integrity and excellence, Grabatoz offers a wide range of computer electronics, Hardware, accessories, and many more exiting technologies, IT products, meeting the evolving needs of today’s fast-paced digital world. Our dedication to quality products, reliable service, and long-term relationships has made us a recognized and respected brand in the UAE and beyond.
+            <strong>Trend Saloon</strong>, powered by Trend Cosmetica, is a premier destination for luxury grooming, wellness treatments, and authentic beauty &amp; personal care products in Al Yasmeen, Ajman, United Arab Emirates. Since our inception, we have been driven by a commitment to quality, craftsmanship, and customer satisfaction.
+            With a focus on excellence and care, Trend Saloon offers premium salon services, Moroccan baths, skincare, haircare, and grooming essentials across the UAE.
 
           </p>
         </div>
@@ -49,7 +49,7 @@ function AboutUs() {
       <div className="text-center px-4 py-10 md:px-32">
         <h2 className="text-2xl font-bold mb-4"><TranslatedText>Our Vision</TranslatedText></h2>
         <p className="text-[17px] leading-[23px] font-[400] mb-6">
-          To be recognized as a leader in laptop distribution and advanced technology solutions, consistently setting new standards of quality and innovation. We strive to remain ahead of market trends, ensuring that our customers always have access to modern, reliable, and high-performing technology.
+          To be recognized as a leading salon and personal care destination in the UAE, consistently setting new standards of hospitality, quality, and self-care.
         </p>
         <img src="/our-vision.jpg" alt="Vision" className="rounded-xl mx-auto w-full max-w-3xl shadow" />
       </div>
@@ -58,7 +58,7 @@ function AboutUs() {
       <div className="text-center px-4 py-10 md:px-32">
         <h2 className="text-2xl font-bold mb-4"><TranslatedText>Our Mission</TranslatedText></h2>
         <p className="text-[17px] leading-[23px] font-[400]">
-          <strong>Grabatoz</strong> Our mission is to deliver exceptional technology products that empower individuals, businesses, and educational institutions. We aim to enhance productivity, connectivity, and customer experiences through premium products, professional service, and continuous innovation.
+          <strong>Trend Saloon</strong> aims to deliver exceptional grooming, relaxation, and authentic beauty products through skilled professionals, premium formulations, and attentive service.
         </p>
       </div>
 
@@ -130,7 +130,7 @@ function AboutUs() {
             </div>
             <h4 className="text-lg font-bold text-black mb-4">Diverse Portfolio</h4>
             <p className="text-[16px] leading-[22px] text-gray-700 mb-6 max-w-2xl mx-auto">
-              Grabatoz offers a diverse portfolio of products including:
+              Trend Saloon offers a curated portfolio of services and products including:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
               <div className="bg-white rounded-lg p-4 shadow-sm">
@@ -171,8 +171,8 @@ function AboutUs() {
                 <LucidePhone className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1"><TranslatedText>Phone</TranslatedText></h3>
-              <a href="tel:+9710505033860" className="text-lime-500">
-                +971 0505033860
+              <a href="tel:+971559740849" className="text-lime-500">
+                +971 559 740 849
               </a>
             </div>
             
@@ -181,8 +181,8 @@ function AboutUs() {
                 <Mail className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1"><TranslatedText>Email</TranslatedText></h3>
-              <a href="mailto:support@grabatoz.com" className="text-lime-500">
-                support@grabatoz.com
+              <a href="mailto:support@trendcosmetica.com" className="text-lime-500">
+                support@trendcosmetica.com
               </a>
             </div>
             
@@ -199,14 +199,14 @@ function AboutUs() {
                 <LucideMapPin className="w-5 h-5 text-lime-500" />
               </div>
               <h3 className="font-medium mb-1"><TranslatedText>Address</TranslatedText></h3>
-              <p className="text-lime-500"><TranslatedText>P.O. Box 241975, Dubai, UAE</TranslatedText></p>
+              <p className="text-lime-500"><TranslatedText>Al Yasmeen, Ajman, UAE</TranslatedText></p>
             </div>
           </div>
           
           <div className="text-center pt-4 border-t border-gray-700">
             <p className="text-black">
-              <strong>Grabatoz.ae</strong><br />
-              <b><TranslatedText>Powered by Crown Excel General Trading LLC</TranslatedText></b>
+              <strong>trendcosmetica.com</strong><br />
+              <b><TranslatedText>Trend Saloon powered by Trend Cosmetica</TranslatedText></b>
             </p>
           </div>
         </div>

@@ -69,7 +69,7 @@ const InvoiceComponent = forwardRef(({ order }, ref) => {
           </div>
           <div className="flex-shrink-0">
             <img src="/admin-logo.svg" alt="Brand Logo" className="w-40 h-20 object-contain" onError={(e) => { e.target.style.display = "none" }} />
-            A Brand By Crown Excel
+            Trend Cosmetica
           </div>
         </div>
         <div className="flex justify-between items-start gap-6 ml-2">
@@ -77,9 +77,9 @@ const InvoiceComponent = forwardRef(({ order }, ref) => {
             <h2 className="text-2xl font-bold mb-1">CONTACT DETAILS</h2>
             <p className="text-black text-sm italic mb-2"><strong>We Are Here For You</strong></p>
             <div className="text-sm text-black space-y-1">
-              <p>✉️ Email: orders@grabatoz.com</p>
-              <p>🌐 Website: www.grabatoz.com</p>
-              <p>📞 Phone: +971 50 860 4360</p>
+              <p>✉️ Email: support@trendcosmetica.com</p>
+              <p>🌐 Website: trendcosmetica.com</p>
+              <p>📞 Phone: +971 559 740 849</p>
             </div>
           </div>
           <div className="w-1/2 text-end p-5 rounded-xl backdrop-blur-sm max-w-xs ml-auto">

@@ -84,7 +84,7 @@ export function createBlock(type) {
       return {
         ...base,
         text: "Shop now",
-        href: "https://www.grabatoz.ae",
+        href: "https://trendcosmetica.com",
         align: "center",
         buttonBackground: "#84cc16",
         color: "#ffffff",
@@ -126,7 +126,7 @@ export function createBlock(type) {
         badge: "",
         category: "",
         note: "",
-        href: "https://www.grabatoz.ae",
+        href: "https://trendcosmetica.com",
         buttonText: "View product",
         buttonBackground: "#84cc16",
         buttonColor: "#ffffff",
@@ -146,7 +146,7 @@ export function createBlock(type) {
         headline: "10% off your next order",
         terms: "Valid until the end of the month. One use per customer.",
         buttonText: "Shop now",
-        href: "https://www.grabatoz.ae",
+        href: "https://trendcosmetica.com",
         background: "",
         panelBackground: "#f7fee7",
         borderColor: "#84cc16",
@@ -161,14 +161,14 @@ export function createBlock(type) {
         links: [
           { id: makeId(), network: "facebook", href: "https://facebook.com/" },
           { id: makeId(), network: "instagram", href: "https://instagram.com/" },
-          { id: makeId(), network: "whatsapp", href: "https://wa.me/971505033860" },
+          { id: makeId(), network: "whatsapp", href: "https://wa.me/971559740849" },
         ],
       }
     case "footer":
       return {
         ...base,
-        company: "GrabAtoZ",
-        address: "Bur Dubai, Dubai, United Arab Emirates",
+        company: "Trend Saloon",
+        address: "Al Yasmeen, Ajman, United Arab Emirates",
         note: "You are receiving this because you subscribed to our updates.",
         unsubscribeText: "Unsubscribe",
         unsubscribeHref: "{{unsubscribe_url}}",

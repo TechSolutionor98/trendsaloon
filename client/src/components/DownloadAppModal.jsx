@@ -7,7 +7,7 @@ import TranslatedText from "./TranslatedText"
 // The single QR opens the dedicated app-download page, which offers both stores and points a
 // phone at the right one. It must be an absolute production URL so a phone scanning the code
 // can reach it — a localhost link would be useless once printed or shown on another screen.
-const DOWNLOAD_PAGE_URL = "https://www.grabatoz.ae/download-app.html"
+const DOWNLOAD_PAGE_URL = "https://trendcosmetica.com/download-app.html"
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ae.grabatoz1.grabatoz1"
 const APP_STORE_URL = "https://apps.apple.com/pk/app/graba2z/id6742447046"
 
@@ -74,7 +74,7 @@ const DownloadAppModal = ({ open, onClose }) => {
             <div className="relative rounded-2xl border-2 border-lime-200 bg-white p-3 shadow-sm">
               <img
                 src={QR_SRC}
-                alt="Scan to download the Graba2z app"
+                alt="Scan to download the Trend Saloon app"
                 width={220}
                 height={220}
                 className="h-[220px] w-[220px]"
@@ -83,7 +83,7 @@ const DownloadAppModal = ({ open, onClose }) => {
                 <div className="flex h-14 w-14 items-center justify-center rounded-xl border-2 border-lime-200 bg-white shadow-md">
                   <img
                     src="/g.png"
-                    alt="Graba2z"
+                    alt="Trend Saloon"
                     className="h-9 w-9 object-contain"
                     onError={(e) => {
                       e.currentTarget.style.display = "none"
