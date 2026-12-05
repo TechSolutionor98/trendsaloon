@@ -1,5 +1,6 @@
 // Central app configuration
 const resolveApiUrl = () => {
+  let localApiUrl = "http://localhost:5000"
   // 1. Browser runtime check: if running on a live (non-local) domain,
   // NEVER use localhost under any circumstances!
   if (typeof window !== "undefined") {
@@ -7,6 +8,7 @@ const resolveApiUrl = () => {
     const isLocal =
       host === "localhost" ||
       host === "127.0.0.1" ||
+      host === "[::1]" ||
       host.startsWith("192.168.") ||
       host.startsWith("10.") ||
       host.endsWith(".local")
@@ -28,6 +30,8 @@ const resolveApiUrl = () => {
       // Default production backend
       return "https://api.trendcosmetica.com"
     }
+
+    localApiUrl = `http://${host}:5000`
   }
 
   // 2. Localhost development:
@@ -35,14 +39,14 @@ const resolveApiUrl = () => {
     import.meta.env?.VITE_FORCE_LOCAL_API === "true" ||
     import.meta.env?.VITE_FORCE_LOCAL_API === true
   ) {
-    const localUrl = (import.meta.env?.VITE_LOCAL_API_URL || "http://localhost:5000").trim()
+    const localUrl = (import.meta.env?.VITE_LOCAL_API_URL || "").trim() || localApiUrl
     return localUrl.replace(/\/$/, "")
   }
 
   const envUrl = (import.meta.env?.VITE_API_URL || "").trim()
   if (envUrl && /^https?:\/\//i.test(envUrl)) return envUrl.replace(/\/$/, "")
 
-  return "http://localhost:5000"
+  return localApiUrl
 }
 
 // Resolve Translation API URL

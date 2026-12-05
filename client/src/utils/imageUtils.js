@@ -81,6 +81,21 @@ export const getFullImageUrl = (imageUrl) => {
   return normalizedUrl
 }
 
+// An explicit media host in the banner manager can differ from the storefront API.
+export const getBannerImageUrl = (imageUrl) => {
+  const url = typeof imageUrl === "string" ? imageUrl.trim() : ""
+  if (/^https?:\/\//i.test(url)) {
+    try {
+      const parsed = new URL(url)
+      if (!["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname)) return parsed.href
+      if (parsed.pathname.startsWith("/uploads/")) return `${config.API_URL}${parsed.pathname}${parsed.search}`
+    } catch {
+      return ""
+    }
+  }
+  return getFullImageUrl(url)
+}
+
 /**
  * Return an optimized image URL for small render slots.
  * Currently supports Cloudinary transformations and falls back to full URL for other hosts.

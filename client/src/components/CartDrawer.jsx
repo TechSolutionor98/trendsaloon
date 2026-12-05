@@ -4,6 +4,7 @@ import { useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import { useCart } from "../context/CartContext"
 import { useLanguage } from "../context/LanguageContext"
+import { getFullImageUrl } from "../utils/imageUtils"
 import {
   X,
   Plus,
@@ -14,6 +15,8 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react"
+
+const FALLBACK_IMAGE = "/salon/hero-barber.jpg"
 
 export default function CartDrawer() {
   const navigate = useNavigate()
@@ -26,7 +29,7 @@ export default function CartDrawer() {
     isCartDrawerOpen,
     closeCart,
   } = useCart()
-  const { getLocalizedPath } = useLanguage()
+  const { getLocalizedPath, isArabic } = useLanguage()
 
   // Close on ESC key
   useEffect(() => {
@@ -136,6 +139,12 @@ export default function CartDrawer() {
             cartItems.map((item) => {
               const itemPrice = Number(item.price || 0)
               const itemTotal = itemPrice * (item.quantity || 1)
+              const category = item.category
+              const categoryName = typeof category === "string"
+                ? category
+                : (isArabic && category?.nameAr) || category?.name
+              const firstImage = item.images?.[0]
+              const image = getFullImageUrl(item.image || (typeof firstImage === "string" ? firstImage : firstImage?.url))
 
               return (
                 <div
@@ -145,9 +154,14 @@ export default function CartDrawer() {
                   {/* Item Image */}
                   <div className="w-16 h-16 rounded-xl bg-white flex items-center justify-center overflow-hidden flex-shrink-0 p-1 border border-gray-100">
                     <img
-                      src={item.image || (item.images && item.images[0]?.url) || "/salon/hero-barber.jpg"}
+                      src={image || FALLBACK_IMAGE}
                       alt={item.name}
                       className="max-h-full max-w-full object-contain"
+                      onError={({ currentTarget }) => {
+                        if (currentTarget.getAttribute("src") !== FALLBACK_IMAGE) {
+                          currentTarget.src = FALLBACK_IMAGE
+                        }
+                      }}
                     />
                   </div>
 
@@ -167,7 +181,7 @@ export default function CartDrawer() {
                     </div>
 
                     <div className="text-[11px] text-gray-500 mt-0.5">
-                      {item.category || "Service"}
+                      {(typeof categoryName === "string" && categoryName.trim()) || "Service"}
                     </div>
 
                     <div className="flex items-center justify-between mt-2">

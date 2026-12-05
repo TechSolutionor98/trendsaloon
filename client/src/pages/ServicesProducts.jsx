@@ -1,21 +1,17 @@
 "use client"
 
 import { useState, useEffect, useMemo, useRef } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 import { useCart } from "../context/CartContext"
 import { useLanguage } from "../context/LanguageContext"
 import TrendHeader from "../components/TrendHeader"
 import TrendFooter from "../components/TrendFooter"
-import {
-  fetchSalonCatalog,
-  getCachedSalonBanners,
-  fetchSalonBanners,
-  DEFAULT_SALON_BANNERS,
-} from "../services/salonService"
+import SalonCatalogHero from "../components/SalonCatalogHero"
+import useSalonBanners from "../hooks/useSalonBanners"
+import { fetchSalonCatalog } from "../services/salonService"
 import {
   ArrowRight,
   Check,
-  ChevronRight,
   Loader2,
   Scissors,
   Search,
@@ -23,7 +19,6 @@ import {
   Sparkles,
   X,
 } from "lucide-react"
-import { getFullImageUrl } from "../utils/imageUtils"
 
 const INITIAL_BATCH_SIZE = 20
 const SERVICE_PLACEHOLDER = "/salon/hero-barber.jpg"
@@ -73,9 +68,7 @@ export default function ServicesProducts() {
   const [services, setServices] = useState([])
   const [loading, setLoading] = useState(true)
   const [addedItemIds, setAddedItemIds] = useState({})
-  const [servicesBanner, setServicesBanner] = useState(
-    () => getCachedSalonBanners()?.services || DEFAULT_SALON_BANNERS.services
-  )
+  const { services: servicesBanner } = useSalonBanners()
 
   // Search, Category Filter & Sort state
   const [searchTerm, setSearchTerm] = useState("")
@@ -99,14 +92,6 @@ export default function ServicesProducts() {
       }
     }
     loadCatalog()
-
-    async function loadBanner() {
-      const data = await fetchSalonBanners()
-      if (isMounted && data?.services) {
-        setServicesBanner((prev) => ({ ...prev, ...data.services }))
-      }
-    }
-    loadBanner()
 
     return () => {
       isMounted = false
@@ -249,62 +234,7 @@ export default function ServicesProducts() {
       <TrendHeader active="services" />
 
       {/* 2. Hero Banner */}
-      <section className="relative bg-[#0d0e11] text-white overflow-hidden">
-        <div className="relative w-full overflow-hidden select-none">
-          <picture key={`services-${servicesBanner?.image || ""}-${servicesBanner?.mobileImage || ""}`} className="w-full block">
-            {servicesBanner?.mobileImage && (
-              <source
-                media="(max-width: 767px)"
-                srcSet={getFullImageUrl(servicesBanner.mobileImage)}
-              />
-            )}
-            <img
-              src={
-                getFullImageUrl(servicesBanner?.image || servicesBanner?.mobileImage || "") ||
-                "/salon/services-banner-full.jpg"
-              }
-              alt={servicesBanner?.title || "Our Services"}
-              fetchpriority="high"
-              decoding="async"
-              width="1920"
-              height="450"
-              onError={(e) => {
-                e.currentTarget.src = "/salon/services-banner-full.jpg"
-              }}
-              className="w-full h-auto min-h-[180px] sm:min-h-[260px] md:min-h-[320px] max-h-[460px] object-cover object-center"
-            />
-          </picture>
-
-          {Boolean(servicesBanner?.title?.trim() || servicesBanner?.subtitle?.trim()) && (
-            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent flex items-center">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div className="max-w-xl text-left space-y-2.5 py-4">
-                  {servicesBanner?.title && (
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#dfa742] tracking-tight">
-                      {servicesBanner.title}
-                    </h1>
-                  )}
-
-                  {servicesBanner?.subtitle && (
-                    <p className="text-gray-200 text-sm sm:text-base font-light tracking-wide">
-                      {servicesBanner.subtitle}
-                    </p>
-                  )}
-
-                  {/* Breadcrumbs */}
-                  <nav className="flex items-center gap-2 text-xs text-gray-400 pt-1" aria-label="Breadcrumb">
-                    <Link to={getLocalizedPath("/")} className="hover:text-[#dfa742] transition-colors">
-                      Home
-                    </Link>
-                    <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
-                    <span className="text-gray-200 font-medium">Our Services</span>
-                  </nav>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+      <SalonCatalogHero banner={servicesBanner} pageTitle="Our Services" />
 
       {/* 3. Main Content Area */}
       <main id="services-catalog-start" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">

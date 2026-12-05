@@ -13,36 +13,6 @@
     <title>Trend Saloon | Luxury Barber &amp; Wellness in Ajman</title>
     <meta name="description" content="Experience premium grooming, haircut, royal beard grooming, and Moroccan baths at Trend Saloon in Al Yasmeen, Ajman." />
 
-    <!-- Immediate Discovery Preload for Hero Banner (LCP Optimization) -->
-    <script>
-      (function() {
-        try {
-          var raw = localStorage.getItem("trend_salon_banners_v1");
-          var banner = raw ? JSON.parse(raw) : null;
-          var isMobile = window.innerWidth < 768;
-          var imgUrl = "";
-          if (banner && banner.home) {
-            imgUrl = (isMobile && banner.home.mobileImage) ? banner.home.mobileImage : banner.home.image;
-          }
-          if (!imgUrl) {
-            imgUrl = "/uploads/others/1st__2_-1794658282338-316370876.png";
-          }
-          if (imgUrl) {
-            var fullUrl = imgUrl.indexOf("http") === 0 ? imgUrl : ("https://api.trendcosmetica.com" + imgUrl);
-            var link = document.createElement("link");
-            link.rel = "preload";
-            link.as = "image";
-            link.href = fullUrl;
-            link.fetchPriority = "high";
-            document.head.appendChild(link);
-          }
-        } catch(e) {}
-      })();
-    </script>
-
-
-
-
 <!-- Internal-page guard.
      This shell is served for every path, admin routes included, so each
      marketing/analytics tag below has to opt out of the staff pages itself.

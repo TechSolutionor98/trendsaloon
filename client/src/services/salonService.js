@@ -287,12 +287,24 @@ export const fetchSalonCatalog = async () => {
 }
 
 // Cached banners storage helper for instant 0ms banner loading without any static flash
-const BANNER_STORAGE_KEY = "trend_salon_banners_v1"
+export const SALON_BANNER_STORAGE_KEY = "trend_salon_banners_v1"
+
+const HOME_BANNER_IMAGE = "/salon/home-banner.png"
+const HOME_MOBILE_BANNER_IMAGE = "/salon/home-banner-mobile.webp"
+const SALON_CATALOG_BANNER_IMAGE = "/salon/services-and-products-banner.png"
+const CONTACT_BANNER_IMAGE = "/salon/contact-banner.png"
+
+const DEFAULT_CATALOG_BANNER = {
+  image: SALON_CATALOG_BANNER_IMAGE,
+  mobileImage: "",
+  title: "",
+  subtitle: "",
+}
 
 export const DEFAULT_SALON_BANNERS = {
   home: {
-    image: "/uploads/others/1st__2_-1794658282338-316370876.png",
-    mobileImage: "",
+    image: HOME_BANNER_IMAGE,
+    mobileImage: HOME_MOBILE_BANNER_IMAGE,
     title: "",
     subtitle: "",
     tagline: "",
@@ -306,59 +318,91 @@ export const DEFAULT_SALON_BANNERS = {
     buttonText: "",
     link: "",
   },
-  services: {
-    image: "/uploads/others/2nd__1_-1794658316138-26359007.png",
-    mobileImage: "",
-    title: "",
-    subtitle: "",
-  },
-  products: {
-    image: "/uploads/others/2nd__1_-1794658329621-864934152.png",
-    mobileImage: "",
-    title: "",
-    subtitle: "",
-  },
+  services: DEFAULT_CATALOG_BANNER,
+  products: DEFAULT_CATALOG_BANNER,
   contact: {
-    image: "/uploads/others/4th-1794658338553-794105657.png",
+    image: CONTACT_BANNER_IMAGE,
     mobileImage: "",
   },
 }
 
+const BUNDLED_BANNER_UPLOADS = new Map([
+  ["1st__2_-1794658282338-316370876.png", HOME_BANNER_IMAGE],
+  ["mobile_29-1796454411468-319137759.webp", HOME_MOBILE_BANNER_IMAGE],
+  ["2nd__1_-1794658316138-26359007.png", SALON_CATALOG_BANNER_IMAGE],
+  ["2nd__1_-1794658329621-864934152.png", SALON_CATALOG_BANNER_IMAGE],
+  ["4th-1794658338553-794105657.png", CONTACT_BANNER_IMAGE],
+])
+
+const resolveBannerImage = (value) => {
+  if (typeof value !== "string") return ""
+  const url = value.trim()
+  const filename = url.split(/[?#]/, 1)[0].split("/").pop()
+  return BUNDLED_BANNER_UPLOADS.get(filename) || url
+}
+
+const mergeBundledBanner = (defaults, banner) => {
+  const image = resolveBannerImage(banner?.image)
+  const mobileImage = resolveBannerImage(banner?.mobileImage)
+  const useDefaultImage = !image && !mobileImage
+  return {
+    ...defaults,
+    ...banner,
+    image: useDefaultImage ? defaults.image : image,
+    mobileImage: mobileImage || (useDefaultImage || image === defaults.image ? defaults.mobileImage : ""),
+  }
+}
+
+const mergeSalonBanners = (banners) => ({
+  home: mergeBundledBanner(DEFAULT_SALON_BANNERS.home, banners.home),
+  offers: { ...DEFAULT_SALON_BANNERS.offers, ...banners.offers },
+  services: mergeBundledBanner(DEFAULT_SALON_BANNERS.services, banners.services),
+  products: mergeBundledBanner(DEFAULT_SALON_BANNERS.products, banners.products),
+  contact: mergeBundledBanner(DEFAULT_SALON_BANNERS.contact, banners.contact),
+})
+
+const readBannerCache = () => {
+  try {
+    return localStorage.getItem(SALON_BANNER_STORAGE_KEY)
+  } catch {
+    return null
+  }
+}
+
 export const getCachedSalonBanners = () => {
   try {
-    const raw = localStorage.getItem(BANNER_STORAGE_KEY)
+    const raw = readBannerCache()
     if (raw) {
       const parsed = JSON.parse(raw)
       if (parsed && typeof parsed === "object") {
-        return {
-          home: { ...DEFAULT_SALON_BANNERS.home, ...(parsed.home || {}) },
-          offers: { ...DEFAULT_SALON_BANNERS.offers, ...(parsed.offers || {}) },
-          services: { ...DEFAULT_SALON_BANNERS.services, ...(parsed.services || {}) },
-          products: { ...DEFAULT_SALON_BANNERS.products, ...(parsed.products || {}) },
-          contact: { ...DEFAULT_SALON_BANNERS.contact, ...(parsed.contact || {}) },
-        }
+        return mergeSalonBanners(parsed)
       }
     }
   } catch {}
   return DEFAULT_SALON_BANNERS
 }
 
+export const updateCachedSalonBanners = (banners) => {
+  try {
+    const cached = getCachedSalonBanners()
+    const updated = JSON.stringify(mergeSalonBanners({ ...cached, ...banners }))
+    if (readBannerCache() !== updated) {
+      localStorage.setItem(SALON_BANNER_STORAGE_KEY, updated)
+    }
+  } catch {}
+}
+
 export const fetchSalonBanners = async () => {
+  const previousCache = readBannerCache()
   try {
     const res = await axios.get(`${config.API_URL}/api/banners/salon-banners?_t=${Date.now()}`, {
       timeout: 8000,
     })
     if (res.data && typeof res.data === "object") {
-      const merged = {
-        home: { ...DEFAULT_SALON_BANNERS.home, ...(res.data.home || {}) },
-        offers: { ...DEFAULT_SALON_BANNERS.offers, ...(res.data.offers || {}) },
-        services: { ...DEFAULT_SALON_BANNERS.services, ...(res.data.services || {}) },
-        products: { ...DEFAULT_SALON_BANNERS.products, ...(res.data.products || {}) },
-        contact: { ...DEFAULT_SALON_BANNERS.contact, ...(res.data.contact || {}) },
-      }
-      try {
-        localStorage.setItem(BANNER_STORAGE_KEY, JSON.stringify(merged))
-      } catch {}
+      // A save in the admin tab can finish while this request is in flight.
+      if (readBannerCache() !== previousCache) return getCachedSalonBanners()
+      const merged = mergeSalonBanners(res.data)
+      updateCachedSalonBanners(merged)
       return merged
     }
   } catch (err) {

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, useId } from "react"
 import { useNavigate, Link } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
 import { useCart } from "../context/CartContext"
@@ -18,14 +18,21 @@ import {
   ShieldCheck,
 } from "lucide-react"
 
-export function TrendLogo() {
-  const navigate = useNavigate()
+const mobileNavLinks = [
+  { id: "home", label: "Home", path: "/" },
+  { id: "services", label: "Services", path: "/services" },
+  { id: "products", label: "Products", path: "/products" },
+  { id: "contact", label: "Contact", path: "/contact" },
+]
+
+export function TrendLogo({ compact = false }) {
   const { getLocalizedPath } = useLanguage()
 
   return (
-    <div
-      onClick={() => navigate(getLocalizedPath("/"))}
-      className="flex items-center gap-3 select-none group cursor-pointer"
+    <Link
+      to={getLocalizedPath("/")}
+      aria-label="Trend Saloon home"
+      className={`flex items-center select-none group ${compact ? "max-md:min-w-0 gap-2 md:gap-3" : "gap-3"}`}
     >
       <div className="relative flex-shrink-0">
         <img
@@ -34,10 +41,10 @@ export function TrendLogo() {
           width="56"
           height="56"
           decoding="async"
-          className="h-12 sm:h-14 w-12 sm:w-14 object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_2px_10px_rgba(223,167,66,0.35)]"
+          className={`${compact ? "h-10 w-10 md:h-14 md:w-14" : "h-12 w-12 sm:h-14 sm:w-14"} object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_2px_10px_rgba(223,167,66,0.35)]`}
         />
       </div>
-      <div className="flex flex-col justify-center text-left">
+      <div className={`flex flex-col justify-center text-left ${compact ? "max-md:min-w-0 max-md:overflow-hidden" : ""}`}>
         <span className="font-serif font-black tracking-[0.22em] text-white text-base sm:text-lg uppercase leading-none group-hover:text-[#dfa742] transition-colors drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
           TREND
         </span>
@@ -45,7 +52,7 @@ export function TrendLogo() {
           SALOON
         </span>
       </div>
-    </div>
+    </Link>
   )
 }
 
@@ -59,6 +66,9 @@ export default function TrendHeader({ active = "home" }) {
   const [isProfileOpen, setIsProfileOpen] = useState(false)
   const profileRef = useRef(null)
   const profileButtonRef = useRef(null)
+  const mobileMenuButtonRef = useRef(null)
+  const profileMenuId = useId()
+  const mobileMenuId = useId()
 
   // Close profile dropdown on click outside
   useEffect(() => {
@@ -75,6 +85,24 @@ export default function TrendHeader({ active = "home" }) {
     document.addEventListener("mousedown", handleClickOutside)
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
+
+  useEffect(() => {
+    if (!mobileMenuOpen && !isProfileOpen) return
+
+    const handleEscape = (event) => {
+      if (event.key !== "Escape" || window.matchMedia("(min-width: 768px)").matches) return
+      if (mobileMenuOpen) {
+        setMobileMenuOpen(false)
+        mobileMenuButtonRef.current?.focus()
+      } else {
+        setIsProfileOpen(false)
+        profileButtonRef.current?.focus()
+      }
+    }
+
+    window.addEventListener("keydown", handleEscape)
+    return () => window.removeEventListener("keydown", handleEscape)
+  }, [mobileMenuOpen, isProfileOpen])
 
   const handleLogout = () => {
     logout()
@@ -100,9 +128,9 @@ export default function TrendHeader({ active = "home" }) {
 
   return (
     <header className="sticky top-0 z-50 bg-[#0e0e10]/95 backdrop-blur-md border-b border-white/10 transition-all duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-2 min-[320px]:px-3 min-[360px]:px-4 md:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
         {/* Brand Logo */}
-        <TrendLogo />
+        <TrendLogo compact />
 
         {/* Desktop Nav Links */}
         <nav className="hidden md:flex items-center gap-8">
@@ -149,19 +177,24 @@ export default function TrendHeader({ active = "home" }) {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-1 min-[360px]:gap-2 md:gap-4 max-md:shrink-0">
           {/* User Account / Profile Section (Replaces Book Appointment Button) */}
-          <div className="relative">
+          <div className="md:relative">
             <button
               ref={profileButtonRef}
-              onClick={() => setIsProfileOpen((prev) => !prev)}
-              className="flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-white/10 text-white transition-all duration-200 border border-transparent hover:border-white/10"
+              onClick={() => {
+                setMobileMenuOpen(false)
+                setIsProfileOpen((prev) => !prev)
+              }}
+              className="flex items-center max-md:justify-center h-11 w-11 md:h-auto md:w-auto md:gap-2.5 md:px-3 md:py-1.5 rounded-full hover:bg-white/10 text-white transition-all duration-200 border border-transparent hover:border-white/10 max-md:focus-visible:outline max-md:focus-visible:outline-[#dfa742]"
               aria-label="Account"
+              aria-expanded={isProfileOpen}
+              aria-controls={isProfileOpen ? profileMenuId : undefined}
             >
               <div className="w-8 h-8 rounded-full bg-[#dfa742]/15 border border-[#dfa742]/30 flex items-center justify-center text-[#dfa742] shadow-sm">
                 <User className="w-4 h-4" />
               </div>
-              <div className="hidden sm:flex flex-col text-left leading-tight">
+              <div className="hidden md:flex flex-col text-left leading-tight">
                 <span className="text-[10px] text-gray-400 whitespace-nowrap">
                   {isAuthenticated ? "Hello," : "Hello, Sign in"}
                 </span>
@@ -170,7 +203,7 @@ export default function TrendHeader({ active = "home" }) {
                 </span>
               </div>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-gray-400 transition-transform duration-200 hidden sm:block ${
+                className={`w-3.5 h-3.5 text-gray-400 transition-transform duration-200 hidden md:block ${
                   isProfileOpen ? "rotate-180 text-[#dfa742]" : ""
                 }`}
               />
@@ -180,7 +213,8 @@ export default function TrendHeader({ active = "home" }) {
             {isProfileOpen && (
               <div
                 ref={profileRef}
-                className="absolute right-0 mt-2 w-56 rounded-xl bg-[#16161a] text-white shadow-2xl border border-white/15 py-2 z-50 backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150"
+                id={profileMenuId}
+                className="absolute mt-2 max-md:inset-x-3 max-md:top-full max-md:ml-auto max-md:max-w-[17rem] md:right-0 md:w-56 rounded-xl bg-[#16161a] text-white shadow-2xl border border-white/15 py-2 z-50 backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150"
               >
                 {isAuthenticated ? (
                   <>
@@ -306,62 +340,57 @@ export default function TrendHeader({ active = "home" }) {
 
           {/* Cart Icon - Opens Slide-over Cart Sidebar */}
           <button
-            onClick={openCart}
-            className="relative p-2 text-white hover:text-[#dfa742] transition-colors rounded-full hover:bg-white/10"
+            onClick={() => {
+              setMobileMenuOpen(false)
+              setIsProfileOpen(false)
+              openCart()
+            }}
+            className="relative flex items-center justify-center h-11 w-11 md:h-auto md:w-auto md:p-2 text-white hover:text-[#dfa742] transition-colors rounded-full hover:bg-white/10 max-md:focus-visible:outline max-md:focus-visible:outline-[#dfa742]"
             aria-label="Open Cart"
           >
-            <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6" />
-            <span className="absolute -top-0.5 -right-0.5 bg-[#dfa742] text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-sm">
-              {cartCount || 0}
+            <ShoppingBag className="w-5 h-5 md:w-6 md:h-6" />
+            <span className={`absolute top-0.5 right-0.5 md:-top-0.5 md:-right-0.5 bg-[#dfa742] text-black text-[10px] font-bold min-w-[1rem] h-4 px-0.5 md:w-4 md:px-0 rounded-full items-center justify-center shadow-sm ${
+              cartCount ? "flex" : "hidden md:flex"
+            }`}>
+              <span className="md:hidden">{cartCount > 99 ? "99+" : cartCount}</span>
+              <span className="hidden md:inline">{cartCount || 0}</span>
             </span>
           </button>
 
           {/* Mobile Menu Button */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-white hover:text-[#dfa742] p-1.5 focus:outline-none"
+            ref={mobileMenuButtonRef}
+            onClick={() => {
+              setIsProfileOpen(false)
+              setMobileMenuOpen((prev) => !prev)
+            }}
+            className="md:hidden flex items-center justify-center h-11 w-11 rounded-full text-white hover:text-[#dfa742] hover:bg-white/10 focus-visible:outline focus-visible:outline-[#dfa742]"
             aria-label="Toggle Menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls={mobileMenuOpen ? mobileMenuId : undefined}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#121216] border-b border-white/10 px-6 py-5 space-y-4 shadow-2xl">
-          <button
-            onClick={() => handleNav("home", "/")}
-            className={`block w-full text-left font-semibold text-base py-1 ${
-              active === "home" ? "text-[#dfa742]" : "text-gray-200"
-            }`}
-          >
-            Home
-          </button>
-          <button
-            onClick={() => handleNav("services", "/services")}
-            className={`block w-full text-left font-semibold text-base py-1 ${
-              active === "services" ? "text-[#dfa742]" : "text-gray-200"
-            }`}
-          >
-            Services
-          </button>
-          <button
-            onClick={() => handleNav("products", "/products")}
-            className={`block w-full text-left font-semibold text-base py-1 ${
-              active === "products" ? "text-[#dfa742]" : "text-gray-200"
-            }`}
-          >
-            Products
-          </button>
-          <button
-            onClick={() => handleNav("contact", "/contact")}
-            className={`block w-full text-left font-semibold text-base py-1 ${
-              active === "contact" ? "text-[#dfa742]" : "text-gray-200"
-            }`}
-          >
-            Contact
-          </button>
+        <div id={mobileMenuId} className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-[#121216] border-b border-white/10 px-4 py-3 shadow-2xl">
+          <nav aria-label="Mobile navigation">
+            {mobileNavLinks.map(({ id, label, path }) => (
+              <button
+                key={id}
+                onClick={() => handleNav(id, path)}
+                aria-current={active === id ? "page" : undefined}
+                className={`flex items-center min-h-11 w-full rounded-lg px-3 text-left font-semibold text-base ${
+                  active === id ? "bg-[#dfa742]/10 text-[#dfa742]" : "text-gray-200 hover:bg-white/5"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
 
           {/* Mobile Account Section */}
           <div className="pt-3 border-t border-white/10 mt-3 space-y-2">

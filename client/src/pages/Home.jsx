@@ -9,15 +9,14 @@ import { useLanguage } from "../context/LanguageContext"
 import { useToast } from "../context/ToastContext"
 import TrendHeader from "../components/TrendHeader"
 import TrendFooter from "../components/TrendFooter"
-import { getFullImageUrl } from "../utils/imageUtils"
+import useSalonBannerImage from "../hooks/useSalonBannerImage"
+import useSalonBanners from "../hooks/useSalonBanners"
 import {
   fetchSalonCatalog,
   getCachedSalonCatalog,
   DEFAULT_SERVICES,
   DEFAULT_PRODUCTS,
   SPECIAL_OFFER_COMBO,
-  getCachedSalonBanners,
-  fetchSalonBanners,
   DEFAULT_SALON_BANNERS,
 } from "../services/salonService"
 import {
@@ -129,8 +128,10 @@ export default function Home() {
   // Homepage displays top 6 items; 'See More' navigates to full services/products page
   const visibleServices = services.slice(0, 6)
   const visibleProducts = products.slice(0, 5)
-  const [heroBanner, setHeroBanner] = useState(() => getCachedSalonBanners()?.home || DEFAULT_SALON_BANNERS.home)
-  const [offersBanner, setOffersBanner] = useState(() => getCachedSalonBanners()?.offers || DEFAULT_SALON_BANNERS.offers)
+  const { home: heroBanner, offers: offersBanner } = useSalonBanners()
+  const heroImage = useSalonBannerImage(heroBanner, DEFAULT_SALON_BANNERS.home)
+  const offersImage = useSalonBannerImage(offersBanner, DEFAULT_SALON_BANNERS.offers)
+  const hasBundledMobileHero = heroImage.mobileImage === DEFAULT_SALON_BANNERS.home.mobileImage
 
   // Fetch dynamic products and services from database/Admin
   useEffect(() => {
@@ -145,16 +146,6 @@ export default function Home() {
       }
     }
     loadData()
-
-    // Fetch dynamic hero & offers banner
-    async function loadBanner() {
-      const data = await fetchSalonBanners()
-      if (isMounted && data) {
-        if (data.home) setHeroBanner((prev) => ({ ...(prev || DEFAULT_SALON_BANNERS.home), ...data.home }))
-        if (data.offers) setOffersBanner((prev) => ({ ...(prev || DEFAULT_SALON_BANNERS.offers), ...data.offers }))
-      }
-    }
-    loadBanner()
 
     return () => {
       isMounted = false
@@ -208,26 +199,33 @@ export default function Home() {
           ------------------------------------------------------------- */}
       <section className="relative bg-[#0d0e11] text-white overflow-hidden">
         <div className="relative w-full overflow-hidden select-none">
-          <picture key={`hero-${heroBanner?.image || ''}-${heroBanner?.mobileImage || ''}`} className="w-full block">
-            {heroBanner?.mobileImage && (
+          <picture key={heroImage.imageKey} className="w-full block">
+            {heroImage.mobileImage && (
               <source
                 media="(max-width: 767px)"
-                srcSet={getFullImageUrl(heroBanner.mobileImage)}
+                srcSet={heroImage.mobileImage}
+                width={hasBundledMobileHero ? 1135 : undefined}
+                height={hasBundledMobileHero ? 520 : undefined}
               />
             )}
             <img
-              src={getFullImageUrl(heroBanner?.image || heroBanner?.mobileImage || "")}
-              alt={heroBanner?.title || "Trend Saloon"}
+              src={heroImage.image}
+              alt={heroImage.isBundled ? "Elevate your style. Modern barbering and premium grooming services." : heroBanner.title || "Trend Saloon"}
               fetchpriority="high"
               decoding="async"
               width="1920"
               height="650"
-              className="w-full h-auto min-h-[240px] sm:min-h-[380px] md:min-h-[480px] max-h-[650px] object-cover object-center"
+              onError={heroImage.onError}
+              className={heroImage.isBundled
+                ? "w-full h-auto"
+                : `w-full h-auto object-cover object-center md:min-h-[480px] md:max-h-[650px] ${
+                  heroImage.mobileImage ? "" : "min-h-[240px] sm:min-h-[380px] max-h-[650px]"
+                }`}
             />
           </picture>
 
           {/* If user provided text, overlay it cleanly; if text was removed, show purely the custom designed banner */}
-          {Boolean(heroBanner?.title?.trim() || heroBanner?.tagline?.trim() || heroBanner?.subtitle?.trim()) && (
+          {!heroImage.isBundled && Boolean(heroBanner.title?.trim() || heroBanner.tagline?.trim() || heroBanner.subtitle?.trim()) && (
             <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent flex items-center">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <div className="max-w-xl lg:max-w-2xl text-left space-y-4 py-4">
@@ -400,21 +398,19 @@ export default function Home() {
         {Boolean(offersBanner?.image || offersBanner?.mobileImage) ? (
           /* Custom Full-Width Square/Rectangular Banner Image */
           <div className="relative w-full overflow-hidden select-none">
-            <picture key={`offers-${offersBanner?.image || ''}-${offersBanner?.mobileImage || ''}`} className="w-full block">
-              {offersBanner?.mobileImage && (
-                <source
-                  media="(max-width: 767px)"
-                  srcSet={getFullImageUrl(offersBanner.mobileImage)}
-                />
-              )}
+            <picture key={offersImage.imageKey} className="w-full block">
+              {offersImage.mobileImage && <source media="(max-width: 767px)" srcSet={offersImage.mobileImage} />}
               <img
-                src={getFullImageUrl(offersBanner?.image || offersBanner?.mobileImage || "")}
+                src={offersImage.image}
                 alt={offersBanner?.title || "Special Offers"}
                 loading="lazy"
                 decoding="async"
                 width="1920"
                 height="450"
-                className="w-full h-auto min-h-[160px] sm:min-h-[240px] md:min-h-[300px] max-h-[500px] object-cover object-center"
+                onError={offersImage.onError}
+                className={`w-full h-auto object-cover object-center md:min-h-[300px] md:max-h-[500px] ${
+                  offersImage.mobileImage ? "" : "min-h-[160px] sm:min-h-[240px] max-h-[500px]"
+                }`}
               />
             </picture>
 

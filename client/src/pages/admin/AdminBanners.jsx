@@ -21,7 +21,8 @@ import {
   Info,
 } from "lucide-react"
 import config from "../../config/config"
-import { getFullImageUrl } from "../../utils/imageUtils"
+import { getBannerImageUrl } from "../../utils/imageUtils"
+import { updateCachedSalonBanners } from "../../services/salonService"
 
 export default function AdminBanners() {
   const { showToast } = useToast()
@@ -66,6 +67,7 @@ export default function AdminBanners() {
   const handleImageUpload = async (e, bannerType, device = "desktop") => {
     const file = e.target.files?.[0]
     if (!file) return
+    e.target.value = ""
 
     try {
       if (device === "mobile") {
@@ -107,6 +109,7 @@ export default function AdminBanners() {
         else if (bannerType === "products") updateState(setProductsBanner)
         else if (bannerType === "contact") updateState(setContactBanner)
 
+        setPreviewDevice(device)
         showToast(
           `${device === "mobile" ? "Mobile" : "Desktop"} banner uploaded successfully! Click Save to apply changes.`,
           "success",
@@ -126,6 +129,7 @@ export default function AdminBanners() {
 
   // Save banners to backend
   const handleSave = async (bannerType) => {
+    if (loading || saving || uploadingDesktop || uploadingMobile) return
     try {
       setSaving(true)
       const token =
@@ -188,16 +192,7 @@ export default function AdminBanners() {
         },
       })
 
-      // Update local storage cache as well for instant frontend reflection
-      try {
-        const cached = JSON.parse(localStorage.getItem("trend_salon_banners_v1") || "{}")
-        if (bannerType === "home" || bannerType === "all") cached.home = payload.home
-        if (bannerType === "offers" || bannerType === "all") cached.offers = payload.offers
-        if (bannerType === "services" || bannerType === "all") cached.services = payload.services
-        if (bannerType === "products" || bannerType === "all") cached.products = payload.products
-        if (bannerType === "contact" || bannerType === "all") cached.contact = payload.contact
-        localStorage.setItem("trend_salon_banners_v1", JSON.stringify(cached))
-      } catch {}
+      updateCachedSalonBanners(payload)
 
       showToast("Banners updated successfully! Changes are live on both Desktop & Mobile.", "success")
     } catch (err) {
@@ -288,7 +283,7 @@ export default function AdminBanners() {
           <div className="flex items-center gap-3">
             <button
               onClick={fetchBanners}
-              disabled={loading}
+              disabled={loading || saving || uploadingDesktop || uploadingMobile}
               className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-gray-300 bg-[#14161d] border border-[#2b2f3a] rounded-lg hover:bg-[#1a1d24] hover:text-white transition-colors shadow-sm"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
@@ -410,7 +405,7 @@ export default function AdminBanners() {
                   {Boolean(current.data.image) ? (
                     <div className="relative w-full">
                       <img
-                        src={getFullImageUrl(current.data.image)}
+                        src={getBannerImageUrl(current.data.image)}
                         alt="Desktop Banner Preview"
                         className="w-full h-auto max-h-[360px] object-cover object-center block"
                       />
@@ -439,7 +434,7 @@ export default function AdminBanners() {
                     {Boolean(current.data.mobileImage) ? (
                       <div className="space-y-2">
                         <img
-                          src={getFullImageUrl(current.data.mobileImage)}
+                          src={getBannerImageUrl(current.data.mobileImage)}
                           alt="Mobile Banner Preview"
                           className="w-full h-auto max-h-[380px] object-cover rounded-xl block border border-white/10"
                         />
@@ -451,7 +446,7 @@ export default function AdminBanners() {
                     ) : Boolean(current.data.image) ? (
                       <div className="space-y-2">
                         <img
-                          src={getFullImageUrl(current.data.image)}
+                          src={getBannerImageUrl(current.data.image)}
                           alt="Desktop Fallback Preview"
                           className="w-full h-auto max-h-[380px] object-cover rounded-xl block border border-white/10 opacity-90"
                         />
@@ -536,6 +531,7 @@ export default function AdminBanners() {
                         type="file"
                         accept="image/*"
                         className="hidden"
+                        disabled={loading || saving || uploadingDesktop}
                         onChange={(e) => handleImageUpload(e, activeTab, "desktop")}
                       />
                     </label>
@@ -601,6 +597,7 @@ export default function AdminBanners() {
                         type="file"
                         accept="image/*"
                         className="hidden"
+                        disabled={loading || saving || uploadingMobile}
                         onChange={(e) => handleImageUpload(e, activeTab, "mobile")}
                       />
                     </label>
@@ -633,7 +630,7 @@ export default function AdminBanners() {
                 <button
                   type="button"
                   onClick={() => handleSave(activeTab)}
-                  disabled={saving}
+                  disabled={loading || saving || uploadingDesktop || uploadingMobile}
                   className="bg-[#dfa742] hover:bg-[#caa638] text-black font-bold text-sm px-8 py-3 rounded-xl inline-flex items-center gap-2 shadow-lg shadow-[#dfa742]/20 transition-all hover:scale-105 active:scale-95 disabled:opacity-50 ml-auto"
                 >
                   <Save className="w-4 h-4" />
