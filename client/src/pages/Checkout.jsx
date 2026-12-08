@@ -762,19 +762,12 @@ const Checkout = () => {
     })
   }
 
-  // Name the field that is missing. "Please fill in all required fields" sends
-  // the customer back to a form that looks complete to them, with nothing marked
-  // and no way to tell what we objected to.
-  const listMissing = (fields) =>
-    fields.filter(([value]) => !String(value ?? "").trim()).map(([, label]) => label)
-
   // Shared validation for both Home Delivery and Store Pickup.
-  // For unauthenticated guests (!user), only Full Name (and Store for pickup) is required;
-  // Email, Phone, and Delivery Address are optional (validated only if provided).
-  // Only the name is required to place an order. Email and phone are optional
-  // for everyone now -- they are checked for format only when one was given,
-  // so a profile with just "+971" and no digits no longer blocks checkout.
-  const validateCheckoutDelivery = ({ strictHomeAddress = false } = {}) => {
+  // Only the name is required to place an order. Email, phone and the
+  // delivery address are optional for everyone -- checked for format only
+  // when one was given, so a missing address never blocks checkout: if the
+  // shopper adds one it is used, if not the order still goes through.
+  const validateCheckoutDelivery = () => {
     const trimmedName = String(formData.name || "").trim()
     const trimmedEmail = String(formData.email || "").trim()
     const activePhone = deliveryType === "pickup" ? pickupDetails.phone : formData.phone
@@ -798,22 +791,10 @@ const Checkout = () => {
       return fail("Please enter a valid UAE phone number (+971)")
     }
 
-    if (deliveryType === "home" && user) {
-      if (!formData.address) {
-        openAddressModal()
-        return false
-      }
-      if (strictHomeAddress) {
-        const missing = listMissing([
-          [formData.address, "street address"],
-          [formData.city, "city"],
-          [formData.state, "state or emirate"],
-        ])
-        if (missing.length > 0) {
-          return fail(`Please add your ${missing.join(", ")}.`)
-        }
-      }
-    } else if (deliveryType === "pickup") {
+    // The delivery address is optional: if the shopper adds one (the invoice
+    // Edit opens the address modal) it is used; if not, the order still goes
+    // through and the shop follows up for the address. So no address check here.
+    if (deliveryType === "pickup") {
       if (!pickupDetails.storeId) {
         return fail("Please select a collection store")
       }
@@ -822,7 +803,7 @@ const Checkout = () => {
     return true
   }
 
-  const validateHomeDelivery = () => validateCheckoutDelivery({ strictHomeAddress: Boolean(user) })
+  const validateHomeDelivery = () => validateCheckoutDelivery()
 
   const validatePickup = () => validateCheckoutDelivery()
 
