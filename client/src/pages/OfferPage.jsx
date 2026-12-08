@@ -161,15 +161,9 @@ const OfferPage = () => {
   const [subCategory3Name, setSubCategory3Name] = useState(null)
   const [subCategory4Name, setSubCategory4Name] = useState(null)
 
-  // Helper to compute the displayed price (same logic as ProductCard)
+  // Helper to compute the displayed price: the single product price.
   const getDisplayPrice = (product = {}) => {
-    const basePrice = Number(product.price) || 0
-    const offerPrice = Number(product.offerPrice) || 0
-    const hasValidOffer = offerPrice > 0 && basePrice > 0 && offerPrice < basePrice
-    if (hasValidOffer) return offerPrice
-    if (basePrice > 0) return basePrice
-    if (offerPrice > 0) return offerPrice
-    return 0
+    return Number(product.price) || 0
   }
 
   const isValidBrand = (brand) => {
