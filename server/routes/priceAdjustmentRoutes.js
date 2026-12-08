@@ -2,6 +2,7 @@ import express from "express"
 import Product from "../models/productModel.js"
 import PriceAdjustment from "../models/priceAdjustmentModel.js"
 import { protect, admin } from "../middleware/authMiddleware.js"
+import { invalidateCache } from "../middleware/cacheMiddleware.js"
 
 const router = express.Router()
 
@@ -198,6 +199,11 @@ router.post("/bulk-update", protect, admin, async (req, res) => {
     // Save adjustment history
     const priceAdjustment = new PriceAdjustment(adjustmentData)
     await priceAdjustment.save()
+
+    // Prices changed: clear the server product cache and bump the shared
+    // cache version, so every browser drops its stored catalogue and shows
+    // the new prices instead of the old ones.
+    await invalidateCache("products")
 
     res.json({
       message: `Successfully updated ${products.length} products`,
