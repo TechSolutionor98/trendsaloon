@@ -6,7 +6,6 @@ export const resolveOrderItemBasePrice = (item = {}) => {
     item.product?.originalPrice,
     item.product?.oldPrice,
     item.product?.price,
-    item.product?.offerPrice,
     item.price,
   ]
 
@@ -21,14 +20,11 @@ export const resolveOrderItemBasePrice = (item = {}) => {
 }
 
 export const resolveOrderItemSalePrice = (item = {}) => {
+  // The price the customer pays is the single product price.
   const candidates = [
     item.price,
-    item.offerPrice,
-    item.selectedDosData?.offerPrice,
     item.selectedDosData?.price,
-    item.selectedColorData?.offerPrice,
     item.selectedColorData?.price,
-    item.product?.offerPrice,
     item.product?.price,
     item.basePrice,
     item.originalPrice,
