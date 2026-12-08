@@ -165,7 +165,7 @@ export const LoyaltyProvider = ({ children }) => {
       return items.reduce((sum, item) => {
         const product = item.product || item
         const quantity = Math.max(0, toNumber(item.quantity, 0))
-        const price = toNumber(item.price ?? product?.offerPrice ?? product?.price, 0)
+        const price = toNumber(item.price ?? product?.price, 0)
         return sum + pointsForProduct(product, price) * quantity
       }, 0)
     },
