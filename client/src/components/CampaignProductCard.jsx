@@ -153,22 +153,9 @@ const CampaignProductCard = ({ product }) => {
   const { formatPrice: formatCurrencyPrice } = useCurrency()
   const discount = product.discount && Number(product.discount) > 0 ? `${product.discount}% Off` : null
   const stockStatus = product.stockStatus || (product.countInStock > 0 ? "Available" : "Out of Stock")
+  // The shop shows the single product price. There is no offer price.
   const basePrice = Number(product.price) || 0
-  const offerPrice = Number(product.offerPrice) || 0
-
-  // Show offer price if it exists and is less than base price
-  const hasValidOffer = offerPrice > 0 && basePrice > 0 && offerPrice < basePrice
-  const showOldPrice = hasValidOffer
-
-  // Determine which price to display
-  let priceToShow = 0
-  if (hasValidOffer) {
-    priceToShow = offerPrice
-  } else if (basePrice > 0) {
-    priceToShow = basePrice
-  } else if (offerPrice > 0) {
-    priceToShow = offerPrice
-  }
+  const priceToShow = basePrice
 
   // Fix rating and reviews display
   const rating = Number(product.rating) || 0
@@ -230,11 +217,6 @@ const CampaignProductCard = ({ product }) => {
         <div className="text-red-600 font-bold text-sm">
           {formatCurrencyPrice(priceToShow, isArabic)}
         </div>
-        {showOldPrice && (
-          <div className="text-gray-400 line-through text-xs font-medium">
-            {formatCurrencyPrice(basePrice, isArabic)}
-          </div>
-        )}
       </div>
 
       {/* Rating and Reviews Section - Fixed */}
