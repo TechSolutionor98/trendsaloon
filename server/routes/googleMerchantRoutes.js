@@ -279,15 +279,11 @@ const normalizePriceValue = (value) => {
 }
 
 const getEffectivePriceFromPair = (basePrice, offerPrice) => {
+  // The shop shows a single price, so the feed must match it: the list price
+  // is the price, and there is no sale price. The offer value is only kept as
+  // a fallback for the rare product that somehow has no list price at all.
   const validBasePrice = basePrice !== null && basePrice > 0 ? basePrice : null
   const validOfferPrice = offerPrice !== null && offerPrice > 0 ? offerPrice : null
-
-  if (validBasePrice !== null && validOfferPrice !== null) {
-    if (validOfferPrice < validBasePrice) {
-      return { price: validBasePrice, salePrice: validOfferPrice }
-    }
-    return { price: validBasePrice, salePrice: null }
-  }
 
   if (validBasePrice !== null) return { price: validBasePrice, salePrice: null }
   if (validOfferPrice !== null) return { price: validOfferPrice, salePrice: null }
