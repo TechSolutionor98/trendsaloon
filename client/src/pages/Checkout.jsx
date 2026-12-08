@@ -426,6 +426,38 @@ const Checkout = () => {
   const [showAllItems, setShowAllItems] = useState(false)
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("myfatoorah")
   const [allowedPaymentMethods, setAllowedPaymentMethods] = useState(["myfatoorah"])
+  // The payment link the gateway returned for this order. Once it exists the
+  // page stops redirecting and shows it as a QR instead, so the shopper can
+  // scan it, tap it, or share it on WhatsApp. The order already exists, so
+  // the Place order button stays hidden while this is showing.
+  const [paymentLink, setPaymentLink] = useState(null)
+  const [paymentLinkCopied, setPaymentLinkCopied] = useState(false)
+
+  // Show the payment link as a QR instead of leaving the page for the gateway.
+  const showPaymentLink = (url, orderId) => {
+    setPaymentLinkCopied(false)
+    setPaymentLink({ url, orderId, method: selectedPaymentMethod })
+  }
+
+  const copyPaymentLink = async () => {
+    if (!paymentLink?.url) return
+    try {
+      await navigator.clipboard.writeText(paymentLink.url)
+      setPaymentLinkCopied(true)
+      setTimeout(() => setPaymentLinkCopied(false), 2000)
+    } catch {
+      // Clipboard needs a secure context; the link text below stays selectable.
+    }
+  }
+
+  // The review footer asks the guest to type their name: open the delivery
+  // details step and put the cursor in the Full Name field.
+  const focusCustomerName = () => {
+    editSection(1)
+    setTimeout(() => {
+      document.querySelector('#checkout-step-1 input[name="name"]')?.focus({ preventScroll: true })
+    }, 350)
+  }
 
   useEffect(() => {
     if (selectedPaymentMethod !== "myfatoorah") {
@@ -978,7 +1010,7 @@ const Checkout = () => {
 
     const paymentUrl = response.data?.url
     if (paymentUrl) {
-      window.location.href = paymentUrl
+      showPaymentLink(paymentUrl, orderData?._id)
     } else {
       throw new Error(response.data?.message || "Payment URL not received from Stripe")
     }
@@ -1154,7 +1186,7 @@ const Checkout = () => {
         )
         const paymentUrl = response.data?.url || response.data?.paymentUrl
         if (paymentUrl) {
-          window.location.href = paymentUrl
+          showPaymentLink(paymentUrl, orderId)
           return
         } else {
           throw new Error(response.data?.message || "Payment URL not received from MyFatoorah")
@@ -1174,7 +1206,7 @@ const Checkout = () => {
         )
         const paymentUrl = response.data?.url
         if (paymentUrl) {
-          window.location.href = paymentUrl
+          showPaymentLink(paymentUrl, orderId)
           return
         } else {
           throw new Error(response.data?.message || "Payment URL not received from Stripe")
@@ -1242,7 +1274,7 @@ const Checkout = () => {
           || response.data?.payment?.instructions?.web_url
 
         if (webUrl) {
-          window.location.href = webUrl
+          showPaymentLink(webUrl, orderId)
         } else {
           throw new Error("Payment URL not received from Tabby")
         }
@@ -1327,7 +1359,7 @@ const Checkout = () => {
         const response = await axios.post(`${config.API_URL}/api/payment/tamara/checkout`, tamaraPayload, axiosConfig)
         const paymentUrl = response.data?.checkout_url || response.data?.payment_url
         if (paymentUrl) {
-          window.location.href = paymentUrl
+          showPaymentLink(paymentUrl, orderId)
         } else {
           throw new Error("Payment URL not received from Tamara")
         }
@@ -1572,7 +1604,7 @@ const Checkout = () => {
             paymentResult.payment_url ||
             paymentResult._links?.payment?.href ||
             paymentResult.paymentUrl
-          window.location.href = paymentUrl
+          showPaymentLink(paymentUrl, paymentResult?.order?._id)
         } else {
           throw new Error("Payment URL not received")
         }
@@ -2898,10 +2930,19 @@ const Checkout = () => {
 
             {/* Review items — the products in this order, with quantity controls. */}
             <section className="rounded-lg border border-gray-200 bg-white shadow-sm">
-              <div className="border-b border-gray-100 px-4 py-2.5 sm:px-5">
+              <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-2.5 sm:px-5">
                 <h2 className="text-sm font-bold text-gray-900">
                   <TranslatedText>Review your items</TranslatedText>
                 </h2>
+                {!user && (
+                  <button
+                    type="button"
+                    onClick={() => navigate(getLocalizedPath("/register"))}
+                    className="text-right text-xs font-bold text-gray-900 hover:text-[#b38743] sm:text-sm"
+                  >
+                    <TranslatedText>create customer account for regular purchasing and discounts</TranslatedText>
+                  </button>
+                )}
               </div>
               <div className="flex flex-col lg:flex-row">
               <div className="divide-y divide-gray-100 lg:flex-1 lg:min-w-0">
@@ -3040,7 +3081,10 @@ const Checkout = () => {
               )}
               </div>
 
-              {/* Place order footer (Amazon-style) at the end of the items list */}
+              {/* Place order footer (Amazon-style) at the end of the items list.
+                  The gold button asks the guest to type their name first -- it opens
+                  the delivery details step and focuses the Full Name field. The order
+                  itself is placed from the invoice panel. */}
               <div className="border-t border-gray-100 px-4 py-4 sm:px-5">
                 <div className="flex flex-col gap-3 sm:flex-row-reverse sm:items-center sm:justify-between">
                   <div className="text-right">
@@ -3053,29 +3097,10 @@ const Checkout = () => {
                   </div>
                   <button
                     type="button"
-                    onClick={handlePlaceOrder}
-                    disabled={loading || !selectedPaymentMethod || deliveryBlocked}
-                    className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-6 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 disabled:opacity-50 flex items-center justify-center gap-2 transition-all"
+                    onClick={focusCustomerName}
+                    className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-6 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 flex items-center justify-center gap-2 transition-all"
                   >
-                    {loading ? (
-                      <>
-                        <svg className="animate-spin h-4 w-4 text-black" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path
-                            className="opacity-75"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                          />
-                        </svg>
-                        <TranslatedText>Processing...</TranslatedText>
-                      </>
-                    ) : deliveryBlocked ? (
-                      <TranslatedText>Order too small to deliver</TranslatedText>
-                    ) : !selectedPaymentMethod ? (
-                      <TranslatedText>Select a payment method</TranslatedText>
-                    ) : (
-                      <TranslatedText>Place your order</TranslatedText>
-                    )}
+                    <TranslatedText>Type your name</TranslatedText>
                   </button>
                 </div>
               </div>
@@ -3243,7 +3268,57 @@ const Checkout = () => {
 
               {/* Place order — the single action for the stacked (Amazon-style) layout. It
                   validates then routes to createOrderThenPay (card/Tabby/Tamara) or the COD
-                  flow, exactly as the old step-3 buttons did. */}
+                  flow, exactly as the old step-3 buttons did. Once the gateway returns a
+                  payment link, this button is replaced by the QR box below: the order
+                  already exists, so a second tap would create a duplicate order. */}
+              {paymentLink ? (
+                <div className="mt-4 rounded-2xl border-2 border-black bg-white p-4">
+                  <p className="text-sm font-bold text-gray-900">
+                    <TranslatedText>Scan to pay</TranslatedText>
+                  </p>
+                  <p className="mt-0.5 text-xs text-gray-500">
+                    <TranslatedText>Order</TranslatedText> #{String(paymentLink.orderId || "").slice(-6) || "—"} · {formatPrice(finalTotal)}
+                  </p>
+                  <div className="mt-3 flex justify-center">
+                    <img
+                      src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&ecc=M&margin=1&data=${encodeURIComponent(paymentLink.url)}`}
+                      alt="Payment link QR code"
+                      className="h-44 w-44"
+                      width={176}
+                      height={176}
+                    />
+                  </div>
+                  <p className="mt-3 break-all text-center text-xs text-gray-600">{paymentLink.url}</p>
+                  <div className="mt-3 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={copyPaymentLink}
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-gray-300 px-3 py-2 text-xs font-bold text-gray-900 hover:bg-gray-50"
+                    >
+                      {paymentLinkCopied ? <Check size={15} className="text-green-600" /> : <Copy size={15} />}
+                      <TranslatedText>{paymentLinkCopied ? "Copied" : "Copy link"}</TranslatedText>
+                    </button>
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(`Pay for your Trend Saloon order (${formatPrice(finalTotal)}): ${paymentLink.url}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#25d366] px-3 py-2 text-xs font-bold text-white hover:brightness-105"
+                    >
+                      <img src="/whatsapp.webp" alt="" className="h-4 w-4" />
+                      <TranslatedText>Share on WhatsApp</TranslatedText>
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      window.location.href = paymentLink.url
+                    }}
+                    className="mt-2 w-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 text-black font-bold rounded-full shadow-lg shadow-[#dfa742]/20 px-6 py-3 text-sm flex items-center justify-center gap-2 transition-all"
+                  >
+                    <TranslatedText>Pay now</TranslatedText> - {formatPrice(finalTotal)}
+                  </button>
+                </div>
+              ) : (
               <button
                 onClick={handlePlaceOrder}
                 disabled={loading || !selectedPaymentMethod || deliveryBlocked}
@@ -3269,6 +3344,7 @@ const Checkout = () => {
                   `Place your order - ${formatPrice(finalTotal)}`
                 )}
               </button>
+              )}
 
               <div className="mt-6 bg-amber-50/40 border border-[#dfa742]/30 p-4 rounded-2xl">
                 <div className="flex items-start">
