@@ -94,6 +94,13 @@ const PAYMENT_METHODS = [
     ],
     color: "",
   },
+  {
+    id: "cod",
+    name: "Cash on Delivery",
+    description: "Pay in cash when your order arrives.",
+    iconUrls: [],
+    color: "",
+  },
 ]
 
 const bounceKeyframes = `
@@ -196,6 +203,12 @@ const renderPaymentLogos = (id) => {
             <path d="M7 5C7 7.2 5.2 9 3 9C0.8 9 0 7.2 0 5C0 2.8 2.2 1 4 1C6.2 1 7 2.8 7 5Z" fill="white"/>
             <circle cx="14" cy="5" r="4" fill="white"/>
           </svg>
+        </div>
+      );
+    case "cod":
+      return (
+        <div className="bg-[#dfa742] text-black font-black px-2 py-0.5 rounded flex items-center justify-center h-5 w-11 text-[9px] tracking-tight select-none">
+          CASH
         </div>
       );
     default:
@@ -420,7 +433,7 @@ const Checkout = () => {
   const [showReferralModal, setShowReferralModal] = useState(false)
   const [showAllItems, setShowAllItems] = useState(false)
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("myfatoorah")
-  const [allowedPaymentMethods, setAllowedPaymentMethods] = useState(["myfatoorah"])
+  const [allowedPaymentMethods, setAllowedPaymentMethods] = useState(["myfatoorah", "cod"])
   // The payment link the gateway returned for this order. Once it exists the
   // page stops redirecting and shows it as a QR instead, so the shopper can
   // scan it, tap it, or share it on WhatsApp. The order already exists, so
@@ -455,12 +468,6 @@ const Checkout = () => {
   }
 
   useEffect(() => {
-    if (selectedPaymentMethod !== "myfatoorah") {
-      setSelectedPaymentMethod("myfatoorah")
-    }
-  }, [selectedPaymentMethod])
-
-  useEffect(() => {
     // Country rules still apply when there is nothing to price against the cart,
     // so ask for the country list rather than assuming card + cash on delivery.
     const fetchCountryFallbackMethods = async () => {
@@ -469,13 +476,13 @@ const Checkout = () => {
           params: { countryCode: currentCountry?.code },
         })
         if (Array.isArray(data?.paymentMethods) && data.paymentMethods.length > 0) {
-          const filtered = data.paymentMethods.filter(m => m === "myfatoorah")
-          return filtered.length > 0 ? filtered : ["myfatoorah"]
+          const filtered = data.paymentMethods.filter(m => m === "myfatoorah" || m === "cod")
+          return filtered.length > 0 ? filtered : ["myfatoorah", "cod"]
         }
       } catch (err) {
         console.error("Failed to fetch country payment methods:", err)
       }
-      return ["myfatoorah"]
+      return ["myfatoorah", "cod"]
     }
 
     const fetchAllowedPaymentMethods = async () => {
@@ -500,9 +507,10 @@ const Checkout = () => {
         })
 
         if (data && Array.isArray(data.paymentMethods)) {
-          const filtered = data.paymentMethods.filter(m => m === "myfatoorah")
-          setAllowedPaymentMethods(filtered.length > 0 ? filtered : ["myfatoorah"])
-          setSelectedPaymentMethod("myfatoorah")
+          const filtered = data.paymentMethods.filter(m => m === "myfatoorah" || m === "cod")
+          setAllowedPaymentMethods(filtered.length > 0 ? filtered : ["myfatoorah", "cod"])
+          // The shopper's Card/Cash choice is left alone: resetting it here
+          // would flip Cash back to Card whenever the cart changes.
         }
       } catch (err) {
         console.error("Failed to fetch allowed payment methods:", err)
@@ -2656,11 +2664,10 @@ const Checkout = () => {
     </span>
   )
   const notesSummary = customerNotes.trim() ? `Note: ${customerNotes.trim()}` : "No order notes"
-  // Everything that is not a product: where it goes, what to do on arrival, how
-  // it is paid for. Each of the three steps above holds one of these, but by the
-  // time the shopper reaches the invoice those steps are collapsed headers well
-  // off the top of the screen -- so the last thing read before Place Order
-  // restates all three, with a way straight back to whichever part is wrong.
+  // Everything that is not a product: where it goes and what to do on arrival,
+  // restated here with a way straight back to whichever part is wrong. Payment
+  // is not restated -- it is chosen right here, Card or Cash, with no
+  // separate payment step to open.
   const orderDetailRows = [
     {
       step: 1,
@@ -2676,14 +2683,6 @@ const Checkout = () => {
       icon: StickyNote,
       label: "Order note",
       lines: [customerNotes.trim() || "No order notes"],
-    },
-    {
-      step: 3,
-      icon: CreditCard,
-      label: "Paying by",
-      lines: [
-        PAYMENT_METHODS.find((m) => m.id === selectedPaymentMethod)?.name || "No payment method chosen yet",
-      ],
     },
   ]
 
@@ -2715,6 +2714,38 @@ const Checkout = () => {
           </button>
         </div>
       ))}
+      {/* Payment method — Card or Cash, picked right here in the invoice. */}
+      <div className="px-3 py-2.5">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+          <TranslatedText>Payment method</TranslatedText>
+        </p>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => handlePaymentMethodSelect("myfatoorah")}
+            className={`flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold transition-all ${
+              selectedPaymentMethod === "myfatoorah"
+                ? "bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] text-black shadow-md shadow-[#dfa742]/20"
+                : "border border-gray-300 bg-white text-gray-700 hover:border-[#dfa742]"
+            }`}
+          >
+            <CreditCard size={15} />
+            <TranslatedText>Card</TranslatedText>
+          </button>
+          <button
+            type="button"
+            onClick={() => handlePaymentMethodSelect("cod")}
+            className={`flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold transition-all ${
+              selectedPaymentMethod === "cod"
+                ? "bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] text-black shadow-md shadow-[#dfa742]/20"
+                : "border border-gray-300 bg-white text-gray-700 hover:border-[#dfa742]"
+            }`}
+          >
+            <Banknote size={15} />
+            <TranslatedText>Cash</TranslatedText>
+          </button>
+        </div>
+      </div>
     </div>
   )
 
@@ -3334,6 +3365,12 @@ const Checkout = () => {
                       <TranslatedText>Pay now</TranslatedText> - {formatPrice(finalTotal)}
                     </button>
                   </>
+                ) : selectedPaymentMethod === "cod" ? (
+                  <div className="flex min-h-[180px] items-center justify-center">
+                    <p className="text-center text-xs text-gray-400">
+                      <TranslatedText>Cash on delivery — pay in cash when your order arrives.</TranslatedText>
+                    </p>
+                  </div>
                 ) : (
                   <div className="flex min-h-[180px] items-center justify-center">
                     <p className="text-center text-xs text-gray-400">
