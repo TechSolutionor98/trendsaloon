@@ -458,14 +458,9 @@ const Checkout = () => {
     }
   }
 
-  // The review footer asks the guest to type their name: open the delivery
-  // details step and put the cursor in the Full Name field.
-  const focusCustomerName = () => {
-    editSection(1)
-    setTimeout(() => {
-      document.querySelector('#checkout-step-1 input[name="name"]')?.focus({ preventScroll: true })
-    }, 350)
-  }
+  // Only the name is asked for at checkout, through "Type your name" in the
+  // review footer. Whether the name input is showing right now.
+  const [editingName, setEditingName] = useState(false)
 
   useEffect(() => {
     // Country rules still apply when there is nothing to price against the cart,
@@ -776,40 +771,35 @@ const Checkout = () => {
   // Shared validation for both Home Delivery and Store Pickup.
   // For unauthenticated guests (!user), only Full Name (and Store for pickup) is required;
   // Email, Phone, and Delivery Address are optional (validated only if provided).
-  const validateCheckoutDelivery = ({ strictHomeAddress = false, openSectionOnFail = false } = {}) => {
+  // Only the name is required to place an order. Email and phone are optional
+  // for everyone now -- they are checked for format only when one was given,
+  // so a profile with just "+971" and no digits no longer blocks checkout.
+  const validateCheckoutDelivery = ({ strictHomeAddress = false } = {}) => {
     const trimmedName = String(formData.name || "").trim()
     const trimmedEmail = String(formData.email || "").trim()
     const activePhone = deliveryType === "pickup" ? pickupDetails.phone : formData.phone
 
     const fail = (msg) => {
-      if (openSectionOnFail) editSection(1)
       setError(msg)
       return false
     }
 
-    if (!user && !trimmedName) {
+    if (!trimmedName) {
+      // No name and no delivery form any more: open the name input in the
+      // review footer so it can be typed right there.
+      setEditingName(true)
       return fail("Please enter your full name")
     }
 
-    if (user) {
-      if (!trimmedEmail || !/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
-        return fail("Please enter a valid email address")
-      }
-      if (!isValidUaePhone(activePhone)) {
-        return fail("Please enter a valid UAE phone number (+971)")
-      }
-    } else {
-      if (trimmedEmail && !/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
-        return fail("Please enter a valid email address")
-      }
-      if (clampUaePhone(activePhone) && !isValidUaePhone(activePhone)) {
-        return fail("Please enter a valid UAE phone number (+971)")
-      }
+    if (trimmedEmail && !/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
+      return fail("Please enter a valid email address")
+    }
+    if (clampUaePhone(activePhone) && !isValidUaePhone(activePhone)) {
+      return fail("Please enter a valid UAE phone number (+971)")
     }
 
     if (deliveryType === "home" && user) {
       if (!formData.address) {
-        if (openSectionOnFail) editSection(1)
         openAddressModal()
         return false
       }
@@ -832,9 +822,9 @@ const Checkout = () => {
     return true
   }
 
-  const validateHomeDelivery = () => validateCheckoutDelivery({ strictHomeAddress: Boolean(user), openSectionOnFail: true })
+  const validateHomeDelivery = () => validateCheckoutDelivery({ strictHomeAddress: Boolean(user) })
 
-  const validatePickup = () => validateCheckoutDelivery({ openSectionOnFail: true })
+  const validatePickup = () => validateCheckoutDelivery()
 
   const validatePayment = () => {
     if (!selectedPaymentMethod) {
@@ -1647,7 +1637,7 @@ const Checkout = () => {
       return
     }
 
-    if (!validateCheckoutDelivery({ openSectionOnFail: true })) {
+    if (!validateCheckoutDelivery()) {
       return
     }
     setError(null)
@@ -1756,7 +1746,7 @@ const Checkout = () => {
   // In handleContinueToSummary, always save address/phone to backend for logged-in users when deliveryType is 'home'
   const handleContinueToSummary = async (e) => {
     e.preventDefault()
-    if (!validateCheckoutDelivery({ openSectionOnFail: false })) {
+    if (!validateCheckoutDelivery()) {
       return
     }
     if (deliveryType === "home") {
@@ -1812,7 +1802,7 @@ const Checkout = () => {
   // existing backend save, then close this section and return to the review-only view.
   const handleSaveDelivery = (e) => {
     if (e && typeof e.preventDefault === "function") e.preventDefault()
-    if (!validateCheckoutDelivery({ openSectionOnFail: true })) {
+    if (!validateCheckoutDelivery()) {
       return
     }
     setError(null)
@@ -2677,6 +2667,8 @@ const Checkout = () => {
         deliveryType === "home"
           ? [formData.name, deliveryDetailLine, withDialCode(formData.phone), formData.email]
           : [selectedStore?.name, selectedStore?.address, withDialCode(pickupDetails.phone)],
+      // No delivery step any more: Edit opens the address modal instead.
+      onEdit: () => openAddressModal(),
     },
     {
       step: 2,
@@ -2688,7 +2680,7 @@ const Checkout = () => {
 
   const orderDetailsBlock = (
     <div className="mb-4 divide-y divide-gray-100 rounded-lg border border-gray-200">
-      {orderDetailRows.map(({ step, icon: Icon, label, lines }) => (
+      {orderDetailRows.map(({ step, icon: Icon, label, lines, onEdit }) => (
         <div key={step} className="flex items-start gap-2.5 px-3 py-2.5">
           <Icon className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#dfa742]" />
           <div className="min-w-0 flex-1">
@@ -2706,7 +2698,7 @@ const Checkout = () => {
           </div>
           <button
             type="button"
-            onClick={() => editSection(step)}
+            onClick={onEdit || (() => editSection(step))}
             className="flex flex-shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-xs font-bold text-[#b38743] hover:text-[#dfa742] hover:bg-amber-50/60 transition-colors"
           >
             <Pencil size={12} />
@@ -2761,31 +2753,10 @@ const Checkout = () => {
               <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">{error}</div>
             )}
 
-            {/* 1 — Delivery details. Rendered only while the shopper is editing it;
-                otherwise the page shows just Review your items + the invoice. */}
-            {isSectionOpen(1) && (
-            <ReviewSection
-              id="checkout-step-1"
-              number="1"
-              title={<TranslatedText>Delivery details</TranslatedText>}
-              summary={deliverySummaryNode}
-              extra={deliveryTypeButtons}
-              open={isSectionOpen(1)}
-              onToggle={() => toggleSection(1)}
-            >
-              {renderDeliveryTypeRadios()}
-              {renderShippingForm(true, true)}
-              <div className="mt-6">
-                <button
-                  type="button"
-                  onClick={handleSaveDelivery}
-                  className="w-full sm:w-auto bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 text-black font-bold rounded-full shadow-md shadow-[#dfa742]/20 px-8 py-2.5 transition-all"
-                >
-                  <TranslatedText>Save &amp; continue</TranslatedText>
-                </button>
-              </div>
-            </ReviewSection>
-            )}
+            {/* Delivery details used to live here as step 1. It is gone: the only
+                thing checkout asks for is the name, through "Type your name" in
+                the review footer. Email and phone are optional, and an address is
+                added through the address modal (invoice Edit / Place your order). */}
 
             {/* 2 — Order notes. Rendered only while the shopper is editing it. */}
             {isSectionOpen(2) && (
@@ -3098,9 +3069,9 @@ const Checkout = () => {
               </div>
 
               {/* Place order footer (Amazon-style) at the end of the items list.
-                  The gold button asks the guest to type their name first -- it opens
-                  the delivery details step and focuses the Full Name field. The order
-                  itself is placed from the invoice panel. */}
+                  The gold button asks for just the name: it shows only the name
+                  input here, nothing else. The order itself is placed from the
+                  invoice panel. */}
               <div className="border-t border-gray-100 px-4 py-4 sm:px-5">
                 <div className="flex flex-col gap-3 sm:flex-row-reverse sm:items-center sm:justify-between">
                   <div className="text-right">
@@ -3111,13 +3082,37 @@ const Checkout = () => {
                       <TranslatedText>By placing your order, you agree to our Terms &amp; Conditions.</TranslatedText>
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={focusCustomerName}
-                    className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-6 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 flex items-center justify-center gap-2 transition-all"
-                  >
-                    <TranslatedText>Type your name</TranslatedText>
-                  </button>
+                  {editingName ? (
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={formData.name}
+                        autoFocus
+                        onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") setEditingName(false)
+                        }}
+                        placeholder="Your full name"
+                        aria-label="Your full name"
+                        className="h-11 w-full max-w-[220px] rounded-full border border-[#dfa742] bg-white px-4 text-sm font-bold text-gray-900 placeholder:font-normal placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#dfa742]/30"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setEditingName(false)}
+                        className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-5 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 transition-all"
+                      >
+                        <TranslatedText>Save</TranslatedText>
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setEditingName(true)}
+                      className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-6 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 flex items-center justify-center gap-2 transition-all"
+                    >
+                      <TranslatedText>Type your name</TranslatedText>
+                    </button>
+                  )}
                 </div>
               </div>
             </section>
