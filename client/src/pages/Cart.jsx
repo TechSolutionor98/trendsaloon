@@ -358,8 +358,8 @@ const Cart = () => {
     if (item.bundleDiscount && item.originalPrice) {
       return item.originalPrice * 0.75 // 25% discount
     }
-    // Otherwise use offer price or regular price
-    return item.offerPrice && item.offerPrice > 0 ? item.offerPrice : item.price
+    // Otherwise use the product price
+    return item.price
   }
 
   const getItemTotal = (item) => {
