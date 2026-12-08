@@ -544,13 +544,11 @@ export const CartProvider = ({ children }) => {
     // Update cart total - this is the single source of truth
     const computeUnit = (item) => {
       const original = Number(item.originalPrice)
-      const offer = Number(item.offerPrice)
       const price = Number(item.price)
       const bundlePrice = Number(item.bundlePrice)
 
       if (item.isBundleItem && !Number.isNaN(bundlePrice) && bundlePrice > 0) return bundlePrice
       if (item.bundleDiscount && !Number.isNaN(original) && original > 0) return original * 0.75 // 25% off
-      if (!Number.isNaN(offer) && offer > 0) return offer
       return !Number.isNaN(price) ? price : 0
     }
 
@@ -664,9 +662,7 @@ export const CartProvider = ({ children }) => {
         const finalPrice =
           product.isBundleItem && product.bundlePrice
             ? product.bundlePrice
-            : product.offerPrice && product.offerPrice > 0
-              ? product.offerPrice
-              : product.price
+            : product.price
 
         window.dataLayer = window.dataLayer || []
         window.dataLayer.push({
@@ -726,9 +722,9 @@ export const CartProvider = ({ children }) => {
         grouped[item.bundleId].items.push(item)
 
         // Calculate bundle totals
-        const itemTotal = (item.offerPrice > 0 ? item.offerPrice : item.price) * item.quantity
+        const itemTotal = item.price * item.quantity
         const itemSavings = item.originalPrice
-          ? (item.originalPrice - (item.offerPrice > 0 ? item.offerPrice : item.price)) * item.quantity
+          ? (item.originalPrice - item.price) * item.quantity
           : 0
 
         grouped[item.bundleId].total += itemTotal
