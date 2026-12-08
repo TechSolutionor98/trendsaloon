@@ -48,22 +48,9 @@ const ProductCard = ({ product, offerPageName }) => {
 
   // Determine which price to show
   const hasDiscount = product.discount && Number(product.discount) > 0
+  // The shop shows the single product price. There is no offer price.
   const basePrice = Number(product.price) || 0
-  const offerPrice = Number(product.offerPrice) || 0
-
-  // Show offer price if it exists and is less than base price
-  const hasValidOffer = offerPrice > 0 && basePrice > 0 && offerPrice < basePrice
-  const showOldPrice = hasValidOffer
-
-  // Determine which price to display
-  let priceToShow = 0
-  if (hasValidOffer) {
-    priceToShow = offerPrice
-  } else if (basePrice > 0) {
-    priceToShow = basePrice
-  } else if (offerPrice > 0) {
-    priceToShow = offerPrice
-  }
+  const priceToShow = basePrice
 
   // Fix rating and reviews display
   const rating = Number(product.rating) || 0
@@ -73,9 +60,6 @@ const ProductCard = ({ product, offerPageName }) => {
   let finalDiscountLabel = null
   if (hasDiscount) {
     finalDiscountLabel = `${Number(product.discount)}% Off`
-  } else if (hasValidOffer && basePrice > 0 && offerPrice > 0) {
-    const pct = Math.round(((basePrice - offerPrice) / basePrice) * 100)
-    if (pct > 0) finalDiscountLabel = `${pct}% Off`
   }
   
   const { name: categoryName, sourceDoc: categorySourceDoc, fieldName: categoryFieldName } =
@@ -155,11 +139,6 @@ const ProductCard = ({ product, offerPageName }) => {
         <div className="text-page-price font-bold text-sm">
           {formatPrice(priceToShow)}
         </div>
-        {showOldPrice && (
-          <div className="text-page-old-price line-through text-xs font-medium">
-            {formatPrice(basePrice)}
-          </div>
-        )}
       </div>
 
       {/* Rating and Reviews Section */}
