@@ -344,27 +344,21 @@ const ProductDetails = () => {
   const getEffectivePrice = () => {
     const currentColor = getCurrentColor()
     const currentDos = getCurrentDos()
-    
-    // Get base price (from color if selected, otherwise from product)
+
+    // The single product price: a selected colour replaces the product price,
+    // a DOS option adds to it.
     let basePrice = 0
     if (currentColor) {
-      const colorBasePrice = Number(currentColor.price) || 0
-      const colorOfferPrice = Number(currentColor.offerPrice) || 0
-      basePrice = (colorOfferPrice > 0 && colorOfferPrice < colorBasePrice) ? colorOfferPrice : colorBasePrice
+      basePrice = Number(currentColor.price) || 0
     } else {
-      const productBasePrice = Number(product?.price) || 0
-      const productOfferPrice = Number(product?.offerPrice) || 0
-      basePrice = (productOfferPrice > 0 && productOfferPrice < productBasePrice) ? productOfferPrice : productBasePrice
+      basePrice = Number(product?.price) || 0
     }
-    
+
     // Add DOS price if selected (additive)
     if (currentDos) {
-      const dosBasePrice = Number(currentDos.price) || 0
-      const dosOfferPrice = Number(currentDos.offerPrice) || 0
-      const dosPrice = (dosOfferPrice > 0 && dosOfferPrice < dosBasePrice) ? dosOfferPrice : dosBasePrice
-      basePrice += dosPrice
+      basePrice += Number(currentDos.price) || 0
     }
-    
+
     return basePrice
   }
 
@@ -664,13 +658,13 @@ const ProductDetails = () => {
 
     // Add current product if selected (no discount on main product)
     if (inBundle.has(product._id)) {
-      total += product.offerPrice && product.offerPrice > 0 ? product.offerPrice : product.price
+      total += product.price
     }
 
     // Add selected bundle items with 25% discount
     frequentlyBought.forEach((item) => {
       if (inBundle.has(item._id)) {
-        const originalPrice = item.offerPrice && item.offerPrice > 0 ? item.offerPrice : item.price
+        const originalPrice = item.price
         const discountedPrice = calculateDiscountedPrice(originalPrice, 25)
         total += discountedPrice
       }
@@ -687,7 +681,7 @@ const ProductDetails = () => {
 
     // Add current product if selected
     if (inBundle.has(product._id)) {
-      const productPrice = product.offerPrice && product.offerPrice > 0 ? product.offerPrice : product.price
+      const productPrice = product.price
       originalTotal += productPrice
       discountedTotal += productPrice
     }
@@ -695,7 +689,7 @@ const ProductDetails = () => {
     // Add selected bundle items
     frequentlyBought.forEach((item) => {
       if (inBundle.has(item._id)) {
-        const originalPrice = item.offerPrice && item.offerPrice > 0 ? item.offerPrice : item.price
+        const originalPrice = item.price
         const discountedPrice = calculateDiscountedPrice(originalPrice, 25)
         originalTotal += originalPrice
         discountedTotal += discountedPrice
@@ -767,7 +761,7 @@ const ProductDetails = () => {
             <div className="flex-1">
               <h4 className="font-medium text-gray-900"><TranslatedText text={product.name} sourceDoc={product} fieldName="name">{product.name}</TranslatedText></h4>
               <p className="text-yellow-600 font-semibold">
-                {formatPrice(product.offerPrice && product.offerPrice > 0 ? product.offerPrice : product.price)}
+                {formatPrice(product.price)}
               </p>
               {isSoldOut(product) ? (
                 <span className="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full font-medium">
@@ -781,7 +775,7 @@ const ProductDetails = () => {
 
           {/* Bundle Items with 25% Discount */}
           {frequentlyBought.map((item) => {
-            const originalPrice = item.offerPrice && item.offerPrice > 0 ? item.offerPrice : item.price
+            const originalPrice = item.price
             const discountedPrice = calculateDiscountedPrice(originalPrice, 25)
             const savings = originalPrice - discountedPrice
 
@@ -816,14 +810,6 @@ const ProductDetails = () => {
                     <span className="inline-block mt-1 text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full font-medium">
                       <TranslatedText>Out of stock</TranslatedText>
                     </span>
-                  )}
-
-                  {/* Show original offer details if any */}
-                  {item.offerPrice && item.offerPrice > 0 && item.offerPrice < item.price && (
-                    <p className="text-xs text-gray-500 mt-1">
-                      <span className="line-through">{formatPrice(item.price)}</span>
-                      <span className="ml-2 text-blue-600"><TranslatedText>Already discounted</TranslatedText></span>
-                    </p>
                   )}
                 </div>
               </div>
@@ -909,17 +895,15 @@ const ProductDetails = () => {
     
     // Get base price from color or product
     if (currentColor) {
-      const colorPrice = currentColor.offerPrice > 0 ? currentColor.offerPrice : currentColor.price
-      finalPrice = Number(colorPrice) || 0
+      finalPrice = Number(currentColor.price) || 0
       baseImageUrl = currentColor.image || product.image
     } else {
-      finalPrice = product.offerPrice > 0 ? Number(product.offerPrice) : Number(product.price) || 0
+      finalPrice = Number(product.price) || 0
     }
     
     // Add DOS price if selected (additive)
     if (currentDos) {
-      const dosPrice = currentDos.offerPrice > 0 ? currentDos.offerPrice : currentDos.price
-      finalPrice += Number(dosPrice) || 0
+      finalPrice += Number(currentDos.price) || 0
     }
     
     // Prepare product with variation data
@@ -2086,7 +2070,7 @@ const ProductDetails = () => {
     // Add selected bundle items with 25% discount
     frequentlyBought.forEach((item) => {
       if (inBundle.has(item._id)) {
-        const originalPrice = item.offerPrice && item.offerPrice > 0 ? item.offerPrice : item.price
+        const originalPrice = item.price
         const discountedPrice = calculateDiscountedPrice(originalPrice, 25)
 
         selectedItems.push({
@@ -2428,21 +2412,10 @@ const ProductDetails = () => {
 
   // Helper function to get discount badge
   const getDiscountBadge = () => {
-    const basePrice = Number(product.price) || 0;
-    const offerPrice = Number(product.offerPrice) || 0;
-    const hasValidOffer = offerPrice > 0 && basePrice > 0 && offerPrice < basePrice;
     // Unified badge style for discount
     const badgeClass =
       "inline-flex items-center justify-center min-h-[32px] px-4 py-1 rounded-md text-sm font-bold leading-none bg-red-600 text-white";
-    if (hasValidOffer) {
-      const discountPercentage = Math.round(((basePrice - offerPrice) / basePrice) * 100);
-      return (
-        <span className={badgeClass}>
-          -{discountPercentage}%
-        </span>
-      );
-    } else if (product.discount > 0) {
-      // Fallback if only discount percentage is provided
+    if (product.discount > 0) {
       return (
         <span className={badgeClass}>
           -{product.discount}%
@@ -2909,22 +2882,8 @@ const ProductDetails = () => {
               {/* Price */}
               <div className="mb-6" itemProp="offers" itemScope itemType="https://schema.org/Offer">
                 {(() => {
-                  const currentColor = getCurrentColor()
-                  let basePrice = 0
-                  let offerPrice = 0
-                  
-                  if (currentColor) {
-                    basePrice = Number(currentColor.price) || 0
-                    offerPrice = Number(currentColor.offerPrice) || 0
-                  } else {
-                    basePrice = Number(product.price) || 0
-                    offerPrice = Number(product.offerPrice) || 0
-                  }
-                  
-                  const hasValidOffer = offerPrice > 0 && basePrice > 0 && offerPrice < basePrice
                   const priceToShow = getEffectivePrice()
                   const priceContent = toMerchantPriceContent(priceToShow)
-                  const discount = hasValidOffer ? Math.round(((basePrice - offerPrice) / basePrice) * 100) : 0
 
                   return (
                     <>
@@ -2937,17 +2896,8 @@ const ProductDetails = () => {
                       )}
                       <div className="flex items-center space-x-3 mb-2">
                         <div className="text-3xl font-bold text-red-600">{formatPrice(priceToShow)}</div>
-                        {hasValidOffer && (
-                          <div className="text-xl text-gray-500 line-through font-medium">{formatPrice(basePrice)}</div>
-                        )}
                       </div>
                       <div className="text-md text-black"><TranslatedText>Including VAT</TranslatedText></div>
-                      {hasValidOffer && (
-                        <div className="text-lg text-emerald-800 font-medium">
-                          <TranslatedText>You Save</TranslatedText> {formatPrice(basePrice - priceToShow)}
-                          {discount > 0 && ` (${discount}%)`}
-                        </div>
-                      )}
                       <LoyaltyEarnBadge product={product} priceAed={priceToShow} className="mt-3" />
                     </>
                   )
@@ -3018,7 +2968,7 @@ const ProductDetails = () => {
                         .filter(colorVar => colorVar.color)
                         .map((colorVar, index) => {
                           const isSelected = index === selectedColorIndex
-                          const colorPrice = colorVar.offerPrice > 0 ? colorVar.offerPrice : colorVar.price
+                          const colorPrice = colorVar.price
                           
                           return (
                             <button
@@ -3094,7 +3044,7 @@ const ProductDetails = () => {
                       .filter(dosVar => dosVar.dosType)
                       .map((dosVar, index) => {
                         const isSelected = index === selectedDosIndex
-                        const dosPrice = dosVar.offerPrice > 0 ? dosVar.offerPrice : dosVar.price
+                        const dosPrice = dosVar.price
                         
                         return (
                           <button
@@ -3217,7 +3167,7 @@ const ProductDetails = () => {
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                           {allVariations.map((variation) => {
                             const isSelected = variation.isCurrent
-                            const varPrice = variation.offerPrice > 0 ? variation.offerPrice : variation.price
+                            const varPrice = variation.price
                             const matchingVar = product.variations?.find(v => 
                               (v.product?._id || v.product || "").toString() === (variation.id || "").toString()
                             );
@@ -3385,7 +3335,7 @@ const ProductDetails = () => {
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                           {allModels.map((model) => {
                             const isSelected = model.isCurrent
-                            const modelPrice = model.offerPrice > 0 ? model.offerPrice : model.price
+                            const modelPrice = model.price
                             const matchingModel = product.availableModels?.find(
                               (item) => (item.product?._id || item.product || "").toString() === (model.id || "").toString()
                             )
@@ -4222,13 +4172,8 @@ const ProductDetails = () => {
                       />
                       <h3 className="text-sm font-medium text-gray-900 mb-1 line-clamp-2"><TranslatedText text={relatedProduct.name}>{relatedProduct.name}</TranslatedText></h3>
                       <div className="text-red-600 font-bold text-sm">
-                        {relatedProduct.offerPrice > 0
-                          ? formatPrice(relatedProduct.offerPrice)
-                          : formatPrice(relatedProduct.price)}
+                        {formatPrice(relatedProduct.price)}
                       </div>
-                      {relatedProduct.offerPrice > 0 && (
-                        <div className="text-gray-400 line-through text-xs">{formatPrice(relatedProduct.price)}</div>
-                      )}
                     </Link>
                   </div>
                 ))}
