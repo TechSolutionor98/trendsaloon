@@ -548,9 +548,7 @@ const Shop = () => {
   }
 
   const getEffectiveProductPrice = (product) => {
-    const offerPrice = Number(product?.offerPrice) || 0
-    const regularPrice = Number(product?.price) || 0
-    return offerPrice > 0 ? offerPrice : regularPrice
+    return Number(product?.price) || 0
   }
 
   const getActiveStockStatusFilters = () => {
