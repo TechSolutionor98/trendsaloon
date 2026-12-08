@@ -209,10 +209,11 @@ const renderPaymentLogos = (id) => {
 // It is the choice the rest of the section depends on, so it reads first; and it
 // needs the whole card width, which the summary column -- wedged between the step
 // badge and Change, about 230px on a phone -- cannot give it.
-// Which steps of the checkout accordion are open when the page loads. More than
-// one can be open at once -- notes and payment are both short, and making the
-// shopper open payment by hand to see what it holds is a tap for nothing.
-const DEFAULT_OPEN_SECTIONS = [2, 3]
+// Which steps of the checkout accordion are open when the page loads. None:
+// the page shows only Review your items + the invoice. A step opens only when
+// the shopper asks for it -- an Edit link in the invoice, "Type your name",
+// or a failed validation on Place your order -- and closes again on save.
+const DEFAULT_OPEN_SECTIONS = []
 
 const ReviewSection = ({ id, number, title, summary, extra, open, onToggle, children }) => (
   <div id={id} className={`scroll-mt-4 rounded-2xl border bg-white transition-all duration-200 ${open ? "border-[#dfa742] shadow-md shadow-[#dfa742]/10" : "border-gray-200"}`}>
@@ -387,7 +388,8 @@ const Checkout = () => {
   // this is the one currently opened for editing (1, 2 or null).
   const [openReviewStep, setOpenReviewStep] = useState(null)
   // The accordion: which stacked section is open (1 Delivery · 2 Order notes · 3 Payment).
-  // Only one is open at a time, Amazon-style; saving a section opens the next.
+  // A section renders only while it is open, so the page is just Review your
+  // items + the invoice until the shopper taps an Edit link or "Type your name".
   const [openSections, setOpenSections] = useState(DEFAULT_OPEN_SECTIONS)
   const isSectionOpen = (n) => openSections.includes(n)
   const toggleSection = (n) =>
@@ -404,13 +406,6 @@ const Checkout = () => {
     })
   }
 
-  // Finish one step and move to the next, leaving whatever else is open alone.
-  const advanceSection = (from, to) =>
-    setOpenSections((cur) => Array.from(new Set([...cur.filter((x) => x !== from), to])))
-  // True while the shopper has not opened or closed anything themselves, so the
-  // code below can steer them without overriding a choice they made.
-  const isUntouchedSections = (cur) =>
-    cur.length === DEFAULT_OPEN_SECTIONS.length && DEFAULT_OPEN_SECTIONS.every((n) => cur.includes(n))
   // On the delivery step the saved-address grid stays hidden -- only the chosen address
   // shows -- until the shopper taps "Change" to pick another.
   const [showAddressList, setShowAddressList] = useState(false)
@@ -1806,7 +1801,7 @@ const Checkout = () => {
   }
 
   // Save the delivery section of the stacked accordion: validate the essentials, run the
-  // existing backend save, collapse this section and open the next one (Order notes).
+  // existing backend save, then close this section and return to the review-only view.
   const handleSaveDelivery = (e) => {
     if (e && typeof e.preventDefault === "function") e.preventDefault()
     if (!validateCheckoutDelivery({ openSectionOnFail: true })) {
@@ -1817,7 +1812,7 @@ const Checkout = () => {
     // users). It re-validates the same way and its internal setStep is harmless here.
     handleContinueToSummary(e || { preventDefault() {} })
     setShowAddressList(false)
-    advanceSection(1, 2)
+    closeSection(1)
   }
 
   const handleStoreSelection = (store) => {
@@ -1844,16 +1839,10 @@ const Checkout = () => {
 
   useEffect(() => {
     if (!user) {
-      let hasEmail = Boolean(formData.email)
-      let hasPhone = Boolean(formData.phone)
-      let hasAddr = Boolean(formData.address && formData.city)
-
       const guestInfo = localStorage.getItem("guestInfo")
       if (guestInfo) {
         try {
           const parsed = JSON.parse(guestInfo)
-          if (parsed.email) hasEmail = true
-          if (parsed.phone) hasPhone = true
           setFormData((prev) => ({
             ...prev,
             name: parsed.name || prev.name,
@@ -1866,10 +1855,10 @@ const Checkout = () => {
           }))
         } catch { }
       }
-
-      if (!hasEmail || !hasPhone || !hasAddr) {
-        setOpenSections((cur) => (isUntouchedSections(cur) ? [1, ...cur] : cur))
-      }
+      // Missing details are NOT auto-opened any more: the invoice panel says
+      // "No delivery address selected yet" and the shopper opens step 1 with
+      // its Edit link (or "Type your name"). Place your order still opens it
+      // for them when validation fails.
     }
   }, [user])
 
@@ -1899,16 +1888,9 @@ const Checkout = () => {
 
           // Where a returning shopper lands. The address that will actually be used
           // is the default one, so that is the one judged complete -- any address on
-          // file is not the same thing as the one checkout is about to use.
-          //
-          // Complete: nothing to fill in at step 1, so they stay on the default
-          // section. Incomplete or missing: step 1 opens so the address can be
-          // entered. Either way, a shopper who has already opened a section
-          // themselves is left where they put it.
-          const hasUsableAddress = Boolean(defaultAddr?.address && defaultAddr?.city)
-          if (!hasUsableAddress) {
-            setOpenSections((cur) => (isUntouchedSections(cur) ? [1, ...cur] : cur))
-          }
+          // file is not the same thing as the one checkout is about to use. If it is
+          // missing, the invoice panel says so and the shopper opens step 1 with
+          // its Edit link; nothing pops open on its own.
 
           // Fill formData and pickupDetails.phone
           setFormData((prev) => ({
@@ -2742,17 +2724,15 @@ const Checkout = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-sm">
       <div className="mb-5 px-2 sm:px-4">
-        <nav className="text-xs text-gray-500 mb-3">
-          <TranslatedText>Home</TranslatedText> <span className="mx-2">›</span> <span className="font-semibold text-black"><TranslatedText>Checkout</TranslatedText></span>
-        </nav>
-
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 space-y-3">
             {error && (
               <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">{error}</div>
             )}
 
-            {/* 1 — Delivery details */}
+            {/* 1 — Delivery details. Rendered only while the shopper is editing it;
+                otherwise the page shows just Review your items + the invoice. */}
+            {isSectionOpen(1) && (
             <ReviewSection
               id="checkout-step-1"
               number="1"
@@ -2774,8 +2754,10 @@ const Checkout = () => {
                 </button>
               </div>
             </ReviewSection>
+            )}
 
-            {/* 2 — Order notes */}
+            {/* 2 — Order notes. Rendered only while the shopper is editing it. */}
+            {isSectionOpen(2) && (
             <ReviewSection
               id="checkout-step-2"
               number="2"
@@ -2788,15 +2770,17 @@ const Checkout = () => {
               <div className="mt-4">
                 <button
                   type="button"
-                  onClick={() => advanceSection(2, 3)}
+                  onClick={() => closeSection(2)}
                   className="w-full sm:w-auto bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 text-black font-bold rounded-full shadow-md shadow-[#dfa742]/20 px-8 py-2.5 transition-all"
                 >
                   <TranslatedText>Save &amp; continue</TranslatedText>
                 </button>
               </div>
             </ReviewSection>
+            )}
 
-            {/* 3 — Payment method */}
+            {/* 3 — Payment method. Rendered only while the shopper is editing it. */}
+            {isSectionOpen(3) && (
             <ReviewSection
               id="checkout-step-3"
               number="3"
@@ -2927,6 +2911,7 @@ const Checkout = () => {
                     })}
                   </div>
             </ReviewSection>
+            )}
 
             {/* Review items — the products in this order, with quantity controls. */}
             <section className="rounded-lg border border-gray-200 bg-white shadow-sm">
@@ -3269,59 +3254,11 @@ const Checkout = () => {
               {/* Place order — the single action for the stacked (Amazon-style) layout. It
                   validates then routes to createOrderThenPay (card/Tabby/Tamara) or the COD
                   flow, exactly as the old step-3 buttons did. Once the gateway returns a
-                  payment link, this button is replaced by the QR box below: the order
-                  already exists, so a second tap would create a duplicate order. */}
-              {paymentLink ? (
-                <div className="mt-4 rounded-2xl border-2 border-black bg-white p-4">
-                  <p className="text-sm font-bold text-gray-900">
-                    <TranslatedText>Scan to pay</TranslatedText>
-                  </p>
-                  <p className="mt-0.5 text-xs text-gray-500">
-                    <TranslatedText>Order</TranslatedText> #{String(paymentLink.orderId || "").slice(-6) || "—"} · {formatPrice(finalTotal)}
-                  </p>
-                  <div className="mt-3 flex justify-center">
-                    <img
-                      src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&ecc=M&margin=1&data=${encodeURIComponent(paymentLink.url)}`}
-                      alt="Payment link QR code"
-                      className="h-44 w-44"
-                      width={176}
-                      height={176}
-                    />
-                  </div>
-                  <p className="mt-3 break-all text-center text-xs text-gray-600">{paymentLink.url}</p>
-                  <div className="mt-3 flex gap-2">
-                    <button
-                      type="button"
-                      onClick={copyPaymentLink}
-                      className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-gray-300 px-3 py-2 text-xs font-bold text-gray-900 hover:bg-gray-50"
-                    >
-                      {paymentLinkCopied ? <Check size={15} className="text-green-600" /> : <Copy size={15} />}
-                      <TranslatedText>{paymentLinkCopied ? "Copied" : "Copy link"}</TranslatedText>
-                    </button>
-                    <a
-                      href={`https://wa.me/?text=${encodeURIComponent(`Pay for your Trend Saloon order (${formatPrice(finalTotal)}): ${paymentLink.url}`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#25d366] px-3 py-2 text-xs font-bold text-white hover:brightness-105"
-                    >
-                      <img src="/whatsapp.webp" alt="" className="h-4 w-4" />
-                      <TranslatedText>Share on WhatsApp</TranslatedText>
-                    </a>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      window.location.href = paymentLink.url
-                    }}
-                    className="mt-2 w-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 text-black font-bold rounded-full shadow-lg shadow-[#dfa742]/20 px-6 py-3 text-sm flex items-center justify-center gap-2 transition-all"
-                  >
-                    <TranslatedText>Pay now</TranslatedText> - {formatPrice(finalTotal)}
-                  </button>
-                </div>
-              ) : (
+                  payment link the button stays but is disabled, so a second tap cannot
+                  create a duplicate order; the link shows in the square below instead. */}
               <button
                 onClick={handlePlaceOrder}
-                disabled={loading || !selectedPaymentMethod || deliveryBlocked}
+                disabled={loading || !selectedPaymentMethod || deliveryBlocked || !!paymentLink}
                 className="mt-4 w-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 text-black font-bold rounded-full shadow-lg shadow-[#dfa742]/20 px-6 py-3 text-sm disabled:opacity-50 flex items-center justify-center gap-2 transition-all"
               >
                 {loading ? (
@@ -3340,11 +3277,71 @@ const Checkout = () => {
                   <TranslatedText>Order too small to deliver</TranslatedText>
                 ) : !selectedPaymentMethod ? (
                   <TranslatedText>Select a payment method</TranslatedText>
+                ) : paymentLink ? (
+                  `Order placed - ${formatPrice(finalTotal)}`
                 ) : (
                   `Place your order - ${formatPrice(finalTotal)}`
                 )}
               </button>
-              )}
+              {/* Payment QR — the black-bordered square below the Place order button.
+                  Empty until the order is placed; then it holds the payment link's QR,
+                  the link text below it, Copy, WhatsApp share and Pay now. */}
+              <div className="mt-4 rounded-2xl border-2 border-black bg-white p-4">
+                {paymentLink ? (
+                  <>
+                    <p className="text-sm font-bold text-gray-900">
+                      <TranslatedText>Scan to pay</TranslatedText>
+                    </p>
+                    <p className="mt-0.5 text-xs text-gray-500">
+                      <TranslatedText>Order</TranslatedText> #{String(paymentLink.orderId || "").slice(-6) || "—"} · {formatPrice(finalTotal)}
+                    </p>
+                    <div className="mt-3 flex justify-center">
+                      <img
+                        src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&ecc=M&margin=1&data=${encodeURIComponent(paymentLink.url)}`}
+                        alt="Payment link QR code"
+                        className="h-44 w-44"
+                        width={176}
+                        height={176}
+                      />
+                    </div>
+                    <p className="mt-3 break-all text-center text-xs text-gray-600">{paymentLink.url}</p>
+                    <div className="mt-3 flex gap-2">
+                      <button
+                        type="button"
+                        onClick={copyPaymentLink}
+                        className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-gray-300 px-3 py-2 text-xs font-bold text-gray-900 hover:bg-gray-50"
+                      >
+                        {paymentLinkCopied ? <Check size={15} className="text-green-600" /> : <Copy size={15} />}
+                        <TranslatedText>{paymentLinkCopied ? "Copied" : "Copy link"}</TranslatedText>
+                      </button>
+                      <a
+                        href={`https://wa.me/?text=${encodeURIComponent(`Pay for your Trend Saloon order (${formatPrice(finalTotal)}): ${paymentLink.url}`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#25d366] px-3 py-2 text-xs font-bold text-white hover:brightness-105"
+                      >
+                        <img src="/whatsapp.webp" alt="" className="h-4 w-4" />
+                        <TranslatedText>Share on WhatsApp</TranslatedText>
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        window.location.href = paymentLink.url
+                      }}
+                      className="mt-2 w-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 text-black font-bold rounded-full shadow-lg shadow-[#dfa742]/20 px-6 py-3 text-sm flex items-center justify-center gap-2 transition-all"
+                    >
+                      <TranslatedText>Pay now</TranslatedText> - {formatPrice(finalTotal)}
+                    </button>
+                  </>
+                ) : (
+                  <div className="flex min-h-[180px] items-center justify-center">
+                    <p className="text-center text-xs text-gray-400">
+                      <TranslatedText>Your payment QR will appear here after you place your order.</TranslatedText>
+                    </p>
+                  </div>
+                )}
+              </div>
 
               <div className="mt-6 bg-amber-50/40 border border-[#dfa742]/30 p-4 rounded-2xl">
                 <div className="flex items-start">
