@@ -517,7 +517,7 @@ const Checkout = () => {
     return formatCurrencyPrice(price, isArabic)
   }
 
-  // Respect bundlePrice, bundleDiscount (25%), then offerPrice, then base price
+  // Respect bundlePrice, bundleDiscount (25%), then the product price
   const getItemPrice = (item) => {
     const original = Number(item.originalPrice)
     const bundlePrice = Number(item.bundlePrice)
@@ -528,10 +528,6 @@ const Checkout = () => {
     }
     if (item.bundleDiscount && !Number.isNaN(original) && original > 0) {
       return original * 0.75
-    }
-    const offer = Number(item.offerPrice)
-    if (!Number.isNaN(offer) && offer > 0) {
-      return offer
     }
     return Number(item.price) || 0
   }
@@ -1374,7 +1370,7 @@ const Checkout = () => {
             item_name: item.name,
             item_category: item.parentCategory?.name || item.category?.name || "Uncategorized",
             item_brand: item.brand?.name || "Unknown",
-            price: item.offerPrice && item.offerPrice > 0 ? item.offerPrice : item.price,
+            price: getItemPrice(item),
             quantity: item.quantity,
           })),
         },
@@ -1944,7 +1940,7 @@ const Checkout = () => {
             item_name: item.name,
             item_category: item.parentCategory?.name || item.category?.name || "Uncategorized",
             item_brand: item.brand?.name || "Unknown",
-            price: item.offerPrice && item.offerPrice > 0 ? item.offerPrice : item.price,
+            price: getItemPrice(item),
             quantity: item.quantity,
           })),
         },
