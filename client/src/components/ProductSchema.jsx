@@ -22,10 +22,7 @@ const getEffectiveProductPrice = (product, selectedPrice) => {
   const selected = Number(selectedPrice)
   if (Number.isFinite(selected) && selected > 0) return selected
 
-  const basePrice = Number(product?.price) || 0
-  const offerPrice = Number(product?.offerPrice) || 0
-  const hasValidOffer = offerPrice > 0 && basePrice > 0 && offerPrice < basePrice
-  return hasValidOffer ? offerPrice : (basePrice > 0 ? basePrice : offerPrice)
+  return Number(product?.price) || 0
 }
 
 const cleanProductFeedId = (sku, mongoId) => {
