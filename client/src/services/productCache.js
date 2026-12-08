@@ -672,6 +672,11 @@ class ProductCacheService {
     this.CACHE_EXPIRY = 8 * 60 * 60 * 1000 // 8hrs
     this.MAX_CACHE_SIZE = 1 * 1024 * 1024 // 1MB per chunk (reduced)
     this.MAX_CHUNKS = 20 // More chunks, smaller size
+    // How often the browser asks the server whether its stored catalogue is
+    // still current. The check is a tiny version number, not the catalogue.
+    this.VERSION_CHECK_INTERVAL = 60 * 1000 // 1 minute
+    this._lastVersionCheckAt = 0
+    this._lastServerVersion = null
   }
 
   // Compress data using JSON.stringify and btoa
@@ -709,6 +714,62 @@ class ProductCacheService {
     } catch (error) {
       return false
     }
+  }
+
+  // The shared cache version the server bumps whenever a product changes
+  // (price, stock, anything). Null when the server cannot be reached.
+  async fetchServerCacheVersion() {
+    try {
+      const controller = new AbortController()
+      const timeoutId = setTimeout(() => controller.abort(), 5000)
+      const response = await fetch(`${config.API_URL}/api/cache/version`, {
+        signal: controller.signal,
+      })
+      clearTimeout(timeoutId)
+      if (!response.ok) return null
+      const data = await response.json()
+      return typeof data?.version === "number" ? data.version : null
+    } catch (error) {
+      return null
+    }
+  }
+
+  // The server version the stored catalogue was saved at. Null for catalogues
+  // written before this fix, which never recorded one.
+  getCachedServerVersion() {
+    try {
+      const cached = localStorage.getItem(this.CACHE_KEY)
+      if (!cached) return null
+      const data = this.decompressData(cached)
+      if (!data) return null
+      return typeof data.serverVersion === "number" ? data.serverVersion : null
+    } catch (error) {
+      return null
+    }
+  }
+
+  // True when the stored catalogue is still the version the server has.
+  // Fails open: when the version cannot be checked, the normal expiry rules
+  // apply and the cached catalogue is served.
+  async isServerCacheFresh() {
+    const now = Date.now()
+    const storedVersion = this.getCachedServerVersion()
+    if (storedVersion === null) return false
+
+    if (
+      this._lastServerVersion !== null &&
+      now - this._lastVersionCheckAt < this.VERSION_CHECK_INTERVAL
+    ) {
+      // Versions only ever increase, so a stored version at or ahead of the
+      // last one seen is current.
+      return storedVersion >= this._lastServerVersion
+    }
+
+    const serverVersion = await this.fetchServerCacheVersion()
+    this._lastVersionCheckAt = now
+    if (serverVersion === null) return true
+    this._lastServerVersion = serverVersion
+    return storedVersion >= serverVersion
   }
 
   // Get cached products
@@ -768,7 +829,7 @@ class ProductCacheService {
   }
 
   // Set products in cache with chunked storage
-  async setCachedProducts(products) {
+  async setCachedProducts(products, serverVersion = null) {
     try {
       // Create ultra-minimal product data (only core fields)
       const minimalProducts = products.map((product) => ({
@@ -806,6 +867,7 @@ class ProductCacheService {
         products: minimalProducts,
         timestamp: Date.now(),
         version: this.CACHE_VERSION,
+        serverVersion,
         isMinimal: true,
       }
 
@@ -822,14 +884,14 @@ class ProductCacheService {
       }
 
       // If too large, try chunked storage
-      return await this.setCachedProductsChunked(minimalProducts)
+      return await this.setCachedProductsChunked(minimalProducts, serverVersion)
     } catch (error) {
       throw error
     }
   }
 
   // Set products in cache using chunked storage
-  async setCachedProductsChunked(products) {
+  async setCachedProductsChunked(products, serverVersion = null) {
     try {
       const chunkSize = Math.ceil(products.length / this.MAX_CHUNKS)
       const chunks = []
@@ -845,6 +907,7 @@ class ProductCacheService {
         chunkCount: chunks.length,
         timestamp: Date.now(),
         version: this.CACHE_VERSION,
+        serverVersion,
         isChunked: true,
       }
 
@@ -971,9 +1034,17 @@ class ProductCacheService {
         throw lastError || new Error("Failed to fetch products")
       }
 
+      // Remember which server cache version this catalogue came from, so the
+      // next visit can tell whether a price changed since.
+      const serverVersion = await this.fetchServerCacheVersion()
+
       // Always try to cache products
       try {
-        await this.setCachedProducts(products)
+        await this.setCachedProducts(products, serverVersion)
+        if (serverVersion !== null) {
+          this._lastServerVersion = serverVersion
+          this._lastVersionCheckAt = Date.now()
+        }
       } catch (cacheError) {
         // Continue without cache - the app will still work
       }
@@ -990,6 +1061,16 @@ class ProductCacheService {
     if (this.isCacheValid()) {
       const cachedProducts = this.getCachedProducts()
       if (cachedProducts && cachedProducts.length > 0) {
+        // A price change on the server bumps the shared cache version. When
+        // the stored catalogue is from before that change, it must not be
+        // served: drop it and fetch fresh instead of showing old prices for
+        // up to 8 hours. A catalogue saved before this fix carries no server
+        // version at all and is refreshed once the same way.
+        if (!(await this.isServerCacheFresh())) {
+          this.clearCache()
+          return await this.fetchAndCacheProducts()
+        }
+
         // Migration guard: refresh stale cache shapes once (older cache may miss stock fields).
         const sample = cachedProducts[0] || {}
         const hasSku = typeof sample.sku !== "undefined"
