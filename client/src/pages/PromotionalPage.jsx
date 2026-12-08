@@ -311,13 +311,8 @@ const PromotionalPage = () => {
                       <div className="flex items-end justify-between mt-4">
                         <div>
                           <span className="block text-2xl font-bold text-gray-900">
-                            {(product.offerPrice || product.price).toLocaleString()} <span className="text-sm font-normal text-gray-500">AED</span>
+                            {product.price.toLocaleString()} <span className="text-sm font-normal text-gray-500">AED</span>
                           </span>
-                          {product.offerPrice && product.offerPrice < product.price && (
-                            <span className="text-sm text-gray-400 line-through">
-                              {product.price.toLocaleString()} AED
-                            </span>
-                          )}
                         </div>
                         <button className="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center hover:bg-green-600 hover:text-white transition-colors">
                           <FaArrowRight />
