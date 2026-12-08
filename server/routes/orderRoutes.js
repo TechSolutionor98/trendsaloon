@@ -357,7 +357,7 @@ router.post(
           product.dosVariations[item.selectedDosIndex]
         ) {
           const dosVar = product.dosVariations[item.selectedDosIndex]
-          dbPrice = dosVar.offerPrice > 0 ? dosVar.offerPrice : dosVar.price
+          dbPrice = dosVar.price
           chosenVariation = { label: dosVar.dosType || "selected option", countInStock: dosVar.countInStock }
         }
         // Check Color variation
@@ -368,12 +368,12 @@ router.post(
           product.colorVariations[item.selectedColorIndex]
         ) {
           const colorVar = product.colorVariations[item.selectedColorIndex]
-          dbPrice = colorVar.offerPrice > 0 ? colorVar.offerPrice : colorVar.price
+          dbPrice = colorVar.price
           chosenVariation = { label: colorVar.color || "selected colour", countInStock: colorVar.countInStock }
         }
         // Default product price
         else {
-          dbPrice = product.offerPrice > 0 ? product.offerPrice : product.price
+          dbPrice = product.price
         }
 
         // Stock is enforced here and not only in the interface. Hiding a button is not a
