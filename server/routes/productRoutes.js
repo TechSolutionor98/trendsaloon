@@ -788,12 +788,7 @@ const buildPublicStockFilterCondition = (stockStatuses = []) => {
   }
 
   if (hasOnSale) {
-    orConditions.push({
-      $or: [
-        { discount: { $gt: 0 } },
-        { $expr: { $and: [{ $gt: ["$offerPrice", 0] }, { $lt: ["$offerPrice", "$price"] }] } },
-      ],
-    })
+    orConditions.push({ discount: { $gt: 0 } })
   }
 
   if (orConditions.length === 0) return null
@@ -1361,19 +1356,15 @@ const STOCK_RANK_EXPR = {
     default: 1,
   },
 }
-// What a shopper actually pays -- used by the price filter.
-const EFFECTIVE_PRICE_EXPR = { $cond: [{ $gt: ["$offerPrice", 0] }, "$offerPrice", "$price"] }
+// What a shopper actually pays -- the single product price.
+const EFFECTIVE_PRICE_EXPR = { $cond: [{ $gt: ["$price", 0] }, "$price", 0] }
 // The price sorts park anything without a usable price at the far end, so a zero or a bad
 // negative can never lead the page.
 const SORT_PRICE_ASC_EXPR = {
-  $cond: [
-    { $gt: ["$offerPrice", 0] },
-    "$offerPrice",
-    { $cond: [{ $gt: ["$price", 0] }, "$price", Number.MAX_VALUE] },
-  ],
+  $cond: [{ $gt: ["$price", 0] }, "$price", Number.MAX_VALUE],
 }
 const SORT_PRICE_DESC_EXPR = {
-  $cond: [{ $gt: ["$offerPrice", 0] }, "$offerPrice", { $cond: [{ $gt: ["$price", 0] }, "$price", 0] }],
+  $cond: [{ $gt: ["$price", 0] }, "$price", 0],
 }
 // Case- and whitespace-insensitive, so " asus" cannot sort ahead of "24U421A-B".
 const SORT_NAME_EXPR = { $toLower: { $trim: { input: { $ifNull: ["$name", ""] } } } }
