@@ -35,7 +35,7 @@ const formatProductForTracking = (product, quantity = 1) => {
   }
 
   try {
-    const finalPrice = product.offerPrice && product.offerPrice > 0 ? product.offerPrice : product.price || 0
+    const finalPrice = product.price || 0
 
     return {
       item_id: product._id,
@@ -45,7 +45,7 @@ const formatProductForTracking = (product, quantity = 1) => {
       item_brand: product.brand?.name || "Unknown",
       price: finalPrice,
       quantity: quantity,
-      discount: product.price && product.offerPrice ? product.price - product.offerPrice : 0,
+      discount: 0,
     }
   } catch (error) {
     console.error("Error in formatProductForTracking:", error)
@@ -61,7 +61,7 @@ const formatCartItemsForTracking = (cartItems) => {
 // Calculate total value from cart items
 const calculateCartValue = (cartItems) => {
   return cartItems.reduce((total, item) => {
-    const price = item.offerPrice && item.offerPrice > 0 ? item.offerPrice : item.price
+    const price = item.price
     return total + price * item.quantity
   }, 0)
 }
@@ -230,7 +230,7 @@ const rememberTrackedPurchase = (orderId) => {
 }
 
 /**
- * Accepts either a cart item (_id / offerPrice / brand objects) or a saved
+ * Accepts either a cart item (_id / price / brand objects) or a saved
  * order item (product / price) and returns a GA4 ecommerce item.
  */
 const normalizePurchaseItem = (item) => {
@@ -239,7 +239,7 @@ const normalizePurchaseItem = (item) => {
   const product = item.product && typeof item.product === "object" ? item.product : null
   const productId =
     item.item_id || item._id || product?._id || (typeof item.product === "string" ? item.product : undefined)
-  const unitPrice = item.offerPrice && item.offerPrice > 0 ? item.offerPrice : item.price
+  const unitPrice = item.price
 
   return {
     item_id: productId ? String(productId) : undefined,
