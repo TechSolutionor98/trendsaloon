@@ -14,6 +14,7 @@
 
 import { createClient } from 'redis'
 import config from '../config/config.js'
+import CacheVersion from '../models/cacheVersionModel.js'
 
 // Cache configuration
 const CACHE_CONFIG = {
@@ -389,7 +390,36 @@ class CacheService {
    * Invalidate cache for a specific entity type
    */
   async invalidateEntity(entityType) {
-    return this.invalidatePattern(`${entityType}:*`)
+    const count = await this.invalidatePattern(`${entityType}:*`)
+    if (entityType === "products") {
+      // The storefront keeps its own copy of the catalogue in the browser.
+      // Bumping this version is what tells every browser its copy is stale,
+      // so a price change shows up on the frontend without waiting for the
+      // browser cache to expire.
+      await this.bumpProductCacheVersion()
+    }
+    return count
+  }
+
+  /**
+   * Bump the shared product cache version stored in MongoDB.
+   * Best effort: a failure here must never break the request that changed
+   * the product, so errors are logged and swallowed.
+   */
+  async bumpProductCacheVersion() {
+    try {
+      let cacheData = await CacheVersion.findOne({})
+      if (!cacheData) {
+        cacheData = new CacheVersion({ version: 1 })
+      }
+      cacheData.version = (cacheData.version || 1) + 1
+      cacheData.resetAt = new Date()
+      await cacheData.save()
+      return cacheData.version
+    } catch (error) {
+      console.error("📦 Cache: Failed to bump product cache version:", error.message)
+      return null
+    }
   }
 
   /**
