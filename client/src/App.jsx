@@ -252,6 +252,8 @@ function App() {
                       <Route path="/privacy-policy" element={<PrivacyAndPolicy />} />
                       <Route path="/privacy-policy-arabic" element={<ArabicContent />} />
                       <Route path="/disclaimer-policy" element={<DisclaimerPolicy />} />
+                      
+                      
                       <Route path="/terms-conditions" element={<TermAndCondition />} />
                       <Route path="/refund-return" element={<RefundAndReturn />} />
                       <Route path="/cookies-policy" element={<CookiesAndPolicy />} />
