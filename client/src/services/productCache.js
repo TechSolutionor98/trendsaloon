@@ -1211,8 +1211,7 @@ class ProductCacheService {
     if (filters.priceRange && Array.isArray(filters.priceRange)) {
       const [minPrice, maxPrice] = filters.priceRange
       filteredProducts = filteredProducts.filter((product) => {
-        // Use offerPrice if available, otherwise use price
-        const price = product.offerPrice > 0 ? product.offerPrice : (product.price > 0 ? product.price : 0)
+        const price = product.price > 0 ? product.price : 0
         return price >= minPrice && price <= maxPrice
       })
     }
@@ -1255,11 +1254,8 @@ class ProductCacheService {
               case "outOfStock":
                 return getStockBucket(product) === "out"
               case "onSale":
-                // Product is on sale if has discount > 0 OR offerPrice < price
-                return (
-                  (product.discount && product.discount > 0) ||
-                  (product.offerPrice && product.offerPrice > 0 && product.offerPrice < product.price)
-                )
+                // Product is on sale if it has a discount set in admin
+                return product.discount && product.discount > 0
               default:
                 return false
             }
@@ -1312,15 +1308,15 @@ class ProductCacheService {
             // Products without a price go last. The sentinel is a finite number on purpose:
             // Infinity - Infinity is NaN, and a comparator that returns NaN leaves the whole
             // sort order undefined, not just the two products being compared.
-            const priceA = a.offerPrice > 0 ? a.offerPrice : (a.price > 0 ? a.price : Number.MAX_VALUE)
-            const priceB = b.offerPrice > 0 ? b.offerPrice : (b.price > 0 ? b.price : Number.MAX_VALUE)
+            const priceA = a.price > 0 ? a.price : Number.MAX_VALUE
+            const priceB = b.price > 0 ? b.price : Number.MAX_VALUE
             if (priceA !== priceB) return priceA - priceB
             return new Date(b.createdAt) - new Date(a.createdAt)
           }
           case "price-high": {
             // Get prices, fallback to 0 for products without price to push them to the end
-            const priceHighA = a.offerPrice > 0 ? a.offerPrice : (a.price > 0 ? a.price : 0)
-            const priceHighB = b.offerPrice > 0 ? b.offerPrice : (b.price > 0 ? b.price : 0)
+            const priceHighA = a.price > 0 ? a.price : 0
+            const priceHighB = b.price > 0 ? b.price : 0
             if (priceHighA !== priceHighB) return priceHighB - priceHighA
             return new Date(b.createdAt) - new Date(a.createdAt)
           }
