@@ -7,6 +7,7 @@ import { useToast } from "../../context/ToastContext"
 import { Search, CheckSquare, Square, TrendingUp, Percent, DollarSign, X } from "lucide-react"
 import { getFullImageUrl } from "../../utils/imageUtils"
 import config from "../../config/config"
+import productCache from "../../services/productCache"
 
 const PriceAdjustment = () => {
   const [products, setProducts] = useState([])
@@ -304,6 +305,9 @@ const PriceAdjustment = () => {
       setAdjustmentValue("")
       setNotes("")
       clearSelection()
+      // Drop this browser's stored catalogue now, so the shop shows the new
+      // prices straight away instead of the old ones for up to 8 hours.
+      productCache.clearCache()
       fetchProducts() // Refresh the product list
     } catch (error) {
       console.error("Failed to update prices:", error)
