@@ -247,6 +247,10 @@ router.post(
     const orderCountry = await resolveOrderCountry({ countryCode, currency, currencySymbol })
     const requestedPaymentMethod = normalizePaymentMethodId(actualPaymentMethod || paymentMethod)
 
+    // Cash on delivery is a confirmed, paid sale the moment it is placed, so
+    // the flag is decided here and recorded on the order below.
+    const isCashOnDelivery = requestedPaymentMethod === "cod"
+
     if (orderCountry?.code && requestedPaymentMethod) {
       const countryPaymentMethods = await resolveCountryPaymentMethods(orderCountry.code)
 
@@ -825,6 +829,12 @@ router.post(
       customerNotes,
       paymentMethod: paymentMethod || "cod",
       actualPaymentMethod: actualPaymentMethod || paymentMethod || "cod",
+      // Cash on delivery is recorded paid at placement: the shop collects the
+      // cash on delivery, and the order must not sit in the unpaid queue.
+      // (Card orders stay unpaid here; the gateway's own route marks them
+      // paid once the charge clears.)
+      isPaid: isCashOnDelivery,
+      paidAt: isCashOnDelivery ? new Date() : undefined,
       // The resolved charges, not the client's -- these are the figures the
       // total above was built from, so the invoice always reconciles.
       paymentCharges: resolvedPaymentCharges,
