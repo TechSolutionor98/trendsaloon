@@ -192,18 +192,12 @@ router.post(
       fields.filter(([key]) => !String(source?.[key] ?? "").trim()).map(([, label]) => label)
 
     if (deliveryType === "home") {
-      // Logged-in shoppers provide full delivery details; unauthenticated guests
-      // are only required to provide their full name (email, phone, and address are optional).
-      const requiredHomeFields = req.user
-        ? [
-            ["name", "full name"],
-            ["email", "email address"],
-            ["phone", "phone number"],
-            ["address", "street address"],
-            ["city", "city"],
-            ["state", "state or emirate"],
-          ]
-        : [["name", "full name"]]
+      // Only the full name is required, logged in or guest. Email, phone and
+      // the address are optional -- the checkout page asks for the name only,
+      // and an address is added only if the shopper chooses to. (The page used
+      // to require the full address for logged-in shoppers, so their orders
+      // were rejected here even after the page stopped asking for it.)
+      const requiredHomeFields = [["name", "full name"]]
 
       const missing = namedMissing(shippingAddress, requiredHomeFields)
 
