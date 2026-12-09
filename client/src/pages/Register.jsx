@@ -552,7 +552,9 @@ const Register = () => {
                 </button>
               </div>
 
-              {/* Continue as Guest - Always visible with divider */}
+              {/* Existing users sign in from here instead of registering again.
+                  The checkout return path travels with them so they land back
+                  on checkout after signing in. */}
               <div className="mt-4">
                 <div className="relative">
                   <div className="absolute inset-0 flex items-center">
@@ -567,12 +569,13 @@ const Register = () => {
                 <button
                   type="button"
                   className="mt-4 w-full flex justify-center items-center gap-2 py-3 px-4 border-2 border-[#dfa742] rounded-full text-xs sm:text-sm font-bold text-[#b38743] hover:bg-amber-50/50 hover:text-[#8f641e] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#dfa742] transition-all"
-                  onClick={() => navigate(getLocalizedPath("/guest"))}
+                  onClick={() =>
+                    navigate(getLocalizedPath("/login"), {
+                      state: location.state?.from ? { from: location.state.from } : undefined,
+                    })
+                  }
                 >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                  </svg>
-                  <TranslatedText>Continue as Guest</TranslatedText>
+                  <TranslatedText>Login</TranslatedText>
                 </button>
               </div>
 
