@@ -503,14 +503,42 @@
 import { createContext, useState, useEffect, useContext, useCallback } from "react"
 import { useToast } from "./ToastContext"
 
+// Two lines are the same purchase when they are the same product in the same
+// bundle with the same colour / DOS choice. The shop card adds a product with
+// no colour fields at all (undefined) while a stored line holds null for the
+// same "no choice", so the key has to normalise both sides or the same
+// product piles up as separate lines instead of raising the quantity.
+const cartLineKey = (item) =>
+  [item?._id, item?.bundleId ?? null, item?.selectedColorIndex ?? null, item?.selectedDosIndex ?? null].join("|")
+
+const mergeDuplicateLines = (items) => {
+  const byKey = new Map()
+  for (const item of items || []) {
+    const key = cartLineKey(item)
+    const existing = byKey.get(key)
+    if (existing) {
+      existing.quantity = (Number(existing.quantity) || 0) + (Number(item.quantity) || 0)
+    } else {
+      byKey.set(key, { ...item })
+    }
+  }
+  return [...byKey.values()]
+}
+
 const CartContext = createContext()
 
 export const useCart = () => useContext(CartContext)
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(() => {
-    const storedCart = localStorage.getItem("cart")
-    return storedCart ? JSON.parse(storedCart) : []
+    try {
+      const storedCart = localStorage.getItem("cart")
+      // A cart saved before the fix can already hold the same product twice;
+      // fold those lines into one so the shopper does not keep seeing both.
+      return storedCart ? mergeDuplicateLines(JSON.parse(storedCart)) : []
+    } catch {
+      return []
+    }
   })
   const [cartCount, setCartCount] = useState(0)
   const [cartTotal, setCartTotal] = useState(0)
@@ -602,13 +630,19 @@ export const CartProvider = ({ children }) => {
       setCartItems((prevItems) => {
         console.log("Previous cart items:", prevItems.length)
 
+        // The shop card adds a product with no colour/DOS fields (undefined)
+        // while a stored line holds null for the same "no choice", so the
+        // comparison has to normalise both sides or the same product lands
+        // as a second line instead of raising the quantity.
+        const incomingColor = product.selectedColorIndex ?? null
+        const incomingDos = product.selectedDosIndex ?? null
         const existingItemIndex = prevItems.findIndex((item) => {
           // For bundle items, match both product ID and bundle ID
           if (bundleId && item.bundleId) {
-            return item._id === product._id && item.bundleId === bundleId && item.selectedColorIndex === product.selectedColorIndex && item.selectedDosIndex === product.selectedDosIndex
+            return item._id === product._id && item.bundleId === bundleId && (item.selectedColorIndex ?? null) === incomingColor && (item.selectedDosIndex ?? null) === incomingDos
           }
           // For regular items, match product ID, no bundle, and same color/DOS (if any)
-          return item._id === product._id && !item.bundleId && item.selectedColorIndex === product.selectedColorIndex && item.selectedDosIndex === product.selectedDosIndex
+          return item._id === product._id && !item.bundleId && (item.selectedColorIndex ?? null) === incomingColor && (item.selectedDosIndex ?? null) === incomingDos
         })
 
         if (existingItemIndex > -1) {
