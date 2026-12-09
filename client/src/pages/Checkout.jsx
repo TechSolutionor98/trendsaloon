@@ -1676,6 +1676,16 @@ const Checkout = () => {
     createOrderThenPay()
   }
 
+  // Guests can create an account from checkout; after signing up (and
+  // verifying) they come straight back to this page instead of landing on
+  // home. The return path travels in the route state to /register and is
+  // forwarded to /verify-email, where the existing post-auth redirect reads it.
+  const goToSignup = () => {
+    navigate(getLocalizedPath("/register"), {
+      state: { from: { pathname: location.pathname, search: location.search } },
+    })
+  }
+
   const openAddressModal = () => {
     setEditingAddressId(null)
     setAddressDetails((prev) => ({
@@ -2956,7 +2966,7 @@ const Checkout = () => {
                 {!user && (
                   <button
                     type="button"
-                    onClick={() => navigate(getLocalizedPath("/register"))}
+                    onClick={goToSignup}
                     className="text-right text-xs font-bold text-gray-900 hover:text-[#b38743] sm:text-sm"
                   >
                     <TranslatedText>create customer account for regular purchasing and discounts</TranslatedText>
@@ -3101,50 +3111,65 @@ const Checkout = () => {
               </div>
 
               {/* Place order footer (Amazon-style) at the end of the items list.
-                  The gold button asks for just the name: it shows only the name
-                  input here, nothing else. The order itself is placed from the
-                  invoice panel. */}
+                  The gold button asks for just the name, and guests can create an
+                  account from here instead (they come back to this page after
+                  signing up). Tapping the name button hides the order total on the
+                  right and opens the name input across the footer. The order
+                  itself is placed from the invoice panel. */}
               <div className="border-t border-gray-100 px-4 py-4 sm:px-5">
-                <div className="flex flex-col gap-3 sm:flex-row-reverse sm:items-center sm:justify-between">
-                  <div className="text-right">
-                    <p className="text-sm font-bold text-gray-900">
-                      <TranslatedText>Order total</TranslatedText> {formatPrice(finalTotal)}
-                    </p>
-                    <p className="text-xs text-gray-500">
-                      <TranslatedText>By placing your order, you agree to our Terms &amp; Conditions.</TranslatedText>
-                    </p>
-                  </div>
-                  {editingName ? (
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="text"
-                        value={formData.name}
-                        autoFocus
-                        onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") setEditingName(false)
-                        }}
-                        placeholder="Your full name"
-                        aria-label="Your full name"
-                        className="h-11 w-full max-w-[220px] rounded-full border border-[#dfa742] bg-white px-4 text-sm font-bold text-gray-900 placeholder:font-normal placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#dfa742]/30"
-                      />
+                <div className="flex flex-col gap-3 sm:flex-row-reverse sm:items-start sm:justify-between">
+                  {!editingName && (
+                    <div className="text-right">
+                      <p className="text-sm font-bold text-gray-900">
+                        <TranslatedText>Order total</TranslatedText> {formatPrice(finalTotal)}
+                      </p>
+                      <p className="text-xs text-gray-500">
+                        <TranslatedText>By placing your order, you agree to our Terms &amp; Conditions.</TranslatedText>
+                      </p>
+                    </div>
+                  )}
+                  <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+                    {editingName ? (
+                      <div className="flex w-full items-center gap-2">
+                        <input
+                          type="text"
+                          value={formData.name}
+                          autoFocus
+                          onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") setEditingName(false)
+                          }}
+                          placeholder="Your full name"
+                          aria-label="Your full name"
+                          className="h-11 min-w-0 flex-1 rounded-full border border-[#dfa742] bg-white px-4 text-sm font-bold text-gray-900 placeholder:font-normal placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#dfa742]/30"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setEditingName(false)}
+                          className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-5 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 transition-all"
+                        >
+                          <TranslatedText>Save</TranslatedText>
+                        </button>
+                      </div>
+                    ) : (
                       <button
                         type="button"
-                        onClick={() => setEditingName(false)}
-                        className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-5 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 transition-all"
+                        onClick={() => setEditingName(true)}
+                        className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-6 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 flex items-center justify-center gap-2 transition-all"
                       >
-                        <TranslatedText>Save</TranslatedText>
+                        <TranslatedText>Type your name</TranslatedText>
                       </button>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setEditingName(true)}
-                      className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-6 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 flex items-center justify-center gap-2 transition-all"
-                    >
-                      <TranslatedText>Type your name</TranslatedText>
-                    </button>
-                  )}
+                    )}
+                    {!user && (
+                      <button
+                        type="button"
+                        onClick={goToSignup}
+                        className="text-left text-xs font-bold text-gray-900 hover:text-[#b38743]"
+                      >
+                        <TranslatedText>create customer account for regular purchasing and discounts</TranslatedText>
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             </section>
