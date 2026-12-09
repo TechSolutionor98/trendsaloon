@@ -3113,14 +3113,14 @@ const Checkout = () => {
               {/* Place order footer (Amazon-style) at the end of the items list.
                   The order total is not shown here (it lives in the invoice
                   panel). The gold button asks for just the name and always stays
-                  visible on the left: tapping it opens a small name input on the
-                  right side of the same line, with Save next to it. Guests can
-                  create an account from here instead (they come back to this page
-                  after signing up). The order itself is placed from the invoice
-                  panel. */}
+                  visible on the left, with a Sign up button right next to it;
+                  guests who sign up come back to this page after signing up.
+                  Tapping the name button opens a small name input on the right
+                  side of the same line, with Save next to it. The order itself
+                  is placed from the invoice panel. */}
               <div className="border-t border-gray-100 px-4 py-4 sm:px-5">
-                <div className="flex min-w-0 flex-col items-start gap-2">
-                  <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setEditingName(true)}
@@ -3128,38 +3128,38 @@ const Checkout = () => {
                     >
                       <TranslatedText>Type your name</TranslatedText>
                     </button>
-                    {editingName && (
-                      <div className="flex items-center gap-2">
-                        <input
-                          type="text"
-                          value={formData.name}
-                          autoFocus
-                          onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter") setEditingName(false)
-                          }}
-                          placeholder="Your full name"
-                          aria-label="Your full name"
-                          className="h-11 w-[180px] rounded-full border border-[#dfa742] bg-white px-4 text-sm font-bold text-gray-900 placeholder:font-normal placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#dfa742]/30"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setEditingName(false)}
-                          className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-5 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 transition-all"
-                        >
-                          <TranslatedText>Save</TranslatedText>
-                        </button>
-                      </div>
+                    {!user && (
+                      <button
+                        type="button"
+                        onClick={goToSignup}
+                        className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-6 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 flex items-center justify-center gap-2 transition-all"
+                      >
+                        <TranslatedText>Sign up</TranslatedText>
+                      </button>
                     )}
                   </div>
-                  {!user && (
-                    <button
-                      type="button"
-                      onClick={goToSignup}
-                      className="text-left text-xs font-bold text-gray-900 hover:text-[#b38743]"
-                    >
-                      <TranslatedText>create customer account for regular purchasing and discounts</TranslatedText>
-                    </button>
+                  {editingName && (
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={formData.name}
+                        autoFocus
+                        onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") setEditingName(false)
+                        }}
+                        placeholder="Your full name"
+                        aria-label="Your full name"
+                        className="h-11 w-[180px] rounded-full border border-[#dfa742] bg-white px-4 text-sm font-bold text-gray-900 placeholder:font-normal placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#dfa742]/30"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setEditingName(false)}
+                        className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-5 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 transition-all"
+                      >
+                        <TranslatedText>Save</TranslatedText>
+                      </button>
+                    </div>
                   )}
                 </div>
               </div>
