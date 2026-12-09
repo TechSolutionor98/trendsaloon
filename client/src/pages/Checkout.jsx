@@ -1006,8 +1006,9 @@ const Checkout = () => {
           ...orderData,
           paymentMethod: "cod",
           actualPaymentMethod: "cod",
-          paymentStatus: "pending",
-          isPaid: false,
+          // The server records a cash order paid at placement; this only
+          // mirrors that so the request and the stored order agree.
+          isPaid: true,
         },
         axiosConfig,
       )
