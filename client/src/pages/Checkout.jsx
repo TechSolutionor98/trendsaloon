@@ -3121,13 +3121,6 @@ const Checkout = () => {
               <div className="border-t border-gray-100 px-4 py-4 sm:px-5">
                 <div className="flex w-full flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setEditingName(true)}
-                      className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-6 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 flex items-center justify-center gap-2 transition-all"
-                    >
-                      <TranslatedText>Type your name</TranslatedText>
-                    </button>
                     {!user && (
                       <button
                         type="button"
@@ -3137,6 +3130,13 @@ const Checkout = () => {
                         <TranslatedText>Sign up</TranslatedText>
                       </button>
                     )}
+                    <button
+                      type="button"
+                      onClick={() => setEditingName(true)}
+                      className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-6 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 flex items-center justify-center gap-2 transition-all"
+                    >
+                      <TranslatedText>Type your name</TranslatedText>
+                    </button>
                   </div>
                   {editingName && (
                     <div className="flex items-center gap-2">
