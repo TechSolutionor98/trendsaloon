@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Link, useNavigate, useSearchParams } from "react-router-dom"
+import { Link, useNavigate, useSearchParams, useLocation } from "react-router-dom"
 import axios from "axios"
 import { Gift, Star, ShieldCheck, Sparkles } from "lucide-react"
 import { useAuth } from "../context/AuthContext"
@@ -26,6 +26,7 @@ const Register = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
   const navigate = useNavigate()
+  const location = useLocation()
   const { register } = useAuth()
   const { formatPrice } = useCurrency()
   const { isEnabled: referralEnabled } = useReferral()
@@ -197,8 +198,10 @@ const Register = () => {
       sessionStorage.setItem("pendingVerificationEmail", normalizedEmail)
 
       // Navigate to email verification page
+      // Carry the checkout return path forward: after verifying, the
+      // verification page sends the shopper back to where they came from.
       navigate(getLocalizedPath(`/verify-email?email=${encodeURIComponent(normalizedEmail)}`), {
-        state: { email: normalizedEmail },
+        state: { email: normalizedEmail, from: location.state?.from },
         replace: true,
       })
     } catch (error) {
