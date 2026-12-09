@@ -273,10 +273,26 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
+  // The shop and the admin portal share one browser session: an admin login
+  // also signs the shop in (the admin token is copied to "token"), so logging
+  // out of one half while leaving the other half alive is not a logout at
+  // all -- the surviving half puts the token straight back on the next load
+  // (the admin effect re-syncs "token" from "adminToken"). Both logouts
+  // therefore clear everything: every stored key and both halves of state.
+  const clearAuthSession = () => {
+    clearSeoUnlockStorage()
+    localStorage.removeItem("token")
+    localStorage.removeItem("adminToken")
+    localStorage.removeItem("userInfo")
+    localStorage.removeItem("isSuperAdmin")
+    localStorage.removeItem("adminPermissions")
+    dispatch({ type: AUTH_ACTIONS.LOGOUT })
+    dispatch({ type: AUTH_ACTIONS.ADMIN_LOGOUT })
+  }
+
   // Logout function
   const logout = () => {
-    localStorage.removeItem("token")
-    dispatch({ type: AUTH_ACTIONS.LOGOUT })
+    clearAuthSession()
   }
 
   // Update profile function
@@ -334,13 +350,7 @@ export const AuthProvider = ({ children }) => {
   }
 
   const adminLogout = () => {
-    clearSeoUnlockStorage()
-    localStorage.removeItem("adminToken")
-    localStorage.removeItem("token")
-    localStorage.removeItem("userInfo")
-    localStorage.removeItem("isSuperAdmin")
-    localStorage.removeItem("adminPermissions")
-    dispatch({ type: AUTH_ACTIONS.ADMIN_LOGOUT })
+    clearAuthSession()
   }
 
   // Check if admin has specific permission
