@@ -8,7 +8,8 @@ const router = express.Router()
 
 // The complete set of payment methods the platform supports.
 // Kept in sync with productModel.paymentMethods / countryModel.paymentMethods enums.
-export const ALL_PAYMENT_METHODS = ["myfatoorah"]
+// "cod" is a supported method: the checkout offers Cash in every country.
+export const ALL_PAYMENT_METHODS = ["myfatoorah", "cod"]
 
 const sanitizeMethods = (methods) => {
   if (!Array.isArray(methods)) return null
@@ -26,6 +27,9 @@ const sanitizeMethods = (methods) => {
  * unrestricted, so every supported method is returned. This keeps existing
  * countries working untouched until an admin actually disables something.
  *
+ * Cash on delivery is always included: the shop offers Cash in every country,
+ * so a stored config that lists only gateways must never block a cash order.
+ *
  * @param {string} countryCode ISO-2 country code, e.g. "AE"
  * @returns {Promise<string[]>}
  */
@@ -40,7 +44,10 @@ export const resolveCountryPaymentMethods = async (countryCode) => {
     const configured = sanitizeMethods(country.paymentMethods)
     if (!configured || configured.length === 0) return [...ALL_PAYMENT_METHODS]
 
-    return configured
+    // Cash on delivery is offered by the shop in every country, so it stays
+    // available even when a country's stored config lists only gateways.
+    // The stored config gates gateways, not cash.
+    return [...new Set([...configured, "cod"])]
   } catch (error) {
     console.error("Failed to resolve country payment methods:", error.message)
     return [...ALL_PAYMENT_METHODS]
