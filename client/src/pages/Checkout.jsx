@@ -3113,42 +3113,44 @@ const Checkout = () => {
               {/* Place order footer (Amazon-style) at the end of the items list.
                   The order total is not shown here (it lives in the invoice
                   panel). The gold button asks for just the name and always stays
-                  visible: tapping it opens the name input below it. Guests can
-                  create an account from here instead (they come back to this page
-                  after signing up). The order itself is placed from the invoice
-                  panel. */}
+                  visible: tapping it opens a small name input on the same line,
+                  with Save next to it. Guests can create an account from here
+                  instead (they come back to this page after signing up). The
+                  order itself is placed from the invoice panel. */}
               <div className="border-t border-gray-100 px-4 py-4 sm:px-5">
                 <div className="flex min-w-0 flex-col items-start gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setEditingName(true)}
-                    className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-6 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 flex items-center justify-center gap-2 transition-all"
-                  >
-                    <TranslatedText>Type your name</TranslatedText>
-                  </button>
-                  {editingName && (
-                    <div className="flex w-full items-center gap-2">
-                      <input
-                        type="text"
-                        value={formData.name}
-                        autoFocus
-                        onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") setEditingName(false)
-                        }}
-                        placeholder="Your full name"
-                        aria-label="Your full name"
-                        className="h-11 min-w-0 flex-1 rounded-full border border-[#dfa742] bg-white px-4 text-sm font-bold text-gray-900 placeholder:font-normal placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#dfa742]/30"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setEditingName(false)}
-                        className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-5 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 transition-all"
-                      >
-                        <TranslatedText>Save</TranslatedText>
-                      </button>
-                    </div>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditingName(true)}
+                      className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-6 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 flex items-center justify-center gap-2 transition-all"
+                    >
+                      <TranslatedText>Type your name</TranslatedText>
+                    </button>
+                    {editingName && (
+                      <>
+                        <input
+                          type="text"
+                          value={formData.name}
+                          autoFocus
+                          onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") setEditingName(false)
+                          }}
+                          placeholder="Your full name"
+                          aria-label="Your full name"
+                          className="h-11 w-[180px] rounded-full border border-[#dfa742] bg-white px-4 text-sm font-bold text-gray-900 placeholder:font-normal placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#dfa742]/30"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setEditingName(false)}
+                          className="rounded-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 px-5 py-2.5 text-sm font-bold text-black shadow-md shadow-[#dfa742]/20 transition-all"
+                        >
+                          <TranslatedText>Save</TranslatedText>
+                        </button>
+                      </>
+                    )}
+                  </div>
                   {!user && (
                     <button
                       type="button"
