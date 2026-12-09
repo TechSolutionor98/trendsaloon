@@ -1,22 +1,19 @@
 "use client"
 
-import { useState, useEffect, useRef, Fragment } from "react"
+import { useState, useEffect, Fragment } from "react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
 import axios from "axios"
 import { useAuth } from "../context/AuthContext"
 import { useLanguage } from "../context/LanguageContext"
 import { useCart } from "../context/CartContext"
-import { CheckCircle, Clock, Package, Truck, AlertTriangle, Printer, Download, X, Eye, FileText, ShoppingBag, MapPin, CreditCard, Shield, Phone, Mail } from "lucide-react"
+import { CheckCircle, Clock, Package, Truck, AlertTriangle, Download, X, Eye, FileText, ShoppingBag, MapPin, CreditCard, Shield, Phone, Mail } from "lucide-react"
 import { getFullImageUrl } from "../utils/imageUtils"
 import { Dialog, Transition } from "@headlessui/react"
-import jsPDF from "jspdf"
-import autoTable from "jspdf-autotable"
-import { useReactToPrint } from "react-to-print"
+import { downloadInvoicePdf } from "../utils/downloadInvoicePdf"
 import { getOrderCurrencySymbol, getOrderCountryName } from "../utils/paymentUtils"
 import { orderPickupStore } from "../utils/orderCustomer"
 import config from "../config/config"
 import { pushPurchase } from "../utils/gtmTracking"
-import InvoiceComponent from "../components/admin/InvoiceComponent"
 
 // When an order was placed, in the shopper's own timezone.
 //
@@ -62,7 +59,6 @@ const UserOrders = () => {
   const [selectedOrder, setSelectedOrder] = useState(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [expandedOrders, setExpandedOrders] = useState({})
-  const printRef = useRef()
 
   const toggleExpand = (orderId) => {
     setExpandedOrders((prev) => ({
@@ -106,11 +102,6 @@ const UserOrders = () => {
 
     navigate(getLocalizedPath("/cart"))
   }
-
-  const handlePrint = useReactToPrint({
-    contentRef: printRef,
-    documentTitle: `Invoice_${selectedOrder?._id?.slice(-6) || "Order"}`,
-  })
 
   // Check for success message from URL params
   useEffect(() => {
@@ -243,14 +234,6 @@ const UserOrders = () => {
   const closeModal = () => {
     setIsModalOpen(false)
     setTimeout(() => setSelectedOrder(null), 300)
-  }
-
-  const triggerPrint = (order) => {
-    setSelectedOrder(order)
-    // Wait for state to update and InvoiceComponent to render before printing
-    setTimeout(() => {
-      handlePrint()
-    }, 100)
   }
 
   // Every status the order model can hold gets its own icon and colour, in the
@@ -537,8 +520,8 @@ const UserOrders = () => {
                         <Eye className="w-4 h-4 mr-2" />
                         View Details
                       </button>
-                      <button 
-                        onClick={() => triggerPrint(order)}
+                      <button
+                        onClick={() => downloadInvoicePdf(order)}
                         className="inline-flex items-center justify-center px-5 py-2.5 bg-green-50 text-green-700 border border-green-100 rounded-xl font-medium hover:bg-green-100 transition-all shadow-sm"
                       >
                         <Download className="w-4 h-4 mr-2" />
@@ -551,13 +534,6 @@ const UserOrders = () => {
             })}
           </div>
         )}
-      </div>
-
-      {/* Invisible component for printing */}
-      <div style={{ display: "none" }}>
-        <div ref={printRef}>
-          {selectedOrder && <InvoiceComponent order={selectedOrder} showStatus={true} />}
-        </div>
       </div>
 
       {/* Order Details Modal */}
@@ -960,11 +936,11 @@ const UserOrders = () => {
                           Order Again
                         </button>
                         <button
-                          onClick={() => triggerPrint(selectedOrder)}
+                          onClick={() => downloadInvoicePdf(selectedOrder)}
                           className="inline-flex items-center justify-center px-5 py-2.5 bg-green-600 text-white border border-transparent rounded-xl font-medium hover:bg-green-700 transition-all shadow-sm"
                         >
-                          <Printer className="w-4 h-4 mr-2" />
-                          Print / Download Invoice
+                          <Download className="w-4 h-4 mr-2" />
+                          Download Invoice
                         </button>
                       </div>
                     </div>
