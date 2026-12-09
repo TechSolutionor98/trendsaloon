@@ -445,6 +445,9 @@ const Checkout = () => {
   const showPaymentLink = (url, orderId) => {
     setPaymentLinkCopied(false)
     setPaymentLink({ url, orderId, method: selectedPaymentMethod })
+    // The link showing means the order and the payment are done, so the
+    // button must stop spinning -- nothing else resets loading on this path.
+    setLoading(false)
   }
 
   const copyPaymentLink = async () => {
@@ -1161,7 +1164,7 @@ const Checkout = () => {
         const paymentUrl = response.data?.url || response.data?.paymentUrl
         if (paymentUrl) {
           showPaymentLink(paymentUrl, orderId)
-          return
+          return true
         } else {
           throw new Error(response.data?.message || "Payment URL not received from MyFatoorah")
         }
@@ -1349,12 +1352,60 @@ const Checkout = () => {
           "Failed to process order/payment. Please try again.",
       )
       setLoading(false)
+      return false
     }
+    return false
   }
+
+  // The payment link is made BEFORE the order is placed: as soon as the
+  // checkout is ready, an order is created and MyFatoorah returns its link,
+  // so the QR is already in the square when the shopper looks at it. Any
+  // change to what the link depends on (cart, total, name, method) makes a
+  // fresh order + link right away, after a short pause so typing and
+  // quantity taps do not spam orders. Each fresh link is a new pending order
+  // in the admin (and its stock stays moved) until it is cancelled there.
+  const [paymentLinkSignature, setPaymentLinkSignature] = useState("")
+  const wantedPaymentLinkSignature = JSON.stringify({
+    items: (cartItems || []).map((item) => [item._id, item.quantity, getItemPrice(item)]),
+    total: finalTotal,
+    delivery: deliveryCharge,
+    type: deliveryType,
+    method: selectedPaymentMethod,
+    coupon: coupon?.code || null,
+    loyalty: loyaltyPointsToRedeem,
+    referral: referralRewardId,
+    name: formData.name,
+    email: formData.email,
+    phone: formData.phone,
+    country: currentCountry?.code,
+  })
+
+  useEffect(() => {
+    if (selectedPaymentMethod !== "myfatoorah") return
+    if (deliveryBlocked) return
+    if (!cartItems || cartItems.length === 0) return
+    if (!finalTotal || finalTotal <= 0) return
+    if (wantedPaymentLinkSignature === paymentLinkSignature) return
+    const timer = setTimeout(async () => {
+      const ok = await createOrderThenPay()
+      if (ok) setPaymentLinkSignature(wantedPaymentLinkSignature)
+    }, 1200)
+    return () => clearTimeout(timer)
+    // createOrderThenPay is re-created every render; the signature above is
+    // the real trigger, and the closure is fresh whenever it changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wantedPaymentLinkSignature, paymentLinkSignature, deliveryBlocked])
 
   const handlePaymentMethodSelect = (paymentMethod) => {
     // Keep the visual selection as-is, but map tabby to card internally for processing
     setSelectedPaymentMethod(paymentMethod)
+
+    // Cash has no payment link: drop the card link (and its signature) so the
+    // square shows the cash message, and switching back to Card makes a fresh link.
+    if (paymentMethod === "cod") {
+      setPaymentLink(null)
+      setPaymentLinkSignature("")
+    }
 
     // For tracking purposes, use actual payment method (map tabby to card)
     const actualPaymentMethod = paymentMethod === "tabby" ? "card" : paymentMethod
@@ -3258,14 +3309,22 @@ const Checkout = () => {
                 )}
               </div>
 
-              {/* Place order — the single action for the stacked (Amazon-style) layout. It
-                  validates then routes to createOrderThenPay (card/Tabby/Tamara) or the COD
-                  flow, exactly as the old step-3 buttons did. Once the gateway returns a
-                  payment link the button stays but is disabled, so a second tap cannot
-                  create a duplicate order; the link shows in the square below instead. */}
+              {/* Place order / Pay now — the single action for the stacked (Amazon-style)
+                  layout. The payment link is made by itself when the checkout opens, so
+                  once it exists this button opens it (Pay now) instead of making another
+                  order. With no link yet it validates and places the order (card/Tabby/
+                  Tamara through createOrderThenPay, Cash through the COD flow), exactly as
+                  the old step-3 buttons did. */}
               <button
-                onClick={handlePlaceOrder}
-                disabled={loading || !selectedPaymentMethod || deliveryBlocked || !!paymentLink}
+                onClick={
+                  paymentLink && selectedPaymentMethod !== "cod"
+                    ? (e) => {
+                        e.preventDefault()
+                        window.location.href = paymentLink.url
+                      }
+                    : handlePlaceOrder
+                }
+                disabled={loading || !selectedPaymentMethod || deliveryBlocked}
                 className="mt-4 w-full bg-gradient-to-r from-[#dfa742] via-[#e8be6d] to-[#dfa742] hover:brightness-105 text-black font-bold rounded-full shadow-lg shadow-[#dfa742]/20 px-6 py-3 text-sm disabled:opacity-50 flex items-center justify-center gap-2 transition-all"
               >
                 {loading ? (
@@ -3284,17 +3343,18 @@ const Checkout = () => {
                   <TranslatedText>Order too small to deliver</TranslatedText>
                 ) : !selectedPaymentMethod ? (
                   <TranslatedText>Select a payment method</TranslatedText>
-                ) : paymentLink ? (
-                  `Order placed - ${formatPrice(finalTotal)}`
+                ) : paymentLink && selectedPaymentMethod !== "cod" ? (
+                  `Pay now - ${formatPrice(finalTotal)}`
                 ) : (
                   `Place your order - ${formatPrice(finalTotal)}`
                 )}
               </button>
               {/* Payment QR — the black-bordered square below the Place order button.
-                  Empty until the order is placed; then it holds the payment link's QR,
-                  the link text below it, Copy, WhatsApp share and Pay now. */}
+                  The link is made by itself when the checkout opens, so the square
+                  fills with the payment link's QR, the link text below it, Copy,
+                  WhatsApp share and Pay now without the shopper placing the order. */}
               <div className="mt-4 rounded-2xl border-2 border-black bg-white p-4">
-                {paymentLink ? (
+                {paymentLink && selectedPaymentMethod !== "cod" ? (
                   <>
                     <p className="text-sm font-bold text-gray-900">
                       <TranslatedText>Scan to pay</TranslatedText>
@@ -3350,7 +3410,7 @@ const Checkout = () => {
                 ) : (
                   <div className="flex min-h-[180px] items-center justify-center">
                     <p className="text-center text-xs text-gray-400">
-                      <TranslatedText>Your payment QR will appear here after you place your order.</TranslatedText>
+                      <TranslatedText>{loading ? "Preparing your payment QR…" : "Your payment QR will appear here in a moment."}</TranslatedText>
                     </p>
                   </div>
                 )}
