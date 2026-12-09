@@ -3113,13 +3113,14 @@ const Checkout = () => {
               {/* Place order footer (Amazon-style) at the end of the items list.
                   The order total is not shown here (it lives in the invoice
                   panel). The gold button asks for just the name and always stays
-                  visible: tapping it opens a small name input on the same line,
-                  with Save next to it. Guests can create an account from here
-                  instead (they come back to this page after signing up). The
-                  order itself is placed from the invoice panel. */}
+                  visible on the left: tapping it opens a small name input on the
+                  right side of the same line, with Save next to it. Guests can
+                  create an account from here instead (they come back to this page
+                  after signing up). The order itself is placed from the invoice
+                  panel. */}
               <div className="border-t border-gray-100 px-4 py-4 sm:px-5">
                 <div className="flex min-w-0 flex-col items-start gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex w-full flex-wrap items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => setEditingName(true)}
@@ -3128,7 +3129,7 @@ const Checkout = () => {
                       <TranslatedText>Type your name</TranslatedText>
                     </button>
                     {editingName && (
-                      <>
+                      <div className="flex items-center gap-2">
                         <input
                           type="text"
                           value={formData.name}
@@ -3148,7 +3149,7 @@ const Checkout = () => {
                         >
                           <TranslatedText>Save</TranslatedText>
                         </button>
-                      </>
+                      </div>
                     )}
                   </div>
                   {!user && (
